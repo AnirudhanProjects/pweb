@@ -41,6 +41,9 @@ Not a qualified medical translator yet, and US rules require one for text like t
 
 ## Privacy
 
+**Why does my card only say a day and a time?**
+Wallet services do not allow a real person's health details on an ordinary card (WalletWallet's terms, section 5.1, and Google Wallet's rules). So the card names medicines only when the paper itself prints "Not a real patient", as both sample papers do. For anyone else it shows a day, a time and a link to the patient's own page, which says what to take. With real patients, the hospital would have to issue the card.
+
 **Is it HIPAA compliant?**
 No, and I would not use it with real patients today. That needs signed agreements with each service, access logs and a security review. The demo uses made-up patients.
 

@@ -42,7 +42,7 @@ The front end is React, the server is Node with Hono, and one set of types is sh
 
 ## Challenges
 
-**Never accepting a dangerous answer.** "Morning and night" sounds right for "twice a day" and is wrong for this pill. The grader has to understand meals, fillers, second thoughts and regional Spanish, and when it cannot tell, it has to ask again. A separate AI, which never saw the grading code, wrote the answers it is tested on. {{ANSWERS}}
+**Never accepting a dangerous answer.** "Morning and night" sounds right for "twice a day" and is wrong for this pill. The grader has to understand meals, fillers, second thoughts and regional Spanish, and when it cannot tell, it has to ask again. A separate AI, which never saw the grading code, wrote the answers it is tested on. On the 160 answers held back for the final test, it accepted none of the wrong ones as right. It is cautious on purpose, and that has a cost: with no AI helper switched on, 41 of the 64 right answers in that test were asked again instead of accepted.
 
 **Pointing at the paper.** People photograph paper at an angle, folded, under a kitchen light. The highlighter has to land on the right words anyway.
 

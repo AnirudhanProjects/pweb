@@ -69,4 +69,4 @@ Do this at least a day before, on one iPhone and one Android phone if you can.
 
 ## 6. Print the paper
 
-The printable sample papers are in `demo/print`. Print them at full size on plain white paper. A real sheet in your hand is what makes the demo land.
+The printable sample papers are in `demo/print`: `heart.html`, `stained.html` (with the coffee stain) and `labels.html` (bottle labels for the bottle check). Open each in a browser and print at 100% on plain white paper. `node demo/make-print.mjs` writes them again if you change the words. A real sheet in your hand is what makes the demo land.
