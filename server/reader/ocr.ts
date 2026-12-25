@@ -320,7 +320,8 @@ async function straighten({ data: grey, width, height }: Grey, degrees: number):
 /** Rubs out ruled lines and table borders: runs of ink far longer than any stroke of a letter. */
 function removeRules(page: Grey): void {
   const { data, width, height } = page;
-  const longest = Math.round(width * 0.03);
+  // The bars of large lettering, as on a bottle label, reach about 5% of the width.
+  const longest = Math.round(width * 0.07);
   const thickest = Math.max(4, Math.round(width / 230));
   const rub = (at: (along: number, across: number) => number, length: number, breadth: number) => {
     for (let across = 0; across < breadth; across++) {
@@ -413,8 +414,10 @@ function intoRows(found: Found[]): Row[] {
   const reach = (row: Found) => {
     const words = row.pieces.filter((p) => p.conf >= 80 && p.text.length > 2);
     if (words.length === 0) return null;
+    // A line may be printed far larger than the rest of the page, so its own words set the limit too.
+    const limit = Math.max(height, median(words.map((p) => p.y1 - p.y0))) * 1.3;
     const most = (pick: (p: Piece, y: number) => number) =>
-      Math.max(...words.map((p) => pick(p, footAt(row, (p.x0 + p.x1) / 2))).filter((v) => v < height * 1.3), 0);
+      Math.max(...words.map((p) => pick(p, footAt(row, (p.x0 + p.x1) / 2))).filter((v) => v < limit), 0);
     return { up: most((p, y) => y - p.y0), down: Math.max(height * 0.1, most((p, y) => p.y1 - y)) };
   };
   const reaches = rows.map(reach);

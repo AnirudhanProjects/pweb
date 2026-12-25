@@ -66,3 +66,63 @@
   color: var(--ink-2);
   font-size: var(--t-small);
 }
+
+/* Laptops: the work column keeps a readable width, and the paper gives up the room. */
+@media (max-width: 1500px) {
+  .carry {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 30rem);
+  }
+
+  .carry-work {
+    padding-inline: var(--s6);
+  }
+
+  .carry-scan {
+    flex-direction: column;
+    align-items: start;
+  }
+}
+
+/* No room for the paper: the phone and the work sit side by side. */
+@media (max-width: 1080px) {
+  .carry {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .carry-paper {
+    display: none;
+  }
+
+  .carry-stage {
+    margin-left: 0;
+    padding-left: var(--s4);
+  }
+}
+
+/* A phone: one column, the work first. */
+@media (max-width: 760px) {
+  .carry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .carry-work {
+    padding: var(--s6) var(--s4);
+  }
+
+  .carry-stage {
+    position: static;
+    order: 1;
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    padding: var(--s6) var(--s4) var(--s7);
+  }
+
+  .carry-stage > * {
+    width: min(17.6rem, 100%);
+    justify-self: center;
+  }
+
+  .carry-open {
+    display: inline-flex;
+  }
+}

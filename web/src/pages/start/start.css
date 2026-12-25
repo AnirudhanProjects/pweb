@@ -119,3 +119,39 @@
   display: block;
   text-wrap: balance;
 }
+
+/* One column when two would squeeze: the words and buttons first, the paper under them. */
+@media (max-width: 960px) {
+  .start {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .start-words {
+    order: -1;
+    justify-items: stretch;
+    padding: var(--s6) var(--s4);
+  }
+
+  .start-stage {
+    height: 30rem;
+    overflow: hidden;
+  }
+
+  .start-clip {
+    inset: 0;
+  }
+
+  .start-window {
+    inset: 0 var(--s4) -1rem;
+  }
+
+  .start-slip {
+    right: var(--s4);
+    width: min(23rem, 82%);
+  }
+
+  .start-stage figcaption {
+    left: var(--s4);
+    right: var(--s4);
+  }
+}

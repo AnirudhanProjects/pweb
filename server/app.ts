@@ -103,7 +103,7 @@ function securityHeaders(publicUrl: string): [string, string][] {
     `style-src 'self' 'unsafe-inline'`,
     `img-src 'self' blob: data: https://res.cloudinary.com`,
     `font-src 'self' data:`,
-    `media-src 'self' blob:`,
+    `media-src 'self' blob: data:`,
     `connect-src 'self' https://res.cloudinary.com`,
     `object-src 'none'`,
     `base-uri 'none'`,
