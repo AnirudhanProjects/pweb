@@ -274,6 +274,7 @@ export async function takePhoto(browser, id, layers) {
   await page.setContent(scene(id), { waitUntil: 'load' });
   // The layers arrive in any order. Drawing them once, together, gives the same photo on every run.
   await page.evaluate(async () => {
+    /* global document */
     await Promise.all([...document.images].map((image) => image.decode()));
     document.querySelector('.table').style.visibility = 'visible';
   });
