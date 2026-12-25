@@ -1,0 +1,87 @@
+.bottle {
+  display: grid;
+  gap: var(--s4);
+  justify-items: start;
+}
+
+.bottle-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+}
+
+/* The answer on a slip of paper */
+.bottle-answer {
+  display: grid;
+  gap: var(--s5);
+  width: 100%;
+  padding: var(--s5);
+  background: var(--paper);
+  box-shadow: var(--lift);
+  scroll-margin-block: calc(var(--top) + var(--s4)) var(--s4);
+}
+
+.bottle-answer h3 {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s3);
+  align-items: start;
+  font-size: var(--t-title);
+}
+
+.bottle-answer h3:focus {
+  outline: none;
+}
+
+.bottle-answer[data-red] h3 {
+  color: var(--stop);
+}
+
+.bottle-answer > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--s4) var(--s5);
+}
+
+.bottle-answer img {
+  width: 7.5rem;
+  max-height: 10rem;
+  object-fit: cover;
+}
+
+.bottle-answer dl {
+  display: grid;
+  flex: 1 1 14rem;
+  gap: var(--s3);
+}
+
+.bottle-answer dl > div {
+  padding-bottom: var(--s3);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.bottle-answer dl > div:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.bottle-answer dt {
+  color: var(--ink-2);
+  font-size: var(--t-small);
+}
+
+.bottle-answer dd {
+  font-weight: 650;
+}
+
+.bottle-do {
+  font-weight: 650;
+}
+
+.bottle-answer ul {
+  display: grid;
+  gap: var(--s2);
+  padding-left: 1.1em;
+  list-style: disc;
+}

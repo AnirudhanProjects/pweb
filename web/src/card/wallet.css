@@ -1,0 +1,87 @@
+/* A card cut from the same white paper. Reads at 300px wide. */
+
+.wallet {
+  display: grid;
+  gap: var(--s4);
+  width: 100%;
+  max-width: 19rem;
+  padding: var(--s4) var(--s4) var(--s3);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--lift);
+}
+
+.wallet > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding-bottom: var(--s3);
+  border-bottom: 1px solid var(--line);
+}
+
+.wallet > header p {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 2.4rem;
+  font-weight: 750;
+  letter-spacing: -0.015em;
+}
+
+.wallet > dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s4) var(--s3);
+}
+
+.wallet dt {
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  line-height: 1.25;
+}
+
+.wallet dd {
+  font-weight: 650;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.wallet dd > .highlighted {
+  text-wrap: inherit;
+}
+
+.wallet [data-place='header'] {
+  text-align: right;
+}
+
+.wallet [data-place='header'] dd {
+  font-size: var(--t-lead);
+  font-weight: 700;
+}
+
+.wallet [data-place='header'][data-long] dd {
+  font-size: var(--t-body);
+}
+
+.wallet [data-place='primary'],
+.wallet [data-long] {
+  grid-column: 1 / -1;
+}
+
+.wallet [data-place='primary'] dd {
+  font-size: var(--t-title);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.012em;
+}
+
+.wallet [data-place='primary'][data-long] dd {
+  font-size: var(--t-lead);
+}
+
+.wallet > svg {
+  width: min(9.5rem, 100%);
+  margin-inline: auto;
+}

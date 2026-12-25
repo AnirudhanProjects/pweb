@@ -1,0 +1,66 @@
+:root {
+  color-scheme: light;
+
+  /* The bed-table and the paper on it */
+  --page: #e8edf2;
+  --page-deep: #d5dee7;
+  --paper: #ffffff;
+  --line: #bcc8d4;
+  --line-soft: #dbe3ea;
+
+  /* Ink */
+  --ink: #101b33;
+  --ink-2: #3b475e;
+
+  /* Ballpoint: what you can press */
+  --pen: #1d3fbb;
+  --pen-down: #142d8a;
+  --pen-wash: #e7ecfb;
+
+  /* Highlighter: "this is from your paper". Never decoration. */
+  --marker: #ffe233;
+
+  /* Red pen: stop, danger, did not match */
+  --stop: #b0231b;
+  --stop-down: #8a1a13;
+  --stop-wash: #fbeae8;
+
+  /* Type. 1rem is 20px at default browser settings. */
+  --font: 'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', Verdana, sans-serif;
+  --t-small: 0.85rem;
+  --t-body: 1rem;
+  --t-lead: 1.2rem;
+  --t-title: 1.5rem;
+  --t-main: 1.9rem;
+  --t-display: 2.7rem;
+
+  /* Space, on a 4px grid */
+  --s1: 0.2rem;
+  --s2: 0.4rem;
+  --s3: 0.6rem;
+  --s4: 0.8rem;
+  --s5: 1.2rem;
+  --s6: 1.6rem;
+  --s7: 2.4rem;
+  --s8: 3.6rem;
+
+  --radius: 14px;
+  --radius-small: 8px;
+  --tap: 58px;
+
+  --lift: 0 1px 2px rgb(16 27 51 / 0.12), 0 10px 28px -10px rgb(16 27 51 / 0.28);
+  --lift-high: 0 2px 4px rgb(16 27 51 / 0.14), 0 26px 60px -18px rgb(16 27 51 / 0.42);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --quick: 180ms;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --t-title: 1.35rem;
+    --t-main: 1.6rem;
+    --t-display: 1.95rem;
+    --s7: 1.8rem;
+    --s8: 2.6rem;
+  }
+}

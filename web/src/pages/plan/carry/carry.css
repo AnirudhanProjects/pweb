@@ -1,0 +1,68 @@
+/* The paper on the left, the phone lying on its edge, the work on the right. */
+
+.carry {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 36rem) auto minmax(0, 1fr);
+  align-items: start;
+}
+
+.carry:focus {
+  outline: none;
+}
+
+.carry-paper {
+  position: sticky;
+  top: var(--top);
+  height: calc(100dvh - var(--top));
+}
+
+.carry-stage {
+  position: sticky;
+  top: var(--top);
+  z-index: 1;
+  display: grid;
+  align-items: center;
+  height: calc(100dvh - var(--top));
+  margin-left: -7rem;
+}
+
+.carry-card .phone-screen {
+  padding: 3.2rem var(--s3) 0;
+}
+
+.carry-work {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s6);
+  min-width: 0;
+  max-width: 41rem;
+  padding: var(--s7) var(--s6) var(--s8) var(--s7);
+}
+
+.carry-scan {
+  display: flex;
+  align-items: center;
+  gap: var(--s5);
+}
+
+.carry-scan > svg {
+  flex: none;
+  width: 13rem;
+  background: var(--paper);
+  box-shadow: var(--lift);
+}
+
+.carry-scan > div {
+  display: grid;
+  gap: var(--s3);
+}
+
+.carry-open {
+  display: none;
+}
+
+.carry-note {
+  color: var(--ink-2);
+  font-size: var(--t-small);
+}

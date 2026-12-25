@@ -1,0 +1,180 @@
+/* The photo of the paper, and the marks on it. */
+
+.paper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--page-deep);
+}
+
+.paper-sheet {
+  position: absolute;
+  inset: 0 auto auto 0;
+  transform-origin: 0 0;
+  transition: transform 620ms var(--ease);
+  isolation: isolate;
+  box-shadow: var(--lift-high);
+}
+
+.paper-sheet > img {
+  width: 100%;
+  height: 100%;
+}
+
+.paper-loading {
+  width: 100%;
+  height: 100%;
+  background: var(--paper);
+}
+
+/* A slow band of light over the page while it is being read */
+.paper-light {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.paper-light::before {
+  content: '';
+  position: absolute;
+  inset: -30% 0 auto;
+  height: 30%;
+  background: linear-gradient(to bottom, transparent, rgb(255 255 255 / 0.62) 72%, rgb(255 255 255 / 0.95) 97%, transparent);
+  animation: paper-light 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes paper-light {
+  to {
+    transform: translateY(440%);
+  }
+}
+
+.paper-toggle {
+  position: absolute;
+  right: var(--s4);
+  bottom: var(--s4);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 48px;
+  padding: 0 var(--s4) 0 var(--s3);
+  border: 0;
+  border-radius: 24px;
+  background: var(--paper);
+  color: var(--pen);
+  font-size: var(--t-small);
+  font-weight: 650;
+  box-shadow: var(--lift);
+  cursor: pointer;
+}
+
+.paper-toggle:hover {
+  color: var(--pen-down);
+  background: var(--pen-wash);
+}
+
+/* Marks */
+
+.marks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.mark,
+.underline {
+  position: absolute;
+  max-width: none;
+  overflow: visible;
+  transform-origin: 0 50%;
+}
+
+.mark {
+  mix-blend-mode: multiply;
+}
+
+.mark path {
+  fill: var(--marker);
+}
+
+[data-state='unconfirmed'] .mark {
+  opacity: 0.42;
+}
+
+[data-state='confirmed'] .mark {
+  opacity: 0.6;
+}
+
+/* The stroke is drawn left to right, one line after another. */
+[data-state='active'] .mark,
+.underline {
+  animation: mark-draw 460ms var(--ease) backwards;
+  animation-delay: calc(var(--i) * 170ms + 140ms);
+}
+
+@keyframes mark-draw {
+  from {
+    clip-path: inset(-20% 100% -20% 0);
+  }
+  to {
+    clip-path: inset(-20% 0 -20% 0);
+  }
+}
+
+.underline path {
+  fill: none;
+  stroke: var(--stop);
+  stroke-width: 3px;
+  stroke-linecap: round;
+}
+
+.tick {
+  position: absolute;
+  width: 3.4%;
+  transform: translate(-128%, -56%);
+  overflow: visible;
+}
+
+.tick path {
+  fill: none;
+  stroke: var(--pen);
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 34;
+  animation: tick-draw 320ms var(--ease) backwards;
+}
+
+@keyframes tick-draw {
+  from {
+    stroke-dashoffset: 34;
+  }
+}
+
+/* One line cut from the page */
+
+.strip {
+  width: 100%;
+  background: var(--paper);
+  box-shadow: var(--lift);
+}
+
+.strip-window {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  max-height: 42dvh;
+  margin-inline: auto;
+}
+
+.strip-window > img {
+  width: 100%;
+  height: 100%;
+}
+
+.strip-window > .strip-sheet {
+  position: absolute;
+  max-width: none;
+  height: auto;
+}

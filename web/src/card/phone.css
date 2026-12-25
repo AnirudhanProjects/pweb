@@ -1,0 +1,102 @@
+.phone {
+  position: relative;
+  width: 17.6rem;
+  max-width: 100%;
+  height: 36rem;
+}
+
+.phone-body {
+  position: relative;
+  height: 100%;
+  padding: 11px;
+  border-radius: 48px;
+  background: var(--ink);
+  box-shadow:
+    inset 0 0 0 2px var(--ink-2),
+    var(--lift-high);
+}
+
+/* The side button */
+.phone-body::before {
+  content: '';
+  position: absolute;
+  top: 24%;
+  right: -4px;
+  width: 4px;
+  height: 11%;
+  border-radius: 0 3px 3px 0;
+  background: var(--ink-2);
+}
+
+/* The camera */
+.phone-body::after {
+  content: '';
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  width: 13px;
+  height: 13px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: var(--ink-2);
+}
+
+.phone-screen {
+  height: 100%;
+  overflow: hidden;
+  border-radius: 37px;
+}
+
+/* Two short buzzes */
+.phone[data-buzzing] .phone-body {
+  animation: phone-buzz 900ms linear 120ms;
+}
+
+@keyframes phone-buzz {
+  0%,
+  36%,
+  56%,
+  92%,
+  100% {
+    transform: none;
+  }
+  4%,
+  12%,
+  20%,
+  28%,
+  60%,
+  68%,
+  76%,
+  84% {
+    transform: translateX(-6px) rotate(-0.8deg);
+  }
+  8%,
+  16%,
+  24%,
+  32%,
+  64%,
+  72%,
+  80%,
+  88% {
+    transform: translateX(6px) rotate(0.8deg);
+  }
+}
+
+.phone-waves {
+  position: absolute;
+  top: 9%;
+  left: -34px;
+  width: 24px;
+  height: 72px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.phone-waves:last-child {
+  left: auto;
+  right: -34px;
+  transform: scaleX(-1);
+}

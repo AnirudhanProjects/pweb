@@ -1,0 +1,39 @@
+# Puts CarryCare on Render: one web service and one Postgres database, both on free plans.
+# How to use it is in docs/SETUP.md, step 4.
+
+services:
+  - type: web
+    name: carrycare
+    runtime: node
+    # Free is a tenth of a processor, so reading a photo takes a while. It falls asleep after 15 minutes
+    # without a visitor, needs about a minute to wake, and sends no reminders while it sleeps.
+    # For demo day use 1c-2g (or 0.5c-512mb): it never sleeps and reads much faster.
+    # To keep the free one awake instead, have an uptime checker open /healthz every 10 minutes.
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: carrycare-db
+          property: connectionString
+      # Render asks for these once. Each is optional: left empty, that part runs without the service.
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ELEVENLABS_API_KEY
+        sync: false
+      - key: WALLETWALLET_API_KEY
+        sync: false
+      - key: CLOUDINARY_URL
+        sync: false
+
+databases:
+  - name: carrycare-db
+    # Free stops working 30 days after it is made, and a workspace can have only one.
+    # To keep the data longer use 0.1c-256mb.
+    plan: free
+    # Only the web service above can connect. Nothing from the internet can.
+    ipAllowList: []

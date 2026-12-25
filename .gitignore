@@ -1,0 +1,16 @@
+node_modules/
+dist/
+
+# Local database and photos
+.data/
+
+# Keys
+.env
+.env.*
+!.env.example
+
+*.log
+.DS_Store
+
+# Local tool caches
+.impeccable/

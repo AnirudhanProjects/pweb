@@ -1,0 +1,44 @@
+.delete-open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--stop);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.delete-open:hover {
+  color: var(--stop-down);
+}
+
+.delete {
+  width: min(32rem, calc(100vw - 2 * var(--s4)));
+  padding: var(--s6);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--lift-high);
+}
+
+.delete::backdrop {
+  background: rgb(16 27 51 / 0.5);
+}
+
+.delete[open] {
+  display: grid;
+  gap: var(--s4);
+}
+
+.delete h2 {
+  font-size: var(--t-title);
+}
+
+.delete > div:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  margin-top: var(--s2);
+}

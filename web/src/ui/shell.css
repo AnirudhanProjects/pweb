@@ -1,0 +1,226 @@
+:root {
+  --top: 4.1rem;
+}
+
+.skip {
+  position: absolute;
+  left: var(--s4);
+  top: -5rem;
+  z-index: 20;
+  padding: var(--s3) var(--s4);
+  background: var(--paper);
+  border-radius: var(--radius);
+}
+
+.skip:focus {
+  top: var(--s3);
+}
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--s4);
+  min-height: var(--top);
+  padding: var(--s2) var(--s6);
+  background: var(--page);
+}
+
+.top[data-desk] {
+  border-bottom: 1px solid var(--line);
+}
+
+.top > .choice {
+  grid-column: 3;
+  justify-self: end;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  justify-self: start;
+  min-height: 48px;
+  color: var(--ink);
+  font-size: var(--t-lead);
+  font-weight: 750;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+}
+
+.brand-paper,
+.brand-fold,
+.brand-tick {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+
+.brand-paper {
+  fill: var(--paper);
+}
+
+.brand-tick {
+  stroke: var(--pen);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+}
+
+/* Progress */
+
+.flow ol {
+  display: flex;
+  gap: var(--s6);
+}
+
+.flow li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  padding-block: var(--s2);
+  color: var(--ink-2);
+  font-weight: 550;
+  border-bottom: 3px solid transparent;
+}
+
+.flow li[data-state='now'] {
+  color: var(--ink);
+  font-weight: 700;
+  border-color: var(--pen);
+}
+
+.flow li[data-state='done'] {
+  color: var(--pen);
+}
+
+.flow-count {
+  font-variant-numeric: tabular-nums;
+}
+
+.flow > p {
+  display: none;
+}
+
+/* The paper on the left, the work on the right */
+
+.desk {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+}
+
+.desk[data-paper='none'] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.desk-paper {
+  position: sticky;
+  top: var(--top);
+  height: calc(100dvh - var(--top));
+}
+
+.desk-work {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+  min-width: 0;
+  max-width: 41rem;
+  width: 100%;
+  margin-inline: auto;
+  padding: var(--s7) var(--s6) var(--s7);
+}
+
+.desk-strip {
+  display: none;
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s5);
+  padding: var(--s4) var(--s6);
+  color: var(--ink-2);
+  font-size: var(--t-small);
+}
+
+.bottom a,
+.bottom button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.bottom[data-desk] {
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 960px) {
+  .top {
+    grid-template-columns: auto 1fr;
+    padding-inline: var(--s4);
+  }
+
+  .top > .choice {
+    grid-column: 2;
+  }
+
+  .flow {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: calc(-1 * var(--s2));
+  }
+
+  .flow ol {
+    display: none;
+  }
+
+  .flow > p {
+    display: block;
+    padding-bottom: var(--s1);
+    font-size: var(--t-small);
+  }
+
+  .desk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .desk-paper {
+    display: none;
+  }
+
+  /* Before there is a line to talk about, the photo itself is the main thing to see. */
+  .desk[data-reading] .desk-paper {
+    display: block;
+    position: relative;
+    top: 0;
+    height: 52dvh;
+  }
+
+  .desk-strip {
+    display: block;
+    margin: calc(-1 * var(--s5)) calc(-1 * var(--s4)) 0;
+  }
+
+  .desk-work {
+    padding: var(--s5) var(--s4) var(--s6);
+  }
+
+  .bottom {
+    padding-inline: var(--s4);
+  }
+}
+
+@media (max-width: 420px) {
+  .brand span {
+    font-size: 1.05rem;
+  }
+
+  .top .choice span {
+    padding-inline: var(--s3);
+  }
+}

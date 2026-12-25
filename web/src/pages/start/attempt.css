@@ -1,0 +1,35 @@
+.attempt {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s3) var(--s4);
+}
+
+/* Without a photo or a button the words take the whole width. */
+.attempt > * {
+  grid-column: 1 / -1;
+}
+
+.attempt > .attempt-photo {
+  grid-column: 1;
+}
+
+.attempt > .attempt-photo ~ * {
+  grid-column: 2;
+}
+
+.attempt > .attempt-photo ~ .button {
+  grid-column: 1 / -1;
+}
+
+.attempt > .button {
+  justify-self: start;
+}
+
+.attempt-photo {
+  width: 4rem;
+  max-height: 5.4rem;
+  object-fit: cover;
+  background: var(--paper);
+  box-shadow: var(--lift);
+}

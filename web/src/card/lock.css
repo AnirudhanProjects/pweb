@@ -1,0 +1,65 @@
+.lock {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  height: 100%;
+  padding: 3.4rem var(--s3) var(--s4);
+  color: #fff;
+  text-align: center;
+}
+
+.lock-clock {
+  font-size: calc(var(--t-display) * 1.7);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.lock-clock span {
+  margin-left: -0.6em;
+  font-size: var(--t-lead);
+  letter-spacing: 0;
+}
+
+.lock-note {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 var(--s3);
+  width: 100%;
+  margin-top: var(--s7);
+  padding: var(--s4);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+  animation: lock-note 240ms var(--ease) backwards;
+}
+
+.lock-note img {
+  grid-row: span 2;
+  margin-top: 0.1rem;
+}
+
+.lock-note p:first-of-type {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+
+.lock-note time {
+  color: var(--ink-2);
+  font-size: var(--t-small);
+}
+
+.lock-note p:last-child {
+  font-size: var(--t-lead);
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+@keyframes lock-note {
+  from {
+    opacity: 0;
+    transform: translateY(-1.6rem);
+  }
+}

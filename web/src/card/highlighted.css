@@ -1,0 +1,59 @@
+/* The same highlighter as on the photo, over words set on a white surface. */
+
+.highlighted {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  max-width: 100%;
+  background: none;
+  color: inherit;
+}
+
+.highlighted svg {
+  position: absolute;
+  z-index: -1;
+  max-width: none;
+  overflow: visible;
+  scale: 1.03 0.92;
+  animation: highlighted-draw 460ms var(--ease) backwards;
+  animation-delay: calc(var(--i) * 170ms + 140ms);
+}
+
+.highlighted path {
+  fill: var(--marker);
+}
+
+@keyframes highlighted-draw {
+  from {
+    clip-path: inset(-20% 100% -20% 0);
+  }
+  to {
+    clip-path: inset(-20% 0 -20% 0);
+  }
+}
+
+/* Long enough to see from across a table, then the words stand on their own again. */
+.highlighted[data-brief] {
+  --stay: 6s;
+}
+
+.highlighted[data-brief] svg {
+  animation:
+    highlighted-draw 460ms var(--ease) backwards,
+    highlighted-leave 500ms linear var(--stay) forwards;
+  animation-delay: calc(var(--i) * 170ms + 140ms), var(--stay);
+}
+
+@keyframes highlighted-leave {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Already drawn, and it stays: a stroke that comes and goes is movement too. */
+@media (prefers-reduced-motion: reduce) {
+  .highlighted svg,
+  .highlighted[data-brief] svg {
+    animation: none;
+  }
+}

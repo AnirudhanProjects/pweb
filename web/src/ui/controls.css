@@ -1,0 +1,248 @@
+.button {
+  --face: var(--paper);
+  --words: var(--pen);
+  --edge: var(--pen);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s3);
+  min-height: var(--tap);
+  padding: var(--s3) var(--s5);
+  border: 2px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--face);
+  color: var(--words);
+  font-size: var(--t-body);
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background var(--quick),
+    border-color var(--quick),
+    color var(--quick),
+    transform 90ms;
+}
+
+.button:hover {
+  --face: var(--pen-wash);
+  --words: var(--pen-down);
+  --edge: var(--pen-down);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button:focus-visible {
+  border-radius: var(--radius);
+}
+
+.button[data-look='primary'] {
+  --face: var(--pen);
+  --words: #fff;
+  --edge: var(--pen);
+}
+
+.button[data-look='primary']:hover {
+  --face: var(--pen-down);
+  --edge: var(--pen-down);
+}
+
+.button[data-look='quiet'] {
+  --face: transparent;
+  --edge: transparent;
+  padding-inline: var(--s3);
+}
+
+.button[data-look='quiet'] span {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.button[data-look='quiet']:hover {
+  --face: var(--pen-wash);
+}
+
+.button[data-look='stop'] {
+  --words: var(--stop);
+  --edge: var(--stop);
+}
+
+.button[data-look='stop']:hover {
+  --face: var(--stop-wash);
+  --words: var(--stop-down);
+  --edge: var(--stop-down);
+}
+
+.button[data-wide] {
+  width: 100%;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+}
+
+.button:disabled:not([data-busy]) {
+  --face: transparent;
+  --words: var(--ink-2);
+  --edge: var(--line);
+}
+
+.button[data-busy] {
+  cursor: progress;
+}
+
+.button[data-busy] span::after {
+  content: '';
+  display: inline-block;
+  width: 1.2em;
+  text-align: left;
+  animation: button-dots 1.2s steps(1) infinite;
+}
+
+@keyframes button-dots {
+  0% {
+    content: '';
+  }
+  25% {
+    content: '.';
+  }
+  50% {
+    content: '..';
+  }
+  75% {
+    content: '...';
+  }
+}
+
+/* Field */
+
+.field {
+  display: grid;
+  gap: var(--s1);
+}
+
+.field label {
+  font-weight: 650;
+}
+
+.field input {
+  width: 100%;
+  min-height: var(--tap);
+  padding: var(--s3) var(--s4);
+  border: 2px solid var(--ink-2);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.field input::placeholder {
+  color: var(--ink-2);
+  opacity: 1;
+}
+
+.field input:focus-visible {
+  outline-offset: 1px;
+  border-color: var(--pen);
+  border-radius: var(--radius);
+}
+
+.field p {
+  color: var(--ink-2);
+  font-size: var(--t-small);
+}
+
+.field[data-problem] input {
+  border-color: var(--stop);
+}
+
+.field[data-problem] p {
+  color: var(--stop);
+  font-weight: 600;
+}
+
+/* Choice */
+
+.choice legend {
+  margin-bottom: var(--s2);
+  font-weight: 650;
+}
+
+.choice > div {
+  display: inline-flex;
+  flex-wrap: wrap;
+  padding: 3px;
+  border-radius: var(--radius);
+  background: var(--page-deep);
+}
+
+.choice label {
+  position: relative;
+  cursor: pointer;
+}
+
+.choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choice span {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  padding: 0 var(--s4);
+  border-radius: 11px;
+  color: var(--ink);
+  font-size: var(--t-small);
+  font-weight: 600;
+  transition: background var(--quick);
+}
+
+.choice input:hover + span {
+  background: rgb(255 255 255 / 0.5);
+}
+
+.choice input:checked + span {
+  background: var(--paper);
+  color: var(--pen);
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgb(16 27 51 / 0.22);
+}
+
+.choice input:focus-visible + span {
+  outline: 3px solid var(--pen);
+  outline-offset: 2px;
+}
+
+/* Notice */
+
+.notice {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s3);
+  padding: var(--s4);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.notice > svg {
+  margin-top: 0.12rem;
+  color: var(--pen);
+}
+
+.notice[data-tone='problem'] {
+  background: var(--stop-wash);
+}
+
+.notice[data-tone='problem'] > svg {
+  color: var(--stop);
+}
