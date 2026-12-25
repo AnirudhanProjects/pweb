@@ -65,6 +65,8 @@ export interface PlanRecord {
   readId: string | null;
   reader: Reader['name'];
   crossChecked: boolean;
+  /** The paper prints that it is a sample, not a real patient. Only then may the card name medicines. */
+  sample: boolean;
   lang: Lang;
   timezone: string;
   firstName: string | null;

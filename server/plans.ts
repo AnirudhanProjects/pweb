@@ -234,6 +234,7 @@ export function createPlans(deps: Deps, reminders: Reminders) {
         plan.items = result.items;
         plan.leftovers = result.leftovers;
         plan.crossChecked = result.crossChecked;
+        plan.sample = result.sample;
       });
     } catch (error) {
       const code = whyFailed(error);
@@ -287,7 +288,8 @@ export function createPlans(deps: Deps, reminders: Reminders) {
 
   /** Someone looking at the code to scan wants to see it arrive. After that, once a minute is plenty. */
   function countInstalls({ id, card }: PlanRecord): void {
-    if (card?.provider !== wallet.name) return;
+    // The preview counts its install when the patient page first opens.
+    if (card?.provider !== wallet.name || card.provider === 'preview') return;
     const at = now().getTime();
     if (at - (counted.get(id) ?? 0) < (card.installs === 0 ? 4 * SECOND : 60 * SECOND)) return;
     if (counted.size > 1000) counted.clear();
@@ -339,6 +341,7 @@ export function createPlans(deps: Deps, reminders: Reminders) {
         readId: null,
         reader: reader.name,
         crossChecked: false,
+        sample: false,
         lang,
         timezone,
         firstName: null,
@@ -378,6 +381,7 @@ export function createPlans(deps: Deps, reminders: Reminders) {
           readError: null,
           readId,
           reader: reader.name,
+          sample: false,
           photo: null,
           photoRef: null,
         } satisfies Partial<PlanRecord>);

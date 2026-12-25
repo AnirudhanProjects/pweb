@@ -25,6 +25,7 @@ export function faceOf(plan: PlanRecord, card: StoredCard, steps: Step[], public
     caregiverUrl: caregiverUrl(publicUrl, card),
     patientUrl: patientUrl(publicUrl, card),
     notification,
+    sample: plan.sample,
   });
 }
 
@@ -59,6 +60,7 @@ export function planView(plan: PlanRecord, steps: Step[], publicUrl: string, now
     photo: plan.photo,
     reader: plan.reader,
     crossChecked: plan.crossChecked,
+    sample: plan.sample,
     items: plan.items,
     leftovers: plan.leftovers,
     teachback: plan.teachback && teachbackView(plan.teachback),

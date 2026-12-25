@@ -9,13 +9,13 @@ import type { HttpBindings } from '@hono/node-server';
 import { Hono, type Context } from 'hono';
 import { createMiddleware } from 'hono/factory';
 import { z } from 'zod';
-import type { HeardFacts } from '../shared/teachback/index.ts';
-import type { ApiError, AppStatus, EvalSummary, Lang, QuestionKind } from '../shared/types.ts';
+import type { ApiError, AppStatus, EvalSummary } from '../shared/types.ts';
 import type { Db } from './db/index.ts';
 import { findByLink, findByOwner, type PlanRecord } from './db/plans.ts';
 import { webApp } from './files.ts';
 import { createRateLimit, HttpProblem, notFound, readJson, readUpload, type Costly } from './limits.ts';
 import { BadPicture } from './media/index.ts';
+import type { Interpreter } from './interpret.ts';
 import { createPlans } from './plans.ts';
 import type { Media, Reader, Voice, Wallet } from './ports.ts';
 import { createReminders, within } from './steps.ts';
@@ -27,7 +27,7 @@ export interface Deps {
   voice: Voice;
   wallet: Wallet;
   /** Turns words the code could not follow into plain facts, without seeing the right answer. Null when there is no key for it. */
-  interpret: ((kind: QuestionKind, heard: string, lang: Lang) => Promise<HeardFacts | null>) | null;
+  interpret: Interpreter | null;
   /** Address phones can reach, no trailing slash. */
   publicUrl: string;
   retentionDays: number;

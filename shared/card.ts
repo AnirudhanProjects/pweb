@@ -21,6 +21,11 @@ export interface FaceInput {
   patientUrl: string;
   /** The phone buzzes when this differs from the text it already has, so a silent change repeats the old one. */
   notification: string | null;
+  /**
+   * The paper prints that it is a sample and not a real patient. Only then may the card name medicines,
+   * amounts, clinics, signs or the person: wallet services do not allow a real person's health details on a card.
+   */
+  sample: boolean;
 }
 
 /** The most the wallet service accepts. Anything longer is refused and the phone keeps its old card. */
@@ -91,6 +96,10 @@ const words = {
     page: 'Your page: mark steps done, check a bottle',
     moreOnPage: (n: number) => `And ${n} more on your page. The link is below.`,
     continued: (label: string) => `${label} (more)`,
+    nextStep: 'Next step',
+    noStep: 'No step coming up',
+    openPage: 'What to do: open your page',
+    whatToDo: 'Your page says what to do at each time.',
   },
   es: {
     at: (time: string) => `${time.startsWith('1:') ? 'a la' : 'a las'} ${time}`,
@@ -138,6 +147,10 @@ const words = {
     page: 'Su página: marque pasos, revise un frasco',
     moreOnPage: (n: number) => `Y ${n} más en su página. El enlace está abajo.`,
     continued: (label: string) => `${label} (sigue)`,
+    nextStep: 'Próximo paso',
+    noStep: 'No hay pasos próximos',
+    openPage: 'Qué hacer: abra su página',
+    whatToDo: 'Su página dice qué hacer a cada hora.',
   },
 } satisfies Record<Lang, unknown>;
 
@@ -178,9 +191,28 @@ export function buildFace(input: FaceInput): CardFace {
     steps,
     current: currentStep(steps, Date.parse(input.now)),
   };
+  if (!input.sample) return privateFace(c, input);
   return {
     ...(c.current ? stepFront(c, c.current) : quietFront(c)),
     back: backOf(c, input.patientUrl),
+    barcode: input.caregiverUrl,
+    notification: input.notification,
+  };
+}
+
+/**
+ * A real person's card: a day, a time and the link to their own page, which says the rest. Nothing on
+ * it names a medicine, an amount, a clinic, a sign or the person, on the front or the back.
+ */
+function privateFace(c: Context, input: FaceInput): CardFace {
+  const { t } = c;
+  const when = c.current && clockIn(c.current.dueAt, c.timezone);
+  const page: CardField = { label: t.page, value: input.patientUrl };
+  return {
+    header: when ? { label: capital(weekday(when.date, c.lang)), value: formatTime(when.time, c.lang) } : { label: t.plan, value: t.seeDetails },
+    primary: when ? { label: t.nextStep, value: capital(whenIs(c, when.date, when.time, '')) } : { label: t.nextStep, value: t.noStep },
+    secondary: [{ label: t.openPage, value: t.seeDetails }],
+    back: [{ label: t.nextStep, value: t.whatToDo }, page],
     barcode: input.caregiverUrl,
     notification: input.notification,
   };
