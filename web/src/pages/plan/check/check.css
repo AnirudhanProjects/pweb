@@ -1,0 +1,304 @@
+/* One line in plain words, part by part */
+
+.line-card {
+  display: grid;
+  gap: var(--s4);
+  padding: var(--s5);
+  background: var(--paper);
+  box-shadow: var(--lift);
+}
+
+.line-card[data-compact] {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.line-title {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s3);
+  align-items: start;
+}
+
+.line-title > svg {
+  margin-top: 0.15rem;
+  color: var(--pen);
+}
+
+.line-title strong {
+  display: block;
+  font-size: var(--t-title);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.line-card[data-compact] .line-title strong {
+  font-size: var(--t-lead);
+}
+
+.line-title > span > span {
+  display: block;
+  color: var(--ink-2);
+}
+
+/* Stop and danger in red pen, always beside its words and icon */
+.line-card[data-red] .line-title > svg,
+.line-card[data-red] .line-title strong {
+  color: var(--stop);
+}
+
+.line-facts {
+  display: grid;
+  gap: var(--s3);
+}
+
+.line-facts > div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 2fr) 5fr;
+  gap: var(--s1) var(--s4);
+  padding-bottom: var(--s3);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.line-facts > div:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.line-facts dt {
+  color: var(--ink-2);
+}
+
+.line-facts dd {
+  font-weight: 650;
+}
+
+.line-facts > div[data-missing] dd {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  color: var(--stop);
+}
+
+.line-source span:first-child {
+  color: var(--ink-2);
+}
+
+@media (max-width: 520px) {
+  .line-facts > div {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The check itself */
+
+.check {
+  display: grid;
+  gap: var(--s5);
+}
+
+.check > h1 {
+  font-size: var(--t-main);
+}
+
+.check-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3);
+}
+
+.check-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: var(--t-small);
+}
+
+.check-foot p:only-child {
+  margin-left: auto;
+}
+
+.check-group {
+  display: grid;
+  gap: var(--s4);
+}
+
+.check-group > li {
+  display: grid;
+  gap: var(--s3);
+  padding: var(--s5);
+  background: var(--paper);
+  border-left: 4px solid transparent;
+  box-shadow: var(--lift);
+  transition: border-color var(--quick);
+}
+
+.check-group > li[data-shown] {
+  border-left-color: var(--pen);
+}
+
+.check-group > li[data-state='removed'] .line-card {
+  opacity: 0.6;
+}
+
+.check-group > li[data-state='removed'] .line-title strong {
+  text-decoration: line-through;
+}
+
+.check-settled {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2) var(--s4);
+}
+
+.check-settled p,
+.check-red {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--s2);
+  font-weight: 650;
+}
+
+.check-settled p svg {
+  color: var(--pen);
+}
+
+.check-red {
+  color: var(--stop);
+}
+
+.check-red svg {
+  flex: none;
+  margin-top: 0.1rem;
+}
+
+.check-quiet {
+  color: var(--ink-2);
+  font-size: var(--t-small);
+}
+
+.check-leftover {
+  padding: var(--s5);
+  background: var(--paper);
+  box-shadow: var(--lift);
+  font-size: var(--t-lead);
+}
+
+.check-type {
+  display: grid;
+  gap: var(--s3);
+}
+
+.check-reader {
+  display: grid;
+  gap: var(--s2);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--line);
+}
+
+.check-reader h2 {
+  font-size: var(--t-lead);
+}
+
+/* The edit form */
+
+.edit {
+  display: grid;
+  gap: var(--s5);
+}
+
+.edit-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--s4);
+  align-items: start;
+}
+
+.edit-select {
+  width: 100%;
+  min-height: var(--tap);
+  padding: var(--s3) var(--s4);
+  border: 2px solid var(--ink-2);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.edit-select:focus-visible {
+  outline-offset: 1px;
+  border-color: var(--pen);
+  border-radius: var(--radius);
+}
+
+.edit-check {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  min-height: var(--tap);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.edit-check input {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  accent-color: var(--pen);
+}
+
+.edit-times {
+  display: grid;
+  gap: var(--s3);
+  justify-items: start;
+}
+
+.edit-times legend {
+  margin-bottom: var(--s2);
+  font-weight: 650;
+}
+
+.edit-times ul {
+  display: grid;
+  gap: var(--s2);
+}
+
+.edit-times li {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.edit-times input {
+  min-height: var(--tap);
+  padding: var(--s3) var(--s4);
+  border: 2px solid var(--ink-2);
+  border-radius: var(--radius);
+  background: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+
+.edit-times[data-problem] input {
+  border-color: var(--stop);
+}
+
+.edit-times > p {
+  color: var(--ink-2);
+}
+
+.edit-note {
+  color: var(--ink-2);
+  font-size: var(--t-small);
+}
+
+.edit-times[data-problem] .edit-note {
+  color: var(--stop);
+  font-weight: 600;
+}

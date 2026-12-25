@@ -1,0 +1,140 @@
+.how {
+  flex: 1;
+  display: grid;
+  align-content: start;
+  gap: var(--s7);
+  width: 100%;
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: var(--s7) var(--s5) var(--s8);
+}
+
+.how:focus {
+  outline: none;
+}
+
+.how > h1 {
+  font-size: var(--t-display);
+}
+
+.how-lead {
+  margin-top: calc(-1 * var(--s5));
+  font-size: var(--t-lead);
+}
+
+.how-rule {
+  display: grid;
+  gap: var(--s4);
+  padding: var(--s6);
+  background: var(--paper);
+  box-shadow: var(--lift);
+}
+
+.how-motto {
+  font-size: var(--t-main);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+}
+
+.how-motto span {
+  display: block;
+}
+
+.how-section {
+  display: grid;
+  gap: var(--s4);
+}
+
+.how-steps {
+  display: grid;
+  gap: var(--s4);
+}
+
+.how-steps li {
+  display: grid;
+  grid-template-columns: 2.4rem 1fr;
+  gap: var(--s3);
+  align-items: start;
+}
+
+.how-count {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.how-services {
+  display: grid;
+}
+
+.how-services li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s3);
+  padding-block: var(--s4);
+  border-top: 1px solid var(--line);
+}
+
+.how-services li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.how-services li > svg {
+  margin-top: 0.15rem;
+  color: var(--ink-2);
+}
+
+.how-services li[data-live] > svg {
+  color: var(--pen);
+}
+
+.how-badge {
+  display: inline-block;
+  margin-left: var(--s2);
+  padding: 0 var(--s2);
+  border: 1.5px solid var(--ink-2);
+  border-radius: var(--radius-small);
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  font-weight: 650;
+}
+
+.how-services li[data-live] .how-badge {
+  border-color: var(--pen);
+  color: var(--pen);
+}
+
+.how-numbers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--s5);
+}
+
+.how-numbers > section {
+  display: grid;
+  align-content: start;
+  gap: var(--s3);
+  padding: var(--s5);
+  background: var(--paper);
+  box-shadow: var(--lift);
+}
+
+.how-numbers ul {
+  display: grid;
+  gap: var(--s2);
+}
+
+.how-numbers li {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.how-numbers li[data-danger] {
+  color: var(--stop);
+}

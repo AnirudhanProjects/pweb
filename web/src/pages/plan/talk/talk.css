@@ -1,0 +1,118 @@
+.talk {
+  display: grid;
+  gap: var(--s5);
+}
+
+.talk > h1 {
+  font-size: var(--t-main);
+  min-height: 2.4em;
+}
+
+/* While the voice speaks, the words it says are the caption. */
+.talk > h1[data-speaking] {
+  transition: opacity var(--quick);
+}
+
+.talk-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3);
+}
+
+.talk-closing {
+  font-size: var(--t-lead);
+}
+
+.talk-transcript {
+  display: grid;
+  gap: var(--s4);
+  padding: var(--s5);
+  background: var(--paper);
+  box-shadow: var(--lift);
+}
+
+.talk-transcript > li {
+  display: grid;
+  gap: var(--s2);
+}
+
+.talk-transcript > li + li {
+  padding-top: var(--s4);
+  border-top: 1px solid var(--line-soft);
+}
+
+.talk-heard {
+  font-weight: 650;
+}
+
+.talk-heard span {
+  color: var(--ink-2);
+  font-weight: 400;
+}
+
+.talk-status {
+  min-height: 1.5em;
+  color: var(--ink-2);
+}
+
+.talk-answer {
+  display: grid;
+  gap: var(--s4);
+}
+
+.talk-type {
+  display: grid;
+  gap: var(--s3);
+}
+
+.talk-level {
+  position: relative;
+  display: inline-block;
+  width: 5rem;
+  height: 0.6rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--page-deep);
+}
+
+.talk-level > span {
+  position: absolute;
+  inset: 0;
+  background: var(--pen);
+  transform-origin: left center;
+  transform: scaleX(var(--level, 0));
+}
+
+.talk-foot {
+  display: grid;
+  gap: var(--s3);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: var(--t-small);
+}
+
+.talk-foot > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s1) var(--s4);
+}
+
+.talk-mute {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: var(--tap);
+  color: var(--ink);
+  font-size: var(--t-body);
+  cursor: pointer;
+}
+
+.talk-mute input {
+  width: 1.4rem;
+  height: 1.4rem;
+  margin: 0;
+  accent-color: var(--pen);
+}

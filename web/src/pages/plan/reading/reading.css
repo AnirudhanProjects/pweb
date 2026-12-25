@@ -1,0 +1,107 @@
+.reading {
+  display: grid;
+  gap: var(--s5);
+}
+
+.reading > h2 {
+  font-size: var(--t-lead);
+}
+
+.reading-scan {
+  display: flex;
+  align-items: center;
+  gap: var(--s5);
+}
+
+.reading-scan > svg {
+  flex: none;
+  width: 12rem;
+  box-shadow: var(--lift);
+}
+
+.reading-scan > div {
+  display: grid;
+  gap: var(--s3);
+}
+
+.reading-link {
+  font-size: var(--t-small);
+  overflow-wrap: anywhere;
+}
+
+.reading-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+}
+
+.reading-samples {
+  display: grid;
+  gap: var(--s3);
+  padding-top: var(--s5);
+  border-top: 1px solid var(--line);
+}
+
+.reading-samples h2 {
+  font-size: var(--t-lead);
+}
+
+.reading-stages {
+  display: grid;
+  gap: var(--s4);
+}
+
+.reading-stages li {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  gap: var(--s3);
+  align-items: center;
+  color: var(--ink-2);
+  transition: color var(--quick);
+}
+
+.reading-stages li[data-state='now'] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.reading-stages li[data-state='done'] {
+  color: var(--ink);
+}
+
+.reading-stages li[data-state='done'] svg {
+  color: var(--pen);
+}
+
+.reading-dot,
+.reading-pulse {
+  justify-self: center;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+}
+
+.reading-pulse {
+  border-color: var(--pen);
+  background: var(--pen);
+  animation: reading-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes reading-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.reading-note {
+  color: var(--ink-2);
+  font-size: var(--t-small);
+}
+
+@media (max-width: 640px) {
+  .reading-scan {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

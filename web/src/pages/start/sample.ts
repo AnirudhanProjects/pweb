@@ -1,6 +1,6 @@
 /** The sample paper on the start page, and what the app makes of four of its lines. */
 import { formatDate, formatTime, joinList, localize, medicineNickname } from '../../../../shared/format.ts';
-import type { Lang, Mark, Photo, PlanItem } from '../../../../shared/types.ts';
+import type { FollowupItem, Lang, Mark, MedicineItem, Photo, PlanItem, StopItem, WarningItem } from '../../../../shared/types.ts';
 import type { IconName } from '../../ui/Icon.tsx';
 import heart from '../../../../demo/photos/heart.jpg';
 
@@ -14,7 +14,7 @@ function line<T extends PlanItem>(item: Omit<T, 'box' | 'status' | 'flag' | 'edi
 
 /** In the order they are printed, so the paper only ever moves one way. */
 export const sampleItems: PlanItem[] = [
-  line({
+  line<MedicineItem>({
     id: 'water-pill',
     kind: 'medicine',
     sourceText: 'Furosemide 40 mg (water pill). Take 1 tablet by mouth 2 times a day, at 8:00 AM and 2:00 PM. Do not take it at bedtime.',
@@ -33,7 +33,7 @@ export const sampleItems: PlanItem[] = [
     notes: [{ en: 'Do not take it at bedtime.', es: 'No la tome a la hora de dormir.' }],
     change: 'changed',
   }),
-  line({
+  line<StopItem>({
     id: 'stop',
     kind: 'stop',
     sourceText: 'Ibuprofen (Advil, Motrin). It can make your body hold fluid.',
@@ -42,7 +42,7 @@ export const sampleItems: PlanItem[] = [
     aliases: ['Advil', 'Motrin'],
     reason: { en: 'It can make your body hold fluid.', es: 'Puede hacer que su cuerpo retenga líquido.' },
   }),
-  line({
+  line<WarningItem>({
     id: 'danger',
     kind: 'warning',
     sourceText: 'Call 911 if you have chest pain.',
@@ -50,7 +50,7 @@ export const sampleItems: PlanItem[] = [
     sign: { en: 'You have chest pain.', es: 'Tiene dolor en el pecho.' },
     action: 'call_911',
   }),
-  line({
+  line<FollowupItem>({
     id: 'visit',
     kind: 'followup',
     sourceText: 'Dr. Okafor, Heart Clinic. Thursday, January 14, 2027 at 10:30 AM.',
