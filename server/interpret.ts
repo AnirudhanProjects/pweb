@@ -60,7 +60,7 @@ Hours are 0 to 23 exactly as said; when they did not say morning or evening, kee
 Set "lost" when they say they do not know, do not remember, or ask to hear it again.
 Set "unsure" whenever anything could be taken two ways, or the answer contains a condition, an exception, a story or anything you cannot express in these fields. When in doubt, set "unsure".
 Medicines: copy the words used in "said" and give the stance: answer (just named), stop, keep (still takes it), not (says it is not this one), aside (only mentioned).
-The words come from speech-to-text and may be in English or Spanish, with misheard words.`;
+The words come from speech-to-text and may be in English or French, with misheard words.`;
 
 /** Long enough for one short answer, short enough that the person is not left waiting. */
 const LIMIT_MS = 9_000;
@@ -82,7 +82,7 @@ export function createInterpreter(config: Pick<Config, 'anthropic'>, connection:
         messages: [
           {
             role: 'user',
-            content: `Question asked (${lang === 'es' ? 'in Spanish' : 'in English'}): ${QUESTION[kind]}\nThe person said:\n<answer>${heard}</answer>`,
+            content: `Question asked (${lang === 'fr' ? 'in French' : 'in English'}): ${QUESTION[kind]}\nThe person said:\n<answer>${heard}</answer>`,
           },
         ],
       },

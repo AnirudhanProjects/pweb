@@ -9,10 +9,10 @@ export interface SpeechVoice {
   default: boolean;
 }
 
-/** Closest to home first: Spanish-speaking patients in the United States mostly hear Latin American Spanish. */
+/** Closest to home first: the screens are written in Canadian French. */
 const regions: Record<Lang, string[]> = {
   en: ['en-us', 'en-ca', 'en-gb', 'en-au'],
-  es: ['es-us', 'es-mx', 'es-419', 'es-co', 'es-pe', 'es-pr', 'es-es'],
+  fr: ['fr-ca', 'fr-fr', 'fr-be', 'fr-ch'],
 };
 const lifelike = /natural|neural|premium|enhanced|siri/i;
 const calmNames = /\b(?:ava|jenny|emma|aria|michelle|samantha|allison|dalia|paloma|paulina|sabina|m[oó]nica|elvira)\b/i;
@@ -20,7 +20,7 @@ const calmNames = /\b(?:ava|jenny|emma|aria|michelle|samantha|allison|dalia|palo
 const unfit =
   /\b(?:albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|kathy|ralph|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|ana|maisie)\b/i;
 
-/** Android writes "es_US" where others write "es-US". */
+/** Android writes "fr_CA" where others write "fr-CA". */
 export const voiceLang = (voice: Pick<SpeechVoice, 'lang'>) => voice.lang.replace('_', '-');
 
 function score(voice: SpeechVoice, lang: Lang): number {

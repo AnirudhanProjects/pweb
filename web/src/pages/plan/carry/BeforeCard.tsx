@@ -16,13 +16,13 @@ const strings = defineStrings(
     failed: 'The card was not made. Check your connection, then press the button again.',
   },
   {
-    all: 'Sus respuestas coinciden con su papel',
-    some: (known: number, total: number) => `${known} de sus ${total} respuestas coinciden con su papel`,
-    none: 'Pidamos a su enfermera que repase esto con usted',
-    ready: 'Su plan está listo',
-    next: 'Ahora llévelo con usted. Su teléfono mostrará el próximo paso y vibrará cuando sea la hora.',
-    make: 'Ponerlo en mi teléfono',
-    failed: 'La tarjeta no se hizo. Revise su conexión y presione el botón otra vez.',
+    all: 'Vos réponses concordent avec votre feuille',
+    some: (known: number, total: number) => `${known} de vos ${total} réponses concordent avec votre feuille`,
+    none: 'Demandons à votre infirmière de revoir ceci avec vous',
+    ready: 'Votre plan est prêt',
+    next: 'Emportez-le maintenant. Votre téléphone montrera la prochaine étape et vibrera quand ce sera l’heure.',
+    make: 'Le mettre sur mon téléphone',
+    failed: 'La carte n’a pas été créée. Vérifiez votre connexion et appuyez de nouveau.',
   },
 );
 

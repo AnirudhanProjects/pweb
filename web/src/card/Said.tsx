@@ -8,7 +8,7 @@ export function Said({ text }: { text: Localized }) {
   if (translated) return words;
   return (
     <>
-      <span lang="en">{words}</span> (en inglés)
+      <span lang="en">{words}</span> (en anglais)
     </>
   );
 }

@@ -26,11 +26,11 @@ export interface OfferedVoice {
 }
 
 const welcome =
-  /\b(?:warm|calm|clear|gentle|soft|soothing|reassuring|friendly|kind|caring|patient|natural|relaxed|mature|trusted|helpful|articulate|c[aá]lid[ao]|suave|tranquil[ao]|clar[ao]|amable|seren[ao])\b/g;
+  /\b(?:warm|calm|clear|gentle|soft|soothing|reassuring|friendly|kind|caring|patient|natural|relaxed|mature|trusted|helpful|articulate|chaleureu(?:x|se)|douce?|calme|claire?|aimable|pos[eé]e?)\b/g;
 const unwelcome =
   /\b(?:characters?|cartoon|villain|monster|warrior|trickster|intense|hyped?|energetic|excited|upbeat|shouting|whisper\w*|raspy|husky|sassy|quirky|robot\w*|creepy|asmr|horror|child\w*|dramatic|sarcastic)\b/g;
-/** Rosa and most people reading Spanish papers in the United States hear these every day. */
-const latinAmerican = /\b(?:latin\w*|mexican\w*|colombian\w*|peruvian\w*|argentin\w*|chilean\w*|venezuelan\w*|es-(?:mx|us|419|co|pe|ar|cl))\b/;
+/** The French of Canada, which is what the screens are written in. */
+const canadian = /\b(?:canad\w*|qu[eé]b\w*|fr-ca)\b/;
 
 const distinct = (text: string, words: RegExp) => new Set(text.match(words)).size;
 
@@ -45,9 +45,9 @@ function score(voice: OfferedVoice, lang: Lang): number {
   else if (spokenHere.length > 0) points += 5;
   else if (native !== null) points -= 4;
 
-  if (lang === 'es') {
+  if (lang === 'fr') {
     const accents = [voice.accent, voice.locale, labels.accent, labels.locale, ...spokenHere.flatMap((v) => [v.accent, v.locale])];
-    if (latinAmerican.test(accents.join(' ').toLowerCase())) points += 2;
+    if (canadian.test(accents.join(' ').toLowerCase())) points += 2;
   }
   // Voices about to be taken away, billed at a higher rate, or checked by a slower safety step.
   if (voice.category === 'premade' || voice.sharing?.disable_at_unix) points -= 3;

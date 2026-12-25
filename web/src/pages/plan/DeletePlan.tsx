@@ -16,12 +16,12 @@ const strings = defineStrings(
     failed: 'It was not deleted. Check your connection and try again.',
   },
   {
-    open: 'Borrar todo',
-    title: '¿Borrar este plan para siempre?',
-    what: 'Se borran la foto, las instrucciones y sus respuestas. Los enlaces que compartió dejan de funcionar. La tarjeta de su teléfono queda vacía y desactivada, y ya la puede quitar de su billetera. Esto no se puede deshacer.',
-    keep: 'Conservarlo',
-    delete: 'Borrar todo',
-    failed: 'No se borró. Revise su conexión e inténtelo otra vez.',
+    open: 'Tout supprimer',
+    title: 'Supprimer ce plan pour toujours\u00a0?',
+    what: 'La photo, les consignes et vos réponses sont supprimées. Les liens partagés cessent de fonctionner. La carte sur votre téléphone est vidée et désactivée\u00a0: vous pouvez la retirer de votre portefeuille. C’est irréversible.',
+    keep: 'Le garder',
+    delete: 'Tout supprimer',
+    failed: 'Rien n’a été supprimé. Vérifiez votre connexion et réessayez.',
   },
 );
 

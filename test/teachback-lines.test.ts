@@ -6,7 +6,7 @@ import { buildClosing, buildIntro, pickQuestions, reply } from '../shared/teachb
 import type { Clash, Graded } from '../shared/teachback/facts.ts';
 import type { Lang, Line, Outcome, PlanItem, QuestionKind, Verdict } from '../shared/types.ts';
 
-const langs: Lang[] = ['en', 'es'];
+const langs: Lang[] = ['en', 'fr'];
 const papers: ScenarioName[] = ['heart', 'stained'];
 
 const graded = (verdict: Verdict, more: Partial<Graded> = {}): Graded => ({ verdict, got: [], missing: [], clashes: [], halfOpen: false, ...more });
@@ -66,7 +66,7 @@ test('the same questions in both languages, so a language switch keeps them', ()
   for (const paper of papers) {
     assert.deepEqual(
       pickQuestions(scenarios[paper], 'en').map((q) => q.id),
-      pickQuestions(scenarios[paper], 'es').map((q) => q.id),
+      pickQuestions(scenarios[paper], 'fr').map((q) => q.id),
     );
   }
 });
@@ -111,13 +111,13 @@ for (const lang of langs) {
     const all = everything(items, lang);
     for (const line of all) {
       assert.doesNotMatch(line.text, /Furosemide|Ibuprofen|Advil|Motrin/, line.text);
-      if (line.itemId === 'furosemide' || line.itemId === 'ibuprofen') assert.match(line.text, lang === 'en' ? /not clear/ : /no estaba clara/);
+      if (line.itemId === 'furosemide' || line.itemId === 'ibuprofen') assert.match(line.text, lang === 'en' ? /not clear/ : /pas claire/);
     }
 
     const intro = buildIntro(items, { firstName: 'Rosa' }, lang);
     assert.equal(intro.filter((line) => line.itemId === 'furosemide').length, 1);
     assert.equal(intro.filter((line) => line.itemId === 'ibuprofen').length, 1);
-    assert.match(intro.find((line) => line.itemId === 'furosemide')!.text, lang === 'en' ? /ask your nurse/ : /pregúntele a su enfermera o enfermero/);
+    assert.match(intro.find((line) => line.itemId === 'furosemide')!.text, lang === 'en' ? /ask your nurse/ : /votre infirmière ou infirmier/);
 
     const closing = buildClosing(questions.map((q) => ({ ...q, outcome: 'first_try' as Outcome })), items, lang);
     assert.ok(closing.some((line) => line.itemId === 'furosemide'));
@@ -192,11 +192,11 @@ test('a wrong time gets the paper\'s times and its own note about bedtime, then 
   assert.ok(en.includes('Your paper also says: Do not take it at bedtime.'));
   assert.equal(en.at(-1), `Now you tell me. ${q!.prompt.text}`);
 
-  const [qs] = pickQuestions(heart, 'es');
-  const es = texts(reply(qs!, graded('wrong', { clashes: ['time'] }), 1, heart, 'es').lines);
-  assert.ok(es.includes('Su hoja dice que la tome a las 8 de la mañana y a las 2 de la tarde.'));
-  assert.ok(es.includes('Su hoja también dice: No la tome a la hora de dormir.'));
-  assert.equal(es.at(-1), `Ahora dígamelo usted. ${qs!.prompt.text}`);
+  const [qs] = pickQuestions(heart, 'fr');
+  const es = texts(reply(qs!, graded('wrong', { clashes: ['time'] }), 1, heart, 'fr').lines);
+  assert.ok(es.includes('Votre feuille dit de le prendre à 8 heures du matin et à 2 heures de l’après-midi.'));
+  assert.ok(es.includes('Votre feuille dit aussi\u00a0: Ne le prenez pas au coucher.'));
+  assert.equal(es.at(-1), `Maintenant, à vous de me le dire. ${qs!.prompt.text}`);
 });
 
 test('no reason is given that the paper does not print', () => {
@@ -209,8 +209,8 @@ test('partly: what they got, the part the paper adds, and the question again', (
   const en = texts(reply(water, graded('partly', { got: ['08:00'], missing: ['14:00'] }), 1, heart, 'en').lines);
   assert.deepEqual(en.slice(0, 2), ['You said 8 in the morning, and that is on your paper.', 'Your paper also says 2 in the afternoon.']);
   assert.match(en.at(-1)!, /When do you take Furosemide/);
-  const es = texts(reply(water, graded('partly', { got: ['08:00'], missing: ['14:00'] }), 1, heart, 'es').lines);
-  assert.deepEqual(es.slice(0, 2), ['Usted dijo las 8 de la mañana, y eso está en su hoja.', 'Su hoja también dice a las 2 de la tarde.']);
+  const es = texts(reply(water, graded('partly', { got: ['08:00'], missing: ['14:00'] }), 1, heart, 'fr').lines);
+  assert.deepEqual(es.slice(0, 2), ['Vous avez dit 8 heures du matin, et c’est sur votre feuille.', 'Votre feuille dit aussi à 2 heures de l’après-midi.']);
 });
 
 test('"I don\'t know" gets the answer from the paper and the question again', () => {
@@ -220,9 +220,9 @@ test('"I don\'t know" gets the answer from the paper and the question again', ()
 });
 
 test('unclear asks them to say it again in other words', () => {
-  const said = texts(reply(water, graded('unclear'), 1, heart, 'es').lines);
-  assert.match(said.join(' '), /con otras palabras/);
-  assert.doesNotMatch(said.join(' '), /8 de la mañana/);
+  const said = texts(reply(water, graded('unclear'), 1, heart, 'fr').lines);
+  assert.match(said.join(' '), /avec d’autres mots/);
+  assert.doesNotMatch(said.join(' '), /8 heures du matin/);
 });
 
 test('needs_help gives the answer and puts it on the nurse list', () => {
@@ -264,12 +264,12 @@ test('the heart paper, read out in English', () => {
   assert.ok(intro.includes('It is on Thursday, January 14, at 10:30 in the morning.'));
 });
 
-test('the heart paper, read out in Spanish', () => {
-  const intro = texts(buildIntro(heart, { firstName: 'Rosa' }, 'es'));
-  assert.equal(intro[0], 'Hola, Rosa. Vamos a repasar su hoja, una cosa a la vez.');
-  assert.ok(intro.includes('Tome 1 tableta 2 veces al día: a las 8 de la mañana y a las 2 de la tarde.'));
-  assert.ok(intro.includes('Llame al 911 si tiene dolor de pecho.'));
-  assert.ok(intro.includes('Es el jueves 14 de enero, a las 10:30 de la mañana.'));
+test('the heart paper, read out in French', () => {
+  const intro = texts(buildIntro(heart, { firstName: 'Rosa' }, 'fr'));
+  assert.equal(intro[0], 'Bonjour, Rosa. Revoyons votre feuille, une chose à la fois.');
+  assert.ok(intro.includes('Prenez 1 comprimé 2 fois par jour\u00a0: à 8 heures du matin et à 2 heures de l’après-midi.'));
+  assert.ok(intro.includes('Appelez le 911 si vous avez une douleur à la poitrine.'));
+  assert.ok(intro.includes('C’est le jeudi 14 janvier, à 10 heures 30 du matin.'));
 });
 
 test('the closing lists what to ask the nurse and points to the card', () => {
@@ -282,13 +282,13 @@ test('the closing lists what to ask the nurse and points to the card', () => {
   assert.match(closing.at(-1)!.text, /card on your phone/);
 
   const clean = buildClosing(
-    pickQuestions(heart, 'es').map((q) => ({ ...q, outcome: 'first_try' as Outcome })),
+    pickQuestions(heart, 'fr').map((q) => ({ ...q, outcome: 'first_try' as Outcome })),
     heart,
-    'es',
+    'fr',
   );
-  assert.ok(texts(clean).includes('Contestó todas las preguntas.'));
+  assert.ok(texts(clean).includes('Vous avez répondu à toutes les questions.'));
   assert.ok(clean.every((line) => line.itemId === null));
-  assert.match(clean.at(-1)!.text, /tarjeta en su teléfono/);
+  assert.match(clean.at(-1)!.text, /carte dans votre téléphone/);
 });
 
 /* ------------------------------------------------------------------ words */
@@ -304,34 +304,34 @@ function withoutNames(text: string, items: PlanItem[]): string {
 }
 
 for (const paper of papers) {
-  test(`${paper} paper: no English left in the Spanish lines, except names`, () => {
+  test(`${paper} paper: no English left in the French lines, except names`, () => {
     const items = scenarios[paper];
-    for (const line of everything(items, 'es')) assert.doesNotMatch(withoutNames(line.text, items), englishWords, line.text);
+    for (const line of everything(items, 'fr')) assert.doesNotMatch(withoutNames(line.text, items), englishWords, line.text);
   });
 
   test(`${paper} paper: never "wrong", "safe" or "oops", in either language`, () => {
     for (const line of everything(scenarios[paper], 'en')) assert.doesNotMatch(line.text, /\b(wrong|safe|safely|oops|incorrect)\b/i, line.text);
-    for (const line of everything(scenarios[paper], 'es')) assert.doesNotMatch(line.text, /\b(segur[oa]s?|incorrect[oa]|equivocad[oa]|mal|uy|ups)\b/i, line.text);
+    for (const line of everything(scenarios[paper], 'fr')) assert.doesNotMatch(line.text, /(?<!\p{L})(sûre?s? de prendre|sans danger|faux|fausse|erreur|incorrecte?|oups)(?!\p{L})/iu, line.text);
   });
 
   test(`${paper} paper: no line is empty or left unfinished`, () => {
-    for (const lang of langs) for (const line of everything(scenarios[paper], lang)) assert.match(line.text, /^[¿«\p{Lu}].*[.?:]$/u, line.text);
+    for (const lang of langs) for (const line of everything(scenarios[paper], lang)) assert.match(line.text, /^[«\p{Lu}].*[.?:]$/u, line.text);
   });
 }
 
-test('a line nobody translated is not read out in English to a Spanish speaker', () => {
+test('a line nobody translated is not read out in English to a French speaker', () => {
   const items = scenarios.heart.map((item) =>
     item.kind === 'medicine' && item.id === 'furosemide'
-      ? { ...item, purpose: { en: 'water pill', es: null }, notes: [{ en: 'Do not take it at bedtime.', es: null }] }
+      ? { ...item, purpose: { en: 'water pill', fr: null }, notes: [{ en: 'Do not take it at bedtime.', fr: null }] }
       : item.kind === 'warning' && item.id === 'swelling'
-        ? { ...item, sign: { en: 'Your feet or legs swell more than usual.', es: null } }
+        ? { ...item, sign: { en: 'Your feet or legs swell more than usual.', fr: null } }
         : item,
   );
-  const intro = texts(buildIntro(items, { firstName: null }, 'es')).join(' ');
+  const intro = texts(buildIntro(items, { firstName: null }, 'fr')).join(' ');
   assert.doesNotMatch(intro, /water pill|bedtime|swell/);
-  assert.match(intro, /no está traducida/);
-  const [q] = pickQuestions(items, 'es');
-  assert.equal(q!.prompt.text, '¿Cuándo toma Furosemide?');
+  assert.match(intro, /n’est pas traduite/);
+  const [q] = pickQuestions(items, 'fr');
+  assert.equal(q!.prompt.text, 'Quand prenez-vous Furosemide\u00a0?');
 });
 
 const kinds: QuestionKind[] = ['medicine_when', 'medicine_amount', 'stop_which', 'warning_action', 'followup_when'];
@@ -352,12 +352,12 @@ test('every kind of question can be asked and answered in both languages', () =>
       warning_action: 'Your paper says: if you have a fever above 101 F, call your clinic.',
       followup_when: 'Your paper says Friday, January 15, at 2:15 in the afternoon.',
     },
-    es: {
-      medicine_when: 'Su hoja dice que la tome a las 9 de la mañana y a las 9 de la noche.',
-      medicine_amount: 'Su hoja dice 2 tabletas cada vez.',
-      stop_which: 'Su hoja dice que deje de tomar Naproxen. También se llama Aleve.',
-      warning_action: 'Su hoja dice: si tiene fiebre de más de 101 F, llame a su clínica.',
-      followup_when: 'Su hoja dice: el viernes 15 de enero, a las 2:15 de la tarde.',
+    fr: {
+      medicine_when: 'Votre feuille dit de le prendre à 9 heures du matin et à 9 heures du soir.',
+      medicine_amount: 'Votre feuille dit 2 comprimés chaque fois.',
+      stop_which: 'Votre feuille dit d’arrêter de prendre Naproxen. On l’appelle aussi Aleve.',
+      warning_action: 'Votre feuille dit\u00a0: si vous avez une fièvre de plus de 101 F, appelez votre clinique.',
+      followup_when: 'Votre feuille dit\u00a0: le vendredi 15 janvier, à 2 heures 15 de l’après-midi.',
     },
   };
   for (const lang of langs) {

@@ -33,28 +33,28 @@ const strings = defineStrings(
     readers_disagree: 'A second reader saw different words here. Compare it with your paper and save it.',
     missing_time: 'Your paper does not make clear when. Fill it in, or ask your nurse.',
     missing_amount: 'Your paper does not make clear how much. Fill it in, or ask your nurse.',
-    english: 'Shown in English: no Spanish words yet.',
+    english: 'Shown in English: no French words yet.',
   },
   {
-    signs: '¿Estas señales de alarma coinciden con su papel?',
-    everyday: '¿Esto coincide con su papel?',
-    how: 'Lea cada una con su papel. Si alguna es distinta, díganos cuál.',
-    all: 'Sí, coinciden con mi papel',
-    others: 'Sí, las demás coinciden',
-    next: 'Seguir',
-    different: 'Algo es distinto',
-    fix: 'Corregir esta línea',
-    notSure: 'Tampoco lo puedo leer, o no estoy seguro',
-    notOnPaper: 'Esta línea no está en mi papel',
-    undo: 'Deshacer mi respuesta',
-    confirmed: 'Coincide con su papel',
-    asked: 'Preguntará a su enfermera sobre esto',
-    removed: 'No está en su papel',
-    unreadable: 'Una parte de esta línea no se pudo leer. Escríbala, o pregunte a su enfermera.',
-    readers_disagree: 'Un segundo lector vio otras palabras aquí. Compárela con su papel y guárdela.',
-    missing_time: 'Su papel no deja claro cuándo. Escríbalo, o pregunte a su enfermera.',
-    missing_amount: 'Su papel no deja claro cuánto. Escríbalo, o pregunte a su enfermera.',
-    english: 'En inglés: todavía no hay palabras en español.',
+    signs: 'Ces signes d’alerte concordent-ils avec votre feuille\u00a0?',
+    everyday: 'Cela concorde-t-il avec votre feuille\u00a0?',
+    how: 'Comparez chacune à votre feuille. Si l’une diffère, dites-nous laquelle.',
+    all: 'Oui, ça concorde avec ma feuille',
+    others: 'Oui, les autres concordent',
+    next: 'Continuer',
+    different: 'Quelque chose diffère',
+    fix: 'Corriger cette ligne',
+    notSure: 'Je ne peux pas la lire non plus, ou je ne suis pas sûr',
+    notOnPaper: 'Cette ligne n’est pas sur ma feuille',
+    undo: 'Annuler ma réponse',
+    confirmed: 'Concorde avec votre feuille',
+    asked: 'Vous en parlerez à votre infirmière',
+    removed: 'N’est pas sur votre feuille',
+    unreadable: 'Une partie de cette ligne n’a pas pu être lue. Écrivez-la, ou demandez à votre infirmière.',
+    readers_disagree: 'Un deuxième lecteur a vu d’autres mots ici. Comparez avec votre feuille et enregistrez.',
+    missing_time: 'Votre feuille ne dit pas clairement quand. Écrivez-le, ou demandez à votre infirmière.',
+    missing_amount: 'Votre feuille ne dit pas clairement combien. Écrivez-le, ou demandez à votre infirmière.',
+    english: 'En anglais\u00a0: pas encore de mots en français.',
   },
 );
 
@@ -109,7 +109,7 @@ export function Group({ name, items, place }: { name: 'signs' | 'everyday'; item
               onFocus={() => setPointed(item.id)}
             >
               <LineCard item={item} clinic={plan.clinic} compact evidence />
-              {lang === 'es' && item.flag === 'not_translated' && <p className="check-quiet">{t.english}</p>}
+              {lang === 'fr' && item.flag === 'not_translated' && <p className="check-quiet">{t.english}</p>}
               {item.status !== 'unconfirmed' ? (
                 <div className="check-settled">
                   <p>

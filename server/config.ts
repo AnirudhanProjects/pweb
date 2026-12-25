@@ -14,7 +14,7 @@ export interface Config {
   dataDir: string;
   databaseUrl: string | null;
   anthropic: { apiKey: string; model: string; effort: 'low' | 'medium' | 'high' } | null;
-  elevenlabs: { apiKey: string; voiceEn: string | null; voiceEs: string | null; ttsModel: string; sttModel: string } | null;
+  elevenlabs: { apiKey: string; voiceEn: string | null; voiceFr: string | null; ttsModel: string; sttModel: string } | null;
   walletwallet: { apiKey: string; baseUrl: string } | null;
   cloudinary: { cloudName: string; apiKey: string; apiSecret: string } | null;
   /** Days before a plan and its photo are deleted for good. */
@@ -71,7 +71,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
       ? {
           apiKey: elevenKey,
           voiceEn: value(env, 'ELEVENLABS_VOICE_EN'),
-          voiceEs: value(env, 'ELEVENLABS_VOICE_ES'),
+          voiceFr: value(env, 'ELEVENLABS_VOICE_FR'),
           ttsModel: value(env, 'ELEVENLABS_TTS_MODEL') ?? 'eleven_v4_turbo',
           sttModel: value(env, 'ELEVENLABS_STT_MODEL') ?? 'scribe_v3',
         }

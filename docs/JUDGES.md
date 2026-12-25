@@ -28,7 +28,7 @@ Two different readers look at the same photo. If they disagree on a number, that
 It says so and will not let you confirm that line until you fill it in from the paper. If you can't read it either, it goes on the "ask your nurse" list. The coffee-stained sample shows this.
 
 **What if it marks a wrong answer as right?**
-That is the mistake I worked hardest to avoid. The answers are marked by code, and when it can't tell, it asks again. I tested it on 160 answers that were written separately, by an AI that never saw the grading code. The results are on the "How it works" page. No nurse has reviewed that test yet.
+That is the mistake I worked hardest to avoid. The answers are marked by code, and when it can't tell, it asks again. I tested it on 80 English answers written separately, by an AI that never saw the grading code, and it accepted none of the wrong ones. I have 80 French ones too, but those are translations, so they count as a check rather than an independent test. The results are on the "How it works" page. No nurse has reviewed that test yet.
 
 **What if someone misses a dose?**
 It never says to take it late or to skip it. A reminder that would arrive more than 20 minutes late is not sent. The page says what time it was for and to ask the nurse or pharmacist.
@@ -36,8 +36,8 @@ It never says to take it late or to skip it. A reminder that would arrive more t
 **Is it medical advice?**
 It repeats the hospital's own instructions. It never adds one, and never calls anything safe.
 
-**Who checked the Spanish?**
-Not a qualified medical translator yet, and US rules require one for text like this. The English on the paper stays on screen beside every line. Before real patients, a qualified translator would review every phrase.
+**Who checked the French?**
+Not a qualified medical translator yet. It is Canadian French, written with AI help. The English on the paper stays on screen beside every line. Before real patients, a qualified translator would review every phrase.
 
 ## Privacy
 

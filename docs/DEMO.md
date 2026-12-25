@@ -30,7 +30,7 @@ Hold up the printed paper.
 4. Answer **"8 in the morning and 2 in the afternoon"**. Then **"Advil"** for the medicine to stop ("it knows Advil is ibuprofen"), and **"Call 911"** for chest pain.
 5. "The AI never decides whether I'm right. Ordinary code does, and when it can't tell, it asks again. On 160 test answers written separately, it accepted none of the wrong ones."
 
-To show Spanish, switch the language at the top before starting. Every spoken line and every screen changes.
+To show French, switch the language at the top before starting. Every spoken line and every screen changes.
 
 ## 4. Carry it (40 seconds)
 

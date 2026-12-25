@@ -43,13 +43,13 @@ export interface Deps {
 const HOUR = 60 * 60_000;
 
 const SAMPLES: AppStatus['samples'] = [
-  { id: 'heart', title: { en: 'Heart failure papers', es: 'Papeles de insuficiencia cardíaca' } },
-  { id: 'stained', title: { en: 'Lung papers with a coffee stain', es: 'Papeles de los pulmones, con una mancha de café' } },
+  { id: 'heart', title: { en: 'Heart failure papers', fr: 'Feuilles pour l’insuffisance cardiaque' } },
+  { id: 'stained', title: { en: 'Lung papers with a coffee stain', fr: 'Feuilles pour les poumons, avec une tache de café' } },
 ];
 
 /* ------------------------------------------------------------------ what a request may contain */
 
-const lang = z.enum(['en', 'es']);
+const lang = z.enum(['en', 'fr']);
 const id = z.string().max(100);
 
 function isTimezone(name: string): boolean {

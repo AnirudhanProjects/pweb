@@ -36,7 +36,7 @@ const strings = defineStrings(
     notSureWords: 'I don’t know',
     call911: 'Call 911',
     callClinic: 'Call the clinic',
-    youSaid: 'You said',
+    youSaid: 'You said:',
     checking: 'Checking your answer against your paper.',
     question: (n: number, of: number) => `Question ${n} of ${of}`,
     finish: 'Finish early',
@@ -50,39 +50,39 @@ const strings = defineStrings(
     not_supported: 'This browser cannot listen. You can type your answer instead.',
   },
   {
-    startTitle: 'Repasemos su papel en voz alta',
-    startWhy: 'Va a escuchar su plan en palabras sencillas. Luego unas preguntas le piden decirlo con sus propias palabras. Así se ve qué no quedó claro, para que una enfermera le ayude hoy.',
-    start: 'Empezar',
-    wordsOnly: 'Solo palabras, sin sonido',
-    pause: 'Pausa',
-    goOn: 'Seguir',
-    again: 'Decirlo otra vez',
-    getting: 'Preparando',
-    answerVoice: 'Responder en voz alta',
-    done: 'Ya terminé de hablar',
-    stopListening: 'Dejar de escuchar',
-    listening: 'Escuchando. Dígalo con sus propias palabras.',
-    writing: 'Escribiendo lo que dijo.',
-    typeOr: 'O escriba su respuesta',
-    type: 'Escriba su respuesta',
-    send: 'Enviar mi respuesta',
-    empty: 'Escriba su respuesta primero.',
-    notSure: 'No estoy seguro',
-    notSureWords: 'No sé',
-    call911: 'Llamar al 911',
-    callClinic: 'Llamar a la clínica',
-    youSaid: 'Usted dijo',
-    checking: 'Revisando su respuesta con su papel.',
-    question: (n: number, of: number) => `Pregunta ${n} de ${of}`,
-    finish: 'Terminar ahora',
-    finishWhy: 'Las preguntas que salte van en su lista para preguntar a la enfermera.',
-    leave: 'Ver mi plan',
-    endTitle: 'Esas son todas las preguntas',
-    mic_blocked: 'El micrófono está apagado para esta página. Puede escribir su respuesta.',
-    mic_missing: 'No se encontró un micrófono. Puede escribir su respuesta.',
-    needs_https: 'Para responder en voz alta se necesita una conexión segura. Puede escribir su respuesta.',
-    no_speech: 'No se escuchó nada. Pruebe otra vez un poco más cerca de la pantalla, o escriba su respuesta.',
-    not_supported: 'Este navegador no puede escuchar. Puede escribir su respuesta.',
+    startTitle: 'Revoyons votre feuille à voix haute',
+    startWhy: 'Vous allez entendre votre plan en mots simples. Ensuite, des questions vous demandent de le redire dans vos mots. On voit ainsi ce qui n’est pas clair, pour qu’une infirmière vous aide aujourd’hui.',
+    start: 'Commencer',
+    wordsOnly: 'Texte seulement, sans son',
+    pause: 'Pause',
+    goOn: 'Continuer',
+    again: 'Redire',
+    getting: 'Préparation',
+    answerVoice: 'Répondre à voix haute',
+    done: 'J’ai fini de parler',
+    stopListening: 'Arrêter l’écoute',
+    listening: 'J’écoute. Dites-le dans vos mots.',
+    writing: 'Transcription de vos paroles.',
+    typeOr: 'Ou écrivez votre réponse',
+    type: 'Écrivez votre réponse',
+    send: 'Envoyer ma réponse',
+    empty: 'Écrivez d’abord votre réponse.',
+    notSure: 'Je ne suis pas sûr',
+    notSureWords: 'Je ne sais pas',
+    call911: 'Appeler le 911',
+    callClinic: 'Appeler la clinique',
+    youSaid: 'Vous avez dit\u00a0:',
+    checking: 'Vérification de votre réponse avec votre feuille.',
+    question: (n: number, of: number) => `Question ${n} sur ${of}`,
+    finish: 'Terminer maintenant',
+    finishWhy: 'Les questions passées vont sur votre liste pour l’infirmière.',
+    leave: 'Voir mon plan',
+    endTitle: 'C’étaient toutes les questions',
+    mic_blocked: 'Le micro est désactivé pour cette page. Vous pouvez écrire votre réponse.',
+    mic_missing: 'Aucun micro trouvé. Vous pouvez écrire votre réponse.',
+    needs_https: 'Pour répondre à voix haute, il faut une connexion sécurisée. Vous pouvez écrire votre réponse.',
+    no_speech: 'Rien n’a été entendu. Réessayez un peu plus près de l’écran, ou écrivez votre réponse.',
+    not_supported: 'Ce navigateur ne peut pas écouter. Vous pouvez écrire votre réponse.',
   },
 );
 
@@ -334,7 +334,7 @@ function Transcript({ question, sent }: { question: QuestionView; sent: string |
       {question.attempts.map((attempt, i) => (
         <li key={i}>
           <p className="talk-heard">
-            <span>{t.youSaid}:</span> “{attempt.heard}”
+            <span>{t.youSaid}</span> “{attempt.heard}”
           </p>
           {attempt.reply.map((line) => (
             <p key={line.id}>{line.text}</p>
@@ -344,7 +344,7 @@ function Transcript({ question, sent }: { question: QuestionView; sent: string |
       {sent && (
         <li>
           <p className="talk-heard">
-            <span>{t.youSaid}:</span> “{sent}”
+            <span>{t.youSaid}</span> “{sent}”
           </p>
         </li>
       )}

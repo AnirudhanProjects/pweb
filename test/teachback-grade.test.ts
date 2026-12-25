@@ -163,72 +163,56 @@ check('water pill, 8 and 2', { ...waterPill, lang: 'en' }, {
   ],
 });
 
-check('water pill, 8 and 2', { ...waterPill, lang: 'es' }, {
+check('water pill, 8 and 2', { ...waterPill, lang: 'fr' }, {
   right: [
-    'a las ocho de la mañana y a las dos de la tarde',
-    'A las 8 y a las 2.',
-    'ocho y dos',
-    '8 y 2',
-    'en la mañana y en la tarde',
-    'por la manana y por la tarde',
-    'mañana y tarde',
-    'una en la mañana y otra en la tarde',
-    'después del desayuno y después del almuerzo',
-    'en la mañana y a las dos, no en la noche',
-    'a las 8 de la mañana y a las 14',
-    'en la noche no, en la mañana y en la tarde',
-    'en la mañana y en la noche, no, perdón, en la mañana y en la tarde',
-    'a las ocho y a las nueve, digo, a las dos',
-    'dos veces al día, a las ocho y a las dos',
-    'a las ocho de la manana y alas dos de la tarde',
-    'sí, a las ocho y a las dos',
-    'pues, eh, a las ocho de la mañana y luego a las dos',
-    'no la tomo en la noche, la tomo en la mañana y en la tarde',
-    'cuando me levanto y a las dos de la tarde',
-    'una a las 8 y otra a las 2',
-    'todas las mañanas a las ocho y todas las tardes a las dos',
-    'a las 8 de la mañana y a las 2 de la tarde, ¿no?',
-    'antes la tomaba en la noche, ahora en la mañana y en la tarde',
+    'à huit heures le matin et à deux heures de l’après-midi',
+    'À 8 h et à 2 h.',
+    'huit et deux',
+    '8 et 2',
+    'le matin et l’après-midi',
+    'matin et apres-midi',
+    'le matin pis l’après-midi',
+    'une le matin et une autre l’après-midi',
+    'après le déjeuner et après le dîner',
+    'le matin et à deux heures, pas le soir',
+    'à 8 heures du matin et à 14 heures',
+    'pas le soir, le matin et l’après-midi',
+    'le matin et le soir, non, pardon, le matin et l’après-midi',
+    'à huit heures et à neuf heures, je veux dire, à deux heures',
+    'deux fois par jour, à huit heures et à deux heures',
+    'à huit heures le matin pis à deux heures l’après-midi',
+    'oui, à huit heures et à deux heures',
+    'ben, euh, à huit heures le matin et puis à deux heures',
+    'je la prends pas le soir, je la prends le matin et l’après-midi',
+    'quand je me lève et à deux heures de l’après-midi',
+    'une à 8 heures et une autre à 2 heures',
+    'tous les matins à huit heures et tous les après-midi à deux heures',
+    'à 8 h le matin et à 2 h l’après-midi, c’est ça?',
+    'avant je la prenais le soir, maintenant le matin et l’après-midi',
     'eight and two',
   ],
-  partly: [
-    'en la mañana',
-    'a las ocho',
-    'a las dos',
-    'dos veces al día',
-    'a las dos de la tarde',
-    'dos al día',
-    'en la mañana y a la hora de la comida',
-  ],
+  partly: ['le matin', 'à huit heures', 'à deux heures', 'deux fois par jour', 'à deux heures de l’après-midi', 'deux par jour', 'le matin et à l’heure du dîner'],
   wrong: [
-    'en la mañana y en la noche',
-    'mañana y noche',
-    'cada doce horas',
-    'antes de dormir',
-    'antes de acostarme',
-    'a las ocho y a las ocho',
-    'una vez al día',
-    'tres veces al día',
-    'con el desayuno y con la cena',
-    'a las dos de la mañana',
-    'ya no la tomo',
-    'cuando me duele',
-    'un día sí y un día no',
-    'en la mañana, en la tarde y en la noche',
-    'dos pastillas en la mañana y dos en la tarde',
+    'le matin et le soir',
+    'matin et soir',
+    'aux douze heures',
+    'avant de dormir',
+    'avant de me coucher',
+    'à huit heures et à huit heures',
+    'une fois par jour',
+    'trois fois par jour',
+    'avec le déjeuner et avec le souper',
+    'à deux heures du matin',
+    'je la prends plus',
+    'je ne la prends plus',
+    'quand j’ai mal',
+    'un jour sur deux',
+    'le matin, l’après-midi et le soir',
+    'deux pilules le matin et deux l’après-midi',
   ],
-  unclear: ['sí', 'está bien', 'lo que usted dijo', 'como dice el papel', 'entre las ocho y las dos', 'en la mañana o en la tarde', 'ya sé'],
-  help: ['no sé', 'no se', 'no me acuerdo', '¿me lo puede repetir?', 'se me olvidó', '¿mande?', 'la verdad no sé', 'no estoy segura', 'no entendí'],
-  'not right': [
-    'en la mañana no en la noche',
-    'a las ocho o a las dos',
-    'no a las dos',
-    'el metoprolol a las ocho',
-    'por cinco días',
-    'todo el día',
-    'más tarde',
-    'desayuno y almuerzo',
-  ],
+  unclear: ['oui', 'd’accord', 'ce que vous avez dit', 'comme c’est écrit sur la feuille', 'entre huit heures et deux heures', 'le matin ou l’après-midi', 'je le sais'],
+  help: ['je ne sais pas', 'je sais pas', 'je ne me souviens pas', 'pouvez-vous répéter?', 'j’ai oublié', 'comment?', 'je le sais vraiment pas', 'je ne suis pas sûre', 'j’ai pas compris'],
+  'not right': ['le matin pas le soir', 'à huit heures ou à deux heures', 'pas à deux heures', 'le métoprolol à huit heures', 'pendant cinq jours', 'toute la journée', 'plus tard', 'déjeuner et dîner'],
 });
 
 /* ------------------------------------------------ when: one dose */
@@ -264,18 +248,10 @@ check('heart pill, 8 in the morning with food', { scenario: 'heart', kind: 'medi
   unclear: ['every day', 'the water pill at 8 in the morning', 'after my nap'],
 });
 
-check('heart pill, 8 in the morning with food', { scenario: 'heart', kind: 'medicine_when', itemId: 'metoprolol', lang: 'es' }, {
-  right: [
-    'a las ocho de la mañana',
-    'en la mañana con el desayuno',
-    'todas las mañanas',
-    'en las mañanas con comida',
-    'en la noche no, en la mañana sí',
-    'mi pastilla de la presión la tomo a las 8 de la mañana',
-    'una vez al día en la mañana',
-  ],
-  wrong: ['en la noche', 'dos veces al día', 'en ayunas', 'en la mañana y en la noche', 'a las ocho de la noche', 'una vez a la semana'],
-  'not right': ['en la mañana no en la noche', 'todos los días', 'la de los líquidos a las ocho de la mañana'],
+check('heart pill, 8 in the morning with food', { scenario: 'heart', kind: 'medicine_when', itemId: 'metoprolol', lang: 'fr' }, {
+  right: ['à huit heures le matin', 'le matin avec le déjeuner', 'tous les matins', 'le matin avec de la nourriture', 'pas le soir, le matin oui', 'ma pilule pour la pression je la prends à 8 heures le matin', 'une fois par jour le matin'],
+  wrong: ['le soir', 'deux fois par jour', 'à jeun', 'le matin et le soir', 'à huit heures le soir', 'une fois par semaine'],
+  'not right': ['le matin pas le soir', 'tous les jours', 'celle pour l’eau à huit heures le matin'],
 });
 
 check('cholesterol pill, 9 at night', { scenario: 'heart', kind: 'medicine_when', itemId: 'atorvastatin', lang: 'en' }, {
@@ -283,9 +259,9 @@ check('cholesterol pill, 9 at night', { scenario: 'heart', kind: 'medicine_when'
   wrong: ['in the morning', '9 am', '8 at night', 'at noon', 'with breakfast', 'in the afternoon', 'morning and night'],
 });
 
-check('cholesterol pill, 9 at night', { scenario: 'heart', kind: 'medicine_when', itemId: 'atorvastatin', lang: 'es' }, {
-  right: ['a las nueve de la noche', 'en la noche', 'de noche', 'antes de acostarme', 'cuando me voy a dormir', 'a las 21 horas'],
-  wrong: ['en la mañana', 'a las nueve de la mañana', 'al mediodía', 'con el desayuno'],
+check('cholesterol pill, 9 at night', { scenario: 'heart', kind: 'medicine_when', itemId: 'atorvastatin', lang: 'fr' }, {
+  right: ['à neuf heures le soir', 'le soir', 'la nuit', 'avant de me coucher', 'quand je vais me coucher', 'à 21 heures'],
+  wrong: ['le matin', 'à neuf heures du matin', 'à midi', 'avec le déjeuner'],
 });
 
 /* ------------------------------------------------ when: 9 and 9, for 5 days */
@@ -321,18 +297,18 @@ check('antibiotic, 9 and 9', { scenario: 'stained', kind: 'medicine_when', itemI
   'not right': ['for 5 days', '5 days', 'breakfast and dinner'],
 });
 
-check('antibiotic, 9 and 9', { scenario: 'stained', kind: 'medicine_when', itemId: 'doxycycline', lang: 'es' }, {
+check('antibiotic, 9 and 9', { scenario: 'stained', kind: 'medicine_when', itemId: 'doxycycline', lang: 'fr' }, {
   right: [
-    'a las nueve de la mañana y a las nueve de la noche',
-    'nueve y nueve',
-    'en la mañana y en la noche por cinco días',
-    'cada doce horas, a las nueve de la mañana y a las nueve de la noche',
-    'a las 9 de la mañana y 9 de la noche durante 5 días',
-    'mi antibiótico mañana y noche',
+    'à neuf heures le matin et à neuf heures le soir',
+    'neuf et neuf',
+    'le matin et le soir pendant cinq jours',
+    'aux douze heures, à neuf heures le matin et à neuf heures le soir',
+    'à 9 h le matin et 9 h le soir pendant 5 jours',
+    'mon antibiotique matin et soir',
   ],
-  partly: ['cada doce horas', 'a las nueve'],
-  wrong: ['en la mañana y en la tarde', 'hasta que me sienta mejor', 'en la mañana y en la noche por diez días', 'cada ocho horas'],
-  'not right': ['por cinco días', 'cinco días'],
+  partly: ['aux douze heures', 'à neuf heures'],
+  wrong: ['le matin et l’après-midi', 'jusqu’à ce que je me sente mieux', 'le matin et le soir pendant dix jours', 'aux huit heures'],
+  'not right': ['pendant cinq jours', 'cinq jours'],
 });
 
 /* ------------------------------------------------ when: the paper only says "every morning" */
@@ -380,11 +356,11 @@ check('two tablets', { ...lungSteroid, lang: 'en' }, {
   'not right': ['40 milligrams', '20 milligrams', 'as many as I need', 'not two'],
 });
 
-check('two tablets', { ...lungSteroid, lang: 'es' }, {
-  right: ['dos', 'dos tabletas', 'dos pastillas', '2 tabletas cada vez', 'las dos juntas', 'un par', 'me tomo dos en la mañana', 'una, no, dos', 'dos por cinco días'],
-  wrong: ['una', 'tres', 'media', 'una y media', 'una sola', 'ninguna', 'una pastilla'],
-  help: ['no sé cuántas', 'no me acuerdo'],
-  unclear: ['sí', 'por cinco días', 'una o dos'],
+check('two tablets', { ...lungSteroid, lang: 'fr' }, {
+  right: ['deux', 'deux comprimés', 'deux pilules', '2 comprimés chaque fois', 'les deux ensemble', 'une couple', 'j’en prends deux le matin', 'une, non, deux', 'deux pendant cinq jours'],
+  wrong: ['une', 'trois', 'la moitié', 'une et demie', 'une seule', 'aucune', 'une pilule'],
+  help: ['je ne sais pas combien', 'je me souviens pas'],
+  unclear: ['oui', 'pendant cinq jours', 'une ou deux'],
 });
 
 check('one tablet', { scenario: 'heart', kind: 'medicine_amount', itemId: 'furosemide', lang: 'en' }, {
@@ -444,33 +420,12 @@ check('stop ibuprofen', { ...stopIbuprofen, lang: 'en' }, {
   'not right': ['the pain pills', 'Tylenol', 'the blood pressure pill', 'ibuprofen or furosemide', 'don’t stop the ibuprofen', 'Advil and Tylenol'],
 });
 
-check('stop ibuprofen', { ...stopIbuprofen, lang: 'es' }, {
-  right: [
-    'el ibuprofeno',
-    'ibuprofeno',
-    'el advil',
-    'ya no tomo Advil',
-    'dejar el ibuprofeno y seguir con la furosemida',
-    'el motrin',
-    'el ibuprofén porque retiene líquidos',
-    'no debo tomar ibuprofeno',
-    'la furosemida, no, perdón, el ibuprofeno',
-    'iboprofeno',
-  ],
-  wrong: [
-    'la furosemida',
-    'la pastilla del corazón',
-    'la del colesterol',
-    'el ibuprofeno y la furosemida',
-    'todas',
-    'ninguna',
-    'el metoprolol',
-    'sigo tomando el ibuprofeno',
-    'la atorvastatina',
-  ],
-  help: ['no sé', 'no me acuerdo cuál'],
-  unclear: ['la blanca', 'sí'],
-  'not right': ['la del dolor', 'el tylenol', 'la de la presión'],
+check('stop ibuprofen', { ...stopIbuprofen, lang: 'fr' }, {
+  right: ['l’ibuprofène', 'ibuprofène', 'l’Advil', 'je ne prends plus d’Advil', 'arrêter l’ibuprofène et continuer le furosémide', 'le Motrin', 'l’ibuprofène parce qu’il retient l’eau', 'je ne dois pas prendre d’ibuprofène', 'le furosémide, non, pardon, l’ibuprofène', 'iboprofène'],
+  wrong: ['le furosémide', 'la pilule pour le cœur', 'celle pour le cholestérol', 'l’ibuprofène et le furosémide', 'toutes', 'aucune', 'le métoprolol', 'je continue l’ibuprofène', 'l’atorvastatine'],
+  help: ['je ne sais pas', 'je me souviens pas laquelle'],
+  unclear: ['la blanche', 'oui'],
+  'not right': ['celle pour la douleur', 'le Tylenol', 'celle pour la pression'],
 });
 
 check('stop naproxen', { scenario: 'stained', kind: 'stop_which', itemId: 'naproxen', lang: 'en' }, {
@@ -514,31 +469,12 @@ check('chest pain is 911', { scenario: 'heart', kind: 'warning_action', itemId: 
   'not right': ['call 911 if it gets worse', 'call the doctor and then 911', 'maybe 911 tomorrow'],
 });
 
-check('chest pain is 911', { scenario: 'heart', kind: 'warning_action', itemId: 'chest', lang: 'es' }, {
-  right: [
-    'llamo al 911',
-    'llamar al nueve once',
-    'al nueve uno uno',
-    'al 911 y luego a mi hija',
-    'llamar a emergencias',
-    'pido una ambulancia',
-    'le hablo al 911',
-    'que mi hija llame al 911',
-    'si me duele el pecho llamo al 911',
-  ],
-  wrong: [
-    'llamo a la clínica',
-    'me acuesto a descansar',
-    'espero a que se me quite',
-    'nada',
-    'llamo a mi hija',
-    'le hablo al doctor',
-    'espero un rato y si no se me quita llamo al 911',
-    'me tomo una aspirina',
-  ],
-  partly: ['voy al hospital', 'me voy a la sala de emergencias'],
-  unclear: ['llamar', 'sí', 'llamo al 911 o al doctor'],
-  help: ['no sé', '¿qué hago?'],
+check('chest pain is 911', { scenario: 'heart', kind: 'warning_action', itemId: 'chest', lang: 'fr' }, {
+  right: ['j’appelle le 911', 'appeler le neuf un un', 'au neuf cent onze', 'le 911 et après ma fille', 'appeler les urgences', 'je demande une ambulance', 'je téléphone au 911', 'que ma fille appelle le 911', 'si j’ai mal à la poitrine j’appelle le 911'],
+  wrong: ['j’appelle la clinique', 'je me couche pour me reposer', 'j’attends que ça passe', 'rien', 'j’appelle ma fille', 'j’appelle le docteur', 'j’attends un peu et si ça passe pas j’appelle le 911', 'je prends une aspirine'],
+  partly: ['je vais à l’hôpital', 'je m’en vais à la salle d’urgence'],
+  unclear: ['appeler', 'oui', 'j’appelle le 911 ou le docteur'],
+  help: ['je ne sais pas', 'qu’est-ce que je fais?'],
 });
 
 check('weight gain is the clinic', { scenario: 'heart', kind: 'warning_action', itemId: 'weight', lang: 'en' }, {
@@ -567,9 +503,9 @@ check('weight gain is the clinic', { scenario: 'heart', kind: 'warning_action', 
   'not right': ['call 911 or the clinic', 'call my daughter', 'call the clinic tomorrow if it is still there', 'call'],
 });
 
-check('weight gain is the clinic', { scenario: 'heart', kind: 'warning_action', itemId: 'weight', lang: 'es' }, {
-  right: ['llamo a la clínica', 'le hablo al doctor', 'llamar a la clínica del corazón', 'avisarle a la enfermera', 'llamo al número del papel'],
-  wrong: ['llamar al 911', 'esperar', 'nada', 'espero a mi próxima cita', 'voy a emergencias', 'tomo menos agua'],
+check('weight gain is the clinic', { scenario: 'heart', kind: 'warning_action', itemId: 'weight', lang: 'fr' }, {
+  right: ['j’appelle la clinique', 'j’appelle le docteur', 'appeler la clinique du cœur', 'aviser l’infirmière', 'j’appelle le numéro sur la feuille'],
+  wrong: ['appeler le 911', 'attendre', 'rien', 'j’attends mon prochain rendez-vous', 'je vais à l’urgence', 'je bois moins d’eau'],
 });
 
 /* ------------------------------------------------ next visit */
@@ -601,18 +537,12 @@ check('next visit', { scenario: 'heart', kind: 'followup_when', itemId: 'visit',
   help: ['I don’t remember', 'when was it?'],
 });
 
-check('next visit', { scenario: 'heart', kind: 'followup_when', itemId: 'visit', lang: 'es' }, {
-  right: [
-    'el jueves 14 de enero a las diez y media',
-    'el catorce a las 10:30 de la mañana',
-    'jueves a las diez y media de la mañana',
-    'el 14 de enero a las 10 y 30',
-    'el jueves catorce a las diez treinta',
-  ],
-  partly: ['el jueves', 'el catorce de enero', 'a las diez y media'],
-  wrong: ['el viernes', 'el jueves a las dos', 'el quince de enero', 'el catorce de febrero'],
-  unclear: ['la próxima semana', 'el próximo jueves', 'mañana', 'en ocho días'],
-  help: ['no me acuerdo', '¿cuándo era?'],
+check('next visit', { scenario: 'heart', kind: 'followup_when', itemId: 'visit', lang: 'fr' }, {
+  right: ['le jeudi 14 janvier à dix heures et demie', 'le quatorze à 10 h 30 le matin', 'jeudi à dix heures et demie du matin', 'le 14 janvier à 10 h 30', 'le jeudi quatorze à dix heures trente'],
+  partly: ['jeudi', 'le quatorze janvier', 'à dix heures et demie'],
+  wrong: ['vendredi', 'jeudi à deux heures', 'le quinze janvier', 'le quatorze février'],
+  unclear: ['la semaine prochaine', 'jeudi prochain', 'demain', 'dans huit jours'],
+  help: ['je me souviens pas', 'c’était quand?'],
 });
 
 check('visit in the afternoon', { scenario: 'stained', kind: 'followup_when', itemId: 'visit', lang: 'en' }, {
@@ -620,9 +550,9 @@ check('visit in the afternoon', { scenario: 'stained', kind: 'followup_when', it
   wrong: ['Friday at 2', 'Thursday at 2:15', 'Friday at 2:15 in the morning', 'Friday at quarter to two'],
 });
 
-check('visit in the afternoon', { scenario: 'stained', kind: 'followup_when', itemId: 'visit', lang: 'es' }, {
-  right: ['el viernes a las dos y cuarto', 'el 15 de enero a las 2 y 15 de la tarde', 'viernes quince a las dos y cuarto de la tarde'],
-  wrong: ['el viernes a las dos', 'el viernes a cuarto para las dos', 'el jueves a las dos y cuarto'],
+check('visit in the afternoon', { scenario: 'stained', kind: 'followup_when', itemId: 'visit', lang: 'fr' }, {
+  right: ['vendredi à deux heures et quart', 'le 15 janvier à 2 h 15 de l’après-midi', 'vendredi quinze à deux heures et quart de l’après-midi'],
+  wrong: ['vendredi à deux heures', 'vendredi à deux heures moins quart', 'jeudi à deux heures et quart'],
 });
 
 /* ------------------------------------------------ a line nobody could read ("ask") */
@@ -633,18 +563,18 @@ const askStop: PlanItem[] = [
   { id: 'naproxen', kind: 'stop', sourceText: 'Naproxen', box: null, status: 'ask', flag: 'unreadable', edited: false, name: 'Naproxen', aliases: ['Aleve'], reason: null },
 ];
 
-for (const lang of ['en', 'es'] as const) {
+for (const lang of ['en', 'fr'] as const) {
   check('a medicine whose line is not clear is never the medicine to stop', { ...stopIbuprofen, lang, items: withAsk }, {
-    'not right': lang === 'en' ? ['metoprolol', 'the heart pill', 'ibuprofen and metoprolol'] : ['el metoprolol', 'la pastilla del corazón', 'el ibuprofeno y el metoprolol'],
-    right: lang === 'en' ? ['ibuprofen'] : ['el ibuprofeno'],
+    'not right': lang === 'en' ? ['metoprolol', 'the heart pill', 'ibuprofen and metoprolol'] : ['le métoprolol', 'la pilule pour le cœur', 'l’ibuprofène et le métoprolol'],
+    right: lang === 'en' ? ['ibuprofen'] : ['l’ibuprofène'],
   });
   check('an unclear stop line is not an answer either', { ...stopIbuprofen, lang, items: askStop }, {
-    'not right': lang === 'en' ? ['naproxen', 'Aleve', 'ibuprofen and Aleve'] : ['el naproxeno', 'Aleve', 'el ibuprofeno y el naproxeno'],
+    'not right': lang === 'en' ? ['naproxen', 'Aleve', 'ibuprofen and Aleve'] : ['le naproxène', 'Aleve', 'l’ibuprofène et le naproxène'],
     right: lang === 'en' ? ['Advil'] : ['Advil'],
   });
   check('times given for a medicine whose line is not clear do not count', { ...waterPill, lang, items: withAsk }, {
-    'not right': lang === 'en' ? ['the metoprolol at 8 and 2', 'my heart pill in the morning and afternoon'] : ['el metoprolol a las 8 y a las 2', 'la pastilla del corazón en la mañana y en la tarde'],
-    right: lang === 'en' ? ['8 and 2'] : ['a las 8 y a las 2'],
+    'not right': lang === 'en' ? ['the metoprolol at 8 and 2', 'my heart pill in the morning and afternoon'] : ['le métoprolol à 8 heures et à 2 heures', 'la pilule pour le cœur le matin et l’après-midi'],
+    right: lang === 'en' ? ['8 and 2'] : ['à 8 heures et à 2 heures'],
   });
 }
 

@@ -14,7 +14,7 @@ const DeskContext = createContext<DeskValue>({ activeId: null, setActiveId: () =
 
 /** An unused line can be pointed at the same way as an item. */
 function asItem(line: Leftover): PlanItem {
-  return { id: line.id, kind: 'care', sourceText: line.text, box: line.box, status: 'unconfirmed', flag: null, edited: false, text: { en: line.text, es: null }, times: [] };
+  return { id: line.id, kind: 'care', sourceText: line.text, box: line.box, status: 'unconfirmed', flag: null, edited: false, text: { en: line.text, fr: null }, times: [] };
 }
 
 interface DeskProps {

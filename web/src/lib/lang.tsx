@@ -12,11 +12,11 @@ const KEY = 'carrycare:lang';
 function firstLang(): Lang {
   try {
     const saved = localStorage.getItem(KEY);
-    if (saved === 'en' || saved === 'es') return saved;
+    if (saved === 'en' || saved === 'fr') return saved;
   } catch {
     // Private browsing can refuse storage. The browser's language still works.
   }
-  return navigator.language.toLowerCase().startsWith('es') ? 'es' : 'en';
+  return navigator.language.toLowerCase().startsWith('fr') ? 'fr' : 'en';
 }
 
 /** The language of the screen. Remembered on this device. */
@@ -49,16 +49,16 @@ export function useLang(): LangValue {
 type Text = string | ((...args: never[]) => string);
 
 /**
- * Both languages side by side. TypeScript refuses a missing Spanish string.
+ * Both languages side by side. TypeScript refuses a missing French string.
  *
- *   const strings = defineStrings({ hello: 'Hello' }, { hello: 'Hola' });
+ *   const strings = defineStrings({ hello: 'Hello' }, { hello: 'Bonjour' });
  *   const t = useStrings(strings);  t.hello
  */
 export function defineStrings<T extends Record<string, Text>>(
   en: T,
-  es: { [K in keyof T]: T[K] extends (...args: infer A) => string ? (...args: A) => string : string },
+  fr: { [K in keyof T]: T[K] extends (...args: infer A) => string ? (...args: A) => string : string },
 ): Record<Lang, T> {
-  return { en, es: es as unknown as T };
+  return { en, fr: fr as unknown as T };
 }
 
 export function useStrings<T>(strings: Record<Lang, T>): T {

@@ -12,7 +12,13 @@ type Asked = { kind: QuestionKind; itemId: string };
 type Question = { id: string; kind: QuestionKind; itemId: string; prompt: Line };
 type Say = (text: string, itemId: string | null) => Line;
 
-const pick = (lang: Lang, en: string, es: string) => (lang === 'en' ? en : es);
+const pick = (lang: Lang, en: string, fr: string) => (lang === 'en' ? en : fr);
+
+/** French drops a vowel before another: "d’Advil", "s’il", "d’atorvastatine". */
+const vowelSound = /^[aeiouyàâéèêëîïôûh]/i;
+const de = (name: string) => (vowelSound.test(name) ? `d’${name}` : `de ${name}`);
+const siFr = (clause: string) => (/^ils?(?![\p{L}])/iu.test(clause) ? `s’${clause}` : `si ${clause}`);
+const ifSign = (sign: string, lang: Lang) => (lang === 'en' ? `if ${afterIf(sign)}` : siFr(afterIf(sign)));
 
 /** Ids only need to be unique within one call: the server gives every stored line a fresh one. */
 function writer(): Say {
@@ -22,12 +28,12 @@ function writer(): Say {
 
 const present = (texts: (string | null)[]) => texts.filter((text): text is string => text !== null);
 
-const nurse = (lang: Lang) => pick(lang, 'your nurse', 'su enfermera o enfermero');
+const nurse = (lang: Lang) => pick(lang, 'your nurse', 'votre infirmière ou infirmier');
 
-/** Text in this language, or null when nobody translated it. Untranslated English is never read out as Spanish. */
+/** Text in this language, or null when nobody translated it. Untranslated English is never read out as French. */
 function inLang(text: Localized | null, lang: Lang): string | null {
   if (!text) return null;
-  return lang === 'en' ? text.en : text.es;
+  return lang === 'en' ? text.en : text.fr;
 }
 
 /** "You have chest pain." becomes "you have chest pain", to follow "if". */
@@ -38,12 +44,11 @@ function afterIf(sign: string): string {
 
 const capital = (s: string) => s[0]!.toUpperCase() + s.slice(1);
 
-/** "Advil or Motrin", "Advil o Motrin" ("u" before an o sound). */
+/** "Advil or Motrin", "Advil ou Motrin". */
 function orList(parts: string[], lang: Lang): string {
   if (parts.length < 2) return parts[0] ?? '';
-  const last = parts.at(-1)!;
-  const or = lang === 'en' ? 'or' : /^h?o/i.test(last) ? 'u' : 'o';
-  return `${parts.slice(0, -1).join(', ')} ${or} ${last}`;
+  const or = lang === 'en' ? 'or' : 'ou';
+  return `${parts.slice(0, -1).join(', ')} ${or} ${parts.at(-1)!}`;
 }
 
 const settled = (items: PlanItem[]) => items.filter((item) => item.status === 'confirmed');
@@ -59,8 +64,8 @@ function confirmedItem(items: PlanItem[], itemId: string): PlanItem | null {
 function purposeOf(item: MedicineItem, lang: Lang): string | null {
   const purpose = inLang(item.purpose, lang);
   if (!purpose) return null;
-  const owned = lang === 'en' ? /\byour\b/i.test(purpose) : /(?<!\p{L})sus?(?!\p{L})/iu.test(purpose);
-  return owned ? purpose : `${pick(lang, 'your', 'su')} ${purpose}`;
+  const owned = lang === 'en' ? /\byour\b/i.test(purpose) : /(?<!\p{L})(?:votre|vos)(?!\p{L})/iu.test(purpose);
+  return owned ? purpose : `${pick(lang, 'your', 'votre')} ${purpose}`;
 }
 
 function withPurpose(item: MedicineItem, lang: Lang): string {
@@ -69,8 +74,8 @@ function withPurpose(item: MedicineItem, lang: Lang): string {
 }
 
 function howOften(count: number, lang: Lang): string {
-  if (count === 1) return pick(lang, 'once a day', 'una vez al día');
-  return pick(lang, `${count} times a day`, `${count} veces al día`);
+  if (count === 1) return pick(lang, 'once a day', 'une fois par jour');
+  return pick(lang, `${count} times a day`, `${count} fois par jour`);
 }
 
 /** "at 8 in the morning and at 2 in the afternoon" */
@@ -80,25 +85,26 @@ const saidTimes = (times: string[], lang: Lang) => joinList(times.map((t) => say
 /** "Take 1 tablet 2 times a day: at 8 in the morning and at 2 in the afternoon, for 5 days." */
 function doseLine(item: MedicineItem, lang: Lang): string {
   const dose = formatDose(item.amount, item.unit, lang);
-  const take = dose ? pick(lang, `Take ${dose}`, `Tome ${dose}`) : pick(lang, 'Take it', 'Tómela');
-  if (item.asNeeded) return pick(lang, `${take} only when you need it.`, `${take} solo cuando la necesite.`);
-  if (item.times.length === 0) return pick(lang, 'Your paper does not give a time for this one.', 'Su hoja no da una hora para esta medicina.');
+  const take = dose ? pick(lang, `Take ${dose}`, `Prenez ${dose}`) : pick(lang, 'Take it', 'Prenez-le');
+  if (item.asNeeded) return pick(lang, `${take} only when you need it.`, `${take} seulement au besoin.`);
+  if (item.times.length === 0) return pick(lang, 'Your paper does not give a time for this one.', 'Votre feuille ne donne pas d’heure pour ce médicament.');
   const often = howOften(item.times.length, lang);
-  const when = item.times.length === 1 ? `${often}, ${atTimes(item.times, lang)}` : `${often}: ${atTimes(item.times, lang)}`;
+  const colon = lang === 'en' ? ':' : '\u00a0:';
+  const when = item.times.length === 1 ? `${often}, ${atTimes(item.times, lang)}` : `${often}${colon} ${atTimes(item.times, lang)}`;
   const course = formatCourse(item, lang);
   return `${take} ${when}${course ? `, ${course}` : ''}.`;
 }
 
 function changeLine(item: MedicineItem, lang: Lang): string | null {
-  if (item.change === 'new') return pick(lang, 'Your paper says this one is new.', 'Su hoja dice que esta medicina es nueva.');
-  if (item.change === 'changed') return pick(lang, 'Your paper says this one has changed.', 'Su hoja dice que esta medicina cambió.');
-  if (item.change === 'same') return pick(lang, 'Your paper says this one stays the same.', 'Su hoja dice que esta medicina sigue igual.');
+  if (item.change === 'new') return pick(lang, 'Your paper says this one is new.', 'Votre feuille dit que ce médicament est nouveau.');
+  if (item.change === 'changed') return pick(lang, 'Your paper says this one has changed.', 'Votre feuille dit que ce médicament a changé.');
+  if (item.change === 'same') return pick(lang, 'Your paper says this one stays the same.', 'Votre feuille dit que ce médicament reste le même.');
   return null;
 }
 
 function foodLine(item: MedicineItem, lang: Lang): string | null {
-  if (item.food === 'with') return pick(lang, 'Take it with food.', 'Tómela con comida.');
-  if (item.food === 'without') return pick(lang, 'Take it without food.', 'Tómela sin comida.');
+  if (item.food === 'with') return pick(lang, 'Take it with food.', 'Prenez-le avec de la nourriture.');
+  if (item.food === 'without') return pick(lang, 'Take it without food.', 'Prenez-le sans nourriture.');
   return null;
 }
 
@@ -109,14 +115,14 @@ function suggestedLine(item: MedicineItem, lang: Lang): string | null {
   return pick(
     lang,
     `Your paper does not print a clock time for this one. You confirmed ${times}.`,
-    `Su hoja no da una hora exacta para esta medicina. Usted confirmó ${times}.`,
+    `Votre feuille ne donne pas d’heure précise pour ce médicament. Vous avez confirmé ${times}.`,
   );
 }
 
 function noteLine(note: Localized, lang: Lang): string {
   const text = inLang(note, lang);
-  if (text) return pick(lang, `Your paper also says: ${text}`, `Su hoja también dice: ${text}`);
-  return `Su hoja tiene otra nota sobre esta medicina que no está traducida. Pídale a ${nurse(lang)} que se la explique.`;
+  if (text) return pick(lang, `Your paper also says: ${text}`, `Votre feuille dit aussi\u00a0: ${text}`);
+  return `Votre feuille contient une autre note sur ce médicament qui n’est pas traduite. Demandez à ${nurse(lang)} de vous l’expliquer.`;
 }
 
 /** Notes about when to take it, quoted when someone gives a time that is not on the paper. The paper's own words, never a reason of ours. */
@@ -140,30 +146,30 @@ function medicineLines(item: MedicineItem, lang: Lang, say: Say): Line[] {
 
 function alsoCalled(item: StopItem, lang: Lang): string | null {
   if (item.aliases.length === 0) return null;
-  return pick(lang, `It is also called ${orList(item.aliases, lang)}.`, `También se llama ${orList(item.aliases, lang)}.`);
+  return pick(lang, `It is also called ${orList(item.aliases, lang)}.`, `On l’appelle aussi ${orList(item.aliases, lang)}.`);
 }
 
 function stopLines(item: StopItem, lang: Lang, say: Say): Line[] {
   const reason = inLang(item.reason, lang);
   return present([
-    pick(lang, `Stop taking ${item.name}.`, `Deje de tomar ${item.name}.`),
+    pick(lang, `Stop taking ${item.name}.`, `Arrêtez de prendre ${item.name}.`),
     alsoCalled(item, lang),
-    reason ? pick(lang, `Your paper says: ${reason}`, `Su hoja dice: ${reason}`) : item.reason ? 'Su hoja da la razón en inglés.' : null,
+    reason ? pick(lang, `Your paper says: ${reason}`, `Votre feuille dit\u00a0: ${reason}`) : item.reason ? 'Votre feuille donne la raison en anglais.' : null,
   ]).map((text) => say(text, item.id));
 }
 
 function callWho(action: WarningItem['action'], lang: Lang): string {
-  return action === 'call_911' ? pick(lang, 'call 911', 'llame al 911') : pick(lang, 'call your clinic', 'llame a su clínica');
+  return action === 'call_911' ? pick(lang, 'call 911', 'appelez le 911') : pick(lang, 'call your clinic', 'appelez votre clinique');
 }
 
 function warningText(item: WarningItem, lang: Lang): string {
   const sign = inLang(item.sign, lang);
-  if (!sign) return `Su hoja tiene una señal de alarma que no está traducida. Pídale a ${nurse(lang)} que se la explique.`;
-  return `${capital(callWho(item.action, lang))} ${pick(lang, 'if', 'si')} ${afterIf(sign)}.`;
+  if (!sign) return `Votre feuille contient un signe d’alerte qui n’est pas traduit. Demandez à ${nurse(lang)} de vous l’expliquer.`;
+  return `${capital(callWho(item.action, lang))} ${ifSign(sign, lang)}.`;
 }
 
 function visitDay(date: string, lang: Lang): string {
-  return lang === 'en' ? formatDate(date, lang) : `el ${formatDate(date, lang)}`;
+  return lang === 'en' ? formatDate(date, lang) : `le ${formatDate(date, lang)}`;
 }
 
 function visitWhen(item: FollowupItem, lang: Lang): string | null {
@@ -175,16 +181,16 @@ function visitWhen(item: FollowupItem, lang: Lang): string | null {
 function followupLines(item: FollowupItem, first: boolean, lang: Lang, say: Say): Line[] {
   const when = visitWhen(item, lang);
   const gap = !item.date
-    ? pick(lang, 'Your paper does not give the day.', 'Su hoja no da el día.')
+    ? pick(lang, 'Your paper does not give the day.', 'Votre feuille ne donne pas le jour.')
     : !item.time
-      ? pick(lang, 'Your paper does not give the time.', 'Su hoja no da la hora.')
+      ? pick(lang, 'Your paper does not give the time.', 'Votre feuille ne donne pas l’heure.')
       : null;
   return present([
-    first ? pick(lang, `Your next visit: ${item.who}.`, `Su próxima cita: ${item.who}.`) : pick(lang, `Another visit: ${item.who}.`, `Otra cita: ${item.who}.`),
-    when ? pick(lang, `It is on ${when}.`, `Es ${when}.`) : null,
+    first ? pick(lang, `Your next visit: ${item.who}.`, `Votre prochain rendez-vous\u00a0: ${item.who}.`) : pick(lang, `Another visit: ${item.who}.`, `Un autre rendez-vous : ${item.who}.`),
+    when ? pick(lang, `It is on ${when}.`, `C’est ${when}.`) : null,
     gap,
-    item.place ? pick(lang, `The place: ${item.place}.`, `Lugar: ${item.place}.`) : null,
-    item.phone ? pick(lang, `The phone number: ${item.phone}.`, `Teléfono: ${item.phone}.`) : null,
+    item.place ? pick(lang, `The place: ${item.place}.`, `L’endroit\u00a0: ${item.place}.`) : null,
+    item.phone ? pick(lang, `The phone number: ${item.phone}.`, `Le numéro de téléphone\u00a0: ${item.phone}.`) : null,
   ]).map((text) => say(text, item.id));
 }
 
@@ -193,13 +199,13 @@ function askLine(index: number, lang: Lang): string {
     return pick(
       lang,
       'Your paper had a line that was not clear. Please ask your nurse about it.',
-      `Su hoja tenía una línea que no estaba clara. Por favor, pregúntele a ${nurse(lang)}.`,
+      `Une ligne de votre feuille n’était pas claire. Veuillez en parler à ${nurse(lang)}.`,
     );
   }
   return pick(
     lang,
     'Your paper had another line that was not clear. Please ask your nurse about that one too.',
-    'Su hoja tenía otra línea que no estaba clara. Pregunte también por esa.',
+    'Une autre ligne de votre feuille n’était pas claire. Posez aussi la question à son sujet.',
   );
 }
 
@@ -207,28 +213,28 @@ export function buildIntro(items: PlanItem[], who: { firstName: string | null },
   const say = writer();
   const sure = settled(items);
   const lines: Line[] = [];
-  const hello = who.firstName ? pick(lang, `Hello, ${who.firstName}. `, `Hola, ${who.firstName}. `) : '';
-  lines.push(say(`${hello}${pick(lang, "Let's go over your paper, one thing at a time.", 'Vamos a repasar su hoja, una cosa a la vez.')}`, null));
+  const hello = who.firstName ? pick(lang, `Hello, ${who.firstName}. `, `Bonjour, ${who.firstName}. `) : '';
+  lines.push(say(`${hello}${pick(lang, "Let's go over your paper, one thing at a time.", 'Revoyons votre feuille, une chose à la fois.')}`, null));
 
   const medicines = sure.filter((item): item is MedicineItem => item.kind === 'medicine');
-  if (medicines.length > 0) lines.push(say(pick(lang, 'First, your medicines.', 'Primero, sus medicinas.'), null));
+  if (medicines.length > 0) lines.push(say(pick(lang, 'First, your medicines.', 'D’abord, vos médicaments.'), null));
   for (const item of medicines) lines.push(...medicineLines(item, lang, say));
 
   const stops = sure.filter((item): item is StopItem => item.kind === 'stop');
-  if (stops.length > 0) lines.push(say(pick(lang, 'Now, what to stop taking.', 'Ahora, lo que debe dejar de tomar.'), null));
+  if (stops.length > 0) lines.push(say(pick(lang, 'Now, what to stop taking.', 'Maintenant, ce que vous devez arrêter de prendre.'), null));
   for (const item of stops) lines.push(...stopLines(item, lang, say));
 
   for (const item of sure) {
     if (item.kind !== 'care') continue;
     const text = inLang(item.text, lang);
     const said = text
-      ? pick(lang, `Your paper also says: ${text}`, `Su hoja también dice: ${text}`)
-      : `Su hoja tiene otra indicación que no está traducida. Pídale a ${nurse(lang)} que se la explique.`;
+      ? pick(lang, `Your paper also says: ${text}`, `Votre feuille dit aussi\u00a0: ${text}`)
+      : `Votre feuille contient une autre consigne qui n’est pas traduite. Demandez à ${nurse(lang)} de vous l’expliquer.`;
     lines.push(say(said, item.id));
   }
 
   const warnings = sure.filter((item): item is WarningItem => item.kind === 'warning');
-  if (warnings.length > 0) lines.push(say(pick(lang, 'Now, when to call for help.', 'Ahora, cuándo pedir ayuda.'), null));
+  if (warnings.length > 0) lines.push(say(pick(lang, 'Now, when to call for help.', 'Maintenant, quand demander de l’aide.'), null));
   for (const item of warnings) lines.push(say(warningText(item, lang), item.id));
 
   sure
@@ -242,9 +248,9 @@ export function buildIntro(items: PlanItem[], who: { firstName: string | null },
       ? pick(
           lang,
           'Next, a few short questions. I want to be sure I explained it well. Answer in your own words.',
-          'Ahora le voy a hacer unas preguntas cortas. Quiero asegurarme de que lo expliqué bien. Conteste con sus propias palabras.',
+          'Ensuite, quelques questions courtes. Je veux être sûre d’avoir bien expliqué. Répondez dans vos propres mots.',
         )
-      : pick(lang, 'That is everything on your paper.', 'Eso es todo lo que dice su hoja.');
+      : pick(lang, 'That is everything on your paper.', 'C’est tout ce qu’il y a sur votre feuille.');
   lines.push(say(ending, null));
   return lines;
 }
@@ -274,24 +280,24 @@ function best<T>(list: T[], score: (item: T) => number): T | null {
 
 function questionText(kind: QuestionKind, item: PlanItem, items: PlanItem[], lang: Lang): string {
   if (kind === 'medicine_when' && item.kind === 'medicine') {
-    return pick(lang, `When do you take ${withPurpose(item, lang)}?`, `¿Cuándo toma ${withPurpose(item, lang)}?`);
+    return pick(lang, `When do you take ${withPurpose(item, lang)}?`, `Quand prenez-vous ${withPurpose(item, lang)}\u00a0?`);
   }
   if (kind === 'medicine_amount' && item.kind === 'medicine') {
     const units = unitName(item.unit, 2, lang);
-    return pick(lang, `How many ${units} of ${item.name} do you take each time?`, `¿Cuántas ${units} de ${item.name} toma cada vez?`);
+    return pick(lang, `How many ${units} of ${item.name} do you take each time?`, `Combien de ${units} ${de(item.name)} prenez-vous chaque fois ?`);
   }
-  if (kind === 'stop_which') return pick(lang, 'Which medicine does your paper say to stop taking?', '¿Qué medicina dice su hoja que deje de tomar?');
+  if (kind === 'stop_which') return pick(lang, 'Which medicine does your paper say to stop taking?', 'Quel médicament votre feuille vous demande-t-elle d’arrêter\u00a0?');
   if (kind === 'warning_action' && item.kind === 'warning') {
     const sign = inLang(item.sign, lang);
-    if (sign) return pick(lang, `If ${afterIf(sign)}, what should you do?`, `Si ${afterIf(sign)}, ¿qué debe hacer?`);
-    return `Su hoja dice, en inglés: «${item.sign.en}» Si le pasa eso, ¿qué debe hacer?`;
+    if (sign) return pick(lang, `If ${afterIf(sign)}, what should you do?`, `${capital(siFr(afterIf(sign)))}, que devez-vous faire ?`);
+    return `Votre feuille dit, en anglais\u00a0: «\u00a0${item.sign.en}\u00a0» Si cela vous arrive, que devez-vous faire\u00a0?`;
   }
   if (kind === 'followup_when' && item.kind === 'followup') {
     const visits = settled(items).filter((i) => i.kind === 'followup').length;
-    if (visits > 1) return pick(lang, `When is your visit with ${item.who}?`, `¿Cuándo es su cita con ${item.who}?`);
-    return pick(lang, 'When is your next visit?', '¿Cuándo es su próxima cita?');
+    if (visits > 1) return pick(lang, `When is your visit with ${item.who}?`, `Quand est votre rendez-vous avec ${item.who}\u00a0?`);
+    return pick(lang, 'When is your next visit?', 'Quand est votre prochain rendez-vous\u00a0?');
   }
-  return pick(lang, 'What does this line of your paper say?', '¿Qué dice esta línea de su hoja?');
+  return pick(lang, 'What does this line of your paper say?', 'Que dit cette ligne de votre feuille\u00a0?');
 }
 
 export function pickQuestions(items: PlanItem[], lang: Lang): Question[] {
@@ -310,7 +316,7 @@ export function pickQuestions(items: PlanItem[], lang: Lang): Question[] {
 
   // The language does not change the choice, so the same questions survive a switch of language.
   const warnings = sure.filter((item): item is WarningItem => item.kind === 'warning');
-  const warning = best(warnings, (w) => (w.action === 'call_911' ? 2 : 0) + (w.sign.es !== null ? 1 : 0));
+  const warning = best(warnings, (w) => (w.action === 'call_911' ? 2 : 0) + (w.sign.fr !== null ? 1 : 0));
   if (warning) chosen.push({ kind: 'warning_action', item: warning });
 
   if (chosen.length < 3) {
@@ -340,30 +346,30 @@ function answerText(kind: QuestionKind, item: PlanItem, lang: Lang): string {
   if (kind === 'medicine_when' && item.kind === 'medicine') {
     if (item.timesFrom === 'suggested') {
       const times = saidTimes(item.times, lang);
-      return pick(lang, `Your paper does not print a clock time for it. You confirmed ${times}.`, `Su hoja no da una hora exacta. Usted confirmó ${times}.`);
+      return pick(lang, `Your paper does not print a clock time for it. You confirmed ${times}.`, `Votre feuille ne donne pas d’heure précise. Vous avez confirmé ${times}.`);
     }
-    return pick(lang, `Your paper says to take it ${atTimes(item.times, lang)}.`, `Su hoja dice que la tome ${atTimes(item.times, lang)}.`);
+    return pick(lang, `Your paper says to take it ${atTimes(item.times, lang)}.`, `Votre feuille dit de le prendre ${atTimes(item.times, lang)}.`);
   }
   if (kind === 'medicine_amount' && item.kind === 'medicine') {
     const dose = formatDose(item.amount, item.unit, lang) ?? '';
-    return pick(lang, `Your paper says ${dose} each time.`, `Su hoja dice ${dose} cada vez.`);
+    return pick(lang, `Your paper says ${dose} each time.`, `Votre feuille dit ${dose} chaque fois.`);
   }
   if (kind === 'stop_which' && item.kind === 'stop') {
     const also = alsoCalled(item, lang);
-    const stop = pick(lang, `Your paper says to stop taking ${item.name}.`, `Su hoja dice que deje de tomar ${item.name}.`);
+    const stop = pick(lang, `Your paper says to stop taking ${item.name}.`, `Votre feuille dit d’arrêter de prendre ${item.name}.`);
     return also ? `${stop} ${also}` : stop;
   }
   if (kind === 'warning_action' && item.kind === 'warning') {
     const sign = inLang(item.sign, lang);
     const call = callWho(item.action, lang);
-    if (!sign) return `Para esa señal, su hoja dice: ${call}.`;
-    return pick(lang, `Your paper says: if ${afterIf(sign)}, ${call}.`, `Su hoja dice: si ${afterIf(sign)}, ${call}.`);
+    if (!sign) return `Pour ce signe, votre feuille dit\u00a0: ${call}.`;
+    return pick(lang, `Your paper says: if ${afterIf(sign)}, ${call}.`, `Votre feuille dit\u00a0: ${siFr(afterIf(sign))}, ${call}.`);
   }
   if (kind === 'followup_when' && item.kind === 'followup') {
     const when = visitWhen(item, lang);
-    return when ? pick(lang, `Your paper says ${when}.`, `Su hoja dice: ${when}.`) : pick(lang, 'Your paper does not give the day.', 'Su hoja no da el día.');
+    return when ? pick(lang, `Your paper says ${when}.`, `Votre feuille dit\u00a0: ${when}.`) : pick(lang, 'Your paper does not give the day.', 'Votre feuille ne donne pas le jour.');
   }
-  return pick(lang, 'Please look at this line with your nurse.', `Por favor, revise esta línea con ${nurse(lang)}.`);
+  return pick(lang, 'Please look at this line with your nurse.', `Veuillez revoir cette ligne avec ${nurse(lang)}.`);
 }
 
 const isClock = (part: string) => /^\d\d:\d\d$/.test(part);
@@ -376,17 +382,17 @@ function partlyLines(kind: QuestionKind, item: PlanItem, graded: Graded, lang: L
     if (got.length === 0 || missing.length === 0 || got.length + missing.length !== graded.got.length + graded.missing.length) return null;
     const said = saidTimes(got, lang);
     return [
-      pick(lang, `You said ${said}, and that is on your paper.`, `Usted dijo ${said}, y eso está en su hoja.`),
-      pick(lang, `Your paper also says ${saidTimes(missing, lang)}.`, `Su hoja también dice ${atTimes(missing, lang)}.`),
+      pick(lang, `You said ${said}, and that is on your paper.`, `Vous avez dit ${said}, et c’est sur votre feuille.`),
+      pick(lang, `Your paper also says ${saidTimes(missing, lang)}.`, `Votre feuille dit aussi ${atTimes(missing, lang)}.`),
     ];
   }
   if (kind === 'followup_when' && item.kind === 'followup' && item.date && item.time) {
     if (graded.got.includes('date') && graded.missing.includes('time')) {
-      return [pick(lang, 'You have the day.', 'Tiene bien el día.'), pick(lang, `Your paper says it is ${sayAtTime(item.time, lang)}.`, `Su hoja dice que es ${sayAtTime(item.time, lang)}.`)];
+      return [pick(lang, 'You have the day.', 'Vous avez le bon jour.'), pick(lang, `Your paper says it is ${sayAtTime(item.time, lang)}.`, `Votre feuille dit que c’est ${sayAtTime(item.time, lang)}.`)];
     }
     if (graded.got.includes('time') && graded.missing.includes('date')) {
       const day = visitDay(item.date, lang);
-      return [pick(lang, 'You have the time.', 'Tiene bien la hora.'), pick(lang, `Your paper says the day is ${day}.`, `Su hoja dice que el día es ${day}.`)];
+      return [pick(lang, 'You have the time.', 'Vous avez la bonne heure.'), pick(lang, `Your paper says the day is ${day}.`, `Votre feuille dit que c’est ${day}.`)];
     }
   }
   return null;
@@ -397,20 +403,20 @@ function before(kind: QuestionKind, item: PlanItem, clashes: Clash[], lang: Lang
   const has = (clash: Clash) => clashes.includes(clash);
   if (kind === 'medicine_when' && item.kind === 'medicine') {
     return present([
-      has('count') && item.times.length > 0 ? pick(lang, `Your paper says ${howOften(item.times.length, lang)}.`, `Su hoja dice ${howOften(item.times.length, lang)}.`) : null,
-      has('routine') && !item.asNeeded ? pick(lang, 'Your paper says to take it every day.', 'Su hoja dice que la tome todos los días.') : null,
+      has('count') && item.times.length > 0 ? pick(lang, `Your paper says ${howOften(item.times.length, lang)}.`, `Votre feuille dit ${howOften(item.times.length, lang)}.`) : null,
+      has('routine') && !item.asNeeded ? pick(lang, 'Your paper says to take it every day.', 'Votre feuille dit de le prendre tous les jours.') : null,
     ]);
   }
   if (kind === 'stop_which') {
     return present([
-      has('takes_stopped') ? pick(lang, 'Your paper says to stop this one, not to keep taking it.', 'Su hoja dice que deje esta medicina, no que la siga tomando.') : null,
-      has('keep_medicine') ? pick(lang, 'The medicine you named is one your paper says to keep taking.', 'La medicina que nombró es una que su hoja dice que siga tomando.') : null,
+      has('takes_stopped') ? pick(lang, 'Your paper says to stop this one, not to keep taking it.', 'Votre feuille dit d’arrêter ce médicament, pas de continuer à le prendre.') : null,
+      has('keep_medicine') ? pick(lang, 'The medicine you named is one your paper says to keep taking.', 'Le médicament que vous avez nommé est un que votre feuille dit de continuer à prendre.') : null,
       has('ask_medicine')
-        ? pick(lang, 'The medicine you named is on a line that was not clear. Please ask your nurse about it.', `La medicina que nombró está en una línea que no estaba clara. Pregúntele a ${nurse(lang)}.`)
+        ? pick(lang, 'The medicine you named is on a line that was not clear. Please ask your nurse about it.', `Le médicament que vous avez nommé est sur une ligne qui n’était pas claire. Demandez à ${nurse(lang)}.`)
         : null,
-      has('other_medicine') ? pick(lang, 'The medicine you named is not on your paper.', 'La medicina que nombró no aparece en su hoja.') : null,
-      has('all_medicines') ? pick(lang, 'Your paper does not say to stop all of your medicines.', 'Su hoja no dice que deje todas sus medicinas.') : null,
-      has('no_medicine') ? pick(lang, 'Your paper does name a medicine to stop.', 'Su hoja sí nombra una medicina que debe dejar.') : null,
+      has('other_medicine') ? pick(lang, 'The medicine you named is not on your paper.', 'Le médicament que vous avez nommé n’est pas sur votre feuille.') : null,
+      has('all_medicines') ? pick(lang, 'Your paper does not say to stop all of your medicines.', 'Votre feuille ne dit pas d’arrêter tous vos médicaments.') : null,
+      has('no_medicine') ? pick(lang, 'Your paper does name a medicine to stop.', 'Votre feuille nomme bien un médicament à arrêter.') : null,
     ]);
   }
   return [];
@@ -424,25 +430,25 @@ function after(kind: QuestionKind, item: PlanItem, clashes: Clash[], lang: Lang)
     const course = formatCourse(item, lang);
     return present([
       ...(has('time') || has('hour') ? item.notes.filter(aboutTiming).map((note) => noteLine(note, lang)) : []),
-      has('food') && food ? pick(lang, `Your paper also says: ${food}`, `Su hoja también dice: ${food}`) : null,
-      has('course') && course ? pick(lang, `Your paper says to take it ${course}.`, `Su hoja dice que la tome ${course}.`) : null,
+      has('food') && food ? pick(lang, `Your paper also says: ${food}`, `Votre feuille dit aussi\u00a0: ${food}`) : null,
+      has('course') && course ? pick(lang, `Your paper says to take it ${course}.`, `Votre feuille dit de le prendre ${course}.`) : null,
     ]);
   }
   if (kind === 'stop_which' && item.kind === 'stop') {
     const reason = inLang(item.reason, lang);
-    return reason ? [pick(lang, `Your paper says: ${reason}`, `Su hoja dice: ${reason}`)] : [];
+    return reason ? [pick(lang, `Your paper says: ${reason}`, `Votre feuille dit\u00a0: ${reason}`)] : [];
   }
   return [];
 }
 
-const onTheList = (lang: Lang) => pick(lang, 'This goes on your list of things to ask your nurse.', `Esto va en su lista de preguntas para ${nurse(lang)}.`);
+const onTheList = (lang: Lang) => pick(lang, 'This goes on your list of things to ask your nurse.', `Cela va sur votre liste de questions pour ${nurse(lang)}.`);
 
 export function reply(question: Asked, graded: Graded, attemptNumber: number, items: PlanItem[], lang: Lang): { lines: Line[]; outcome: Outcome; next: boolean } {
   const say = writer();
   const lines = (texts: string[]) => texts.map((text) => say(text, question.itemId));
   const item = confirmedItem(items, question.itemId);
   if (!item) {
-    return { lines: lines([pick(lang, "Let's leave this one for your nurse.", `Dejemos esta pregunta para ${nurse(lang)}.`), onTheList(lang)]), outcome: 'needs_help', next: true };
+    return { lines: lines([pick(lang, "Let's leave this one for your nurse.", `Laissons cette question pour ${nurse(lang)}.`), onTheList(lang)]), outcome: 'needs_help', next: true };
   }
 
   const { kind } = question;
@@ -451,32 +457,32 @@ export function reply(question: Asked, graded: Graded, attemptNumber: number, it
 
   if (graded.verdict === 'right') {
     const first = attemptNumber <= 1;
-    const yes = first ? pick(lang, 'Yes, that is right.', 'Sí, así es.') : pick(lang, 'Yes, you have it now.', 'Sí, ahora sí lo tiene.');
+    const yes = first ? pick(lang, 'Yes, that is right.', 'Oui, c’est ça.') : pick(lang, 'Yes, you have it now.', 'Oui, maintenant vous l’avez.');
     return { lines: lines([yes, answer]), outcome: first ? 'first_try' : 'after_review', next: true };
   }
 
   // Two misses end the question. An answer we could not make out gets one more try than that, so the third attempt always ends it.
   if (attemptNumber >= 3 || (attemptNumber === 2 && graded.verdict !== 'unclear')) {
     return {
-      lines: lines([pick(lang, 'Thank you for going over it with me.', 'Gracias por repasarlo conmigo.'), answer, ...after(kind, item, graded.clashes, lang), onTheList(lang)]),
+      lines: lines([pick(lang, 'Thank you for going over it with me.', 'Merci d’avoir revu cela avec moi.'), answer, ...after(kind, item, graded.clashes, lang), onTheList(lang)]),
       outcome: 'needs_help',
       next: true,
     };
   }
 
-  const again = pick(lang, `Now you tell me. ${asked}`, `Ahora dígamelo usted. ${asked}`);
+  const again = pick(lang, `Now you tell me. ${asked}`, `Maintenant, à vous de me le dire. ${asked}`);
   let texts: string[];
   if (graded.verdict === 'unclear') {
-    texts = [pick(lang, 'I did not quite catch that.', 'No le entendí bien.'), pick(lang, `Could you say it again, in other words? ${asked}`, `¿Me lo puede decir otra vez, con otras palabras? ${asked}`)];
+    texts = [pick(lang, 'I did not quite catch that.', 'Je n’ai pas bien compris.'), pick(lang, `Could you say it again, in other words? ${asked}`, `Pouvez-vous le redire, avec d’autres mots\u00a0? ${asked}`)];
   } else if (graded.verdict === 'help') {
-    texts = [pick(lang, "That is all right. Let's look at your paper.", 'Está bien. Veamos su hoja.'), answer, again];
+    texts = [pick(lang, "That is all right. Let's look at your paper.", 'Ce n’est pas grave. Regardons votre feuille.'), answer, again];
   } else if (graded.verdict === 'partly') {
     const part = graded.halfOpen ? null : partlyLines(kind, item, graded, lang);
-    const told = part ?? [graded.halfOpen ? pick(lang, 'You have the hour.', 'Tiene bien la hora.') : pick(lang, 'You have part of it.', 'Tiene una parte.'), answer];
-    texts = [...told, ...after(kind, item, graded.clashes, lang), pick(lang, `Now, can you say all of it? ${asked}`, `Ahora, ¿me lo puede decir completo? ${asked}`)];
+    const told = part ?? [graded.halfOpen ? pick(lang, 'You have the hour.', 'Vous avez la bonne heure.') : pick(lang, 'You have part of it.', 'Vous en avez une partie.'), answer];
+    texts = [...told, ...after(kind, item, graded.clashes, lang), pick(lang, `Now, can you say all of it? ${asked}`, `Maintenant, pouvez-vous le dire au complet ? ${asked}`)];
   } else {
     texts = [
-      pick(lang, "Thank you. Let's check that with your paper.", 'Gracias. Revisemos eso con su hoja.'),
+      pick(lang, "Thank you. Let's check that with your paper.", 'Merci. Vérifions cela avec votre feuille.'),
       ...before(kind, item, graded.clashes, lang),
       answer,
       ...after(kind, item, graded.clashes, lang),
@@ -489,38 +495,38 @@ export function reply(question: Asked, graded: Graded, attemptNumber: number, it
 /* ------------------------------------------------------------------ closing */
 
 function topic(kind: QuestionKind, item: PlanItem | null, lang: Lang): string {
-  if (kind === 'medicine_when' && item?.kind === 'medicine') return pick(lang, `When to take ${item.name}.`, `Cuándo tomar ${item.name}.`);
+  if (kind === 'medicine_when' && item?.kind === 'medicine') return pick(lang, `When to take ${item.name}.`, `Quand prendre ${item.name}.`);
   if (kind === 'medicine_amount' && item?.kind === 'medicine') {
     const units = unitName(item.unit, 2, lang);
-    return pick(lang, `How many ${units} of ${item.name} to take.`, `Cuántas ${units} de ${item.name} tomar.`);
+    return pick(lang, `How many ${units} of ${item.name} to take.`, `Combien de ${units} ${de(item.name)} prendre.`);
   }
-  if (kind === 'stop_which') return pick(lang, 'Which medicine to stop taking.', 'Qué medicina dejar de tomar.');
+  if (kind === 'stop_which') return pick(lang, 'Which medicine to stop taking.', 'Quel médicament arrêter de prendre.');
   if (kind === 'warning_action' && item?.kind === 'warning') {
     const sign = inLang(item.sign, lang);
-    if (sign) return pick(lang, `What to do if ${afterIf(sign)}.`, `Qué hacer si ${afterIf(sign)}.`);
-    return 'Qué hacer con una señal de alarma de su hoja.';
+    if (sign) return pick(lang, `What to do if ${afterIf(sign)}.`, `Quoi faire ${siFr(afterIf(sign))}.`);
+    return 'Quoi faire pour un signe d’alerte de votre feuille.';
   }
-  if (kind === 'followup_when') return pick(lang, 'When your next visit is.', 'Cuándo es su próxima cita.');
-  return pick(lang, 'A line on your paper.', 'Una línea de su hoja.');
+  if (kind === 'followup_when') return pick(lang, 'When your next visit is.', 'Quand a lieu votre prochain rendez-vous.');
+  return pick(lang, 'A line on your paper.', 'Une ligne de votre feuille.');
 }
 
 export function buildClosing(questions: (Asked & { outcome: Outcome })[], items: PlanItem[], lang: Lang): Line[] {
   const say = writer();
-  const lines: Line[] = [say(pick(lang, 'Thank you for going over this with me.', 'Gracias por repasar esto conmigo.'), null)];
+  const lines: Line[] = [say(pick(lang, 'Thank you for going over this with me.', 'Merci d’avoir revu cela avec moi.'), null)];
   // An unanswered question is one nobody checked, so it belongs with the misses.
   const missed = questions.filter((q) => q.outcome === 'needs_help' || q.outcome === 'pending');
   const unclearItems = unclear(items);
 
-  if (questions.length > 0 && missed.length === 0) lines.push(say(pick(lang, 'You answered every question.', 'Contestó todas las preguntas.'), null));
+  if (questions.length > 0 && missed.length === 0) lines.push(say(pick(lang, 'You answered every question.', 'Vous avez répondu à toutes les questions.'), null));
   if (missed.length > 0 || unclearItems.length > 0) {
-    lines.push(say(pick(lang, 'Please ask your nurse about these:', `Por favor, pregúntele a ${nurse(lang)} sobre esto:`), null));
+    lines.push(say(pick(lang, 'Please ask your nurse about these:', `Veuillez poser ces questions à ${nurse(lang)}\u00a0:`), null));
     for (const q of missed) lines.push(say(topic(q.kind, confirmedItem(items, q.itemId), lang), q.itemId));
-    for (const item of unclearItems) lines.push(say(pick(lang, 'A line on your paper that was not clear.', 'Una línea de su hoja que no estaba clara.'), item.id));
+    for (const item of unclearItems) lines.push(say(pick(lang, 'A line on your paper that was not clear.', 'Une ligne de votre feuille qui n’était pas claire.'), item.id));
   }
   const card = pick(
     lang,
     'Next, we will put your plan on a card on your phone. It will show your next step.',
-    'Ahora vamos a poner su plan en una tarjeta en su teléfono. Ahí verá su próximo paso.',
+    'Ensuite, nous mettrons votre plan sur une carte dans votre téléphone. Elle montrera votre prochaine étape.',
   );
   lines.push(say(card, null));
   return lines;

@@ -16,7 +16,7 @@ const strings = defineStrings(
   {
     take: 'Take a photo of your hospital papers.',
     together: "We'll go through them together.",
-    what: 'Check each line, hear it in English or Spanish, say it back, and keep the next step on your phone.',
+    what: 'Check each line, hear it in English or French, say it back, and keep the next step on your phone.',
     camera: 'Take a photo of my papers',
     phone: "Use my phone's camera",
     choose: 'Choose a photo I already have',
@@ -24,14 +24,14 @@ const strings = defineStrings(
     continue: 'Go back to my last plan',
   },
   {
-    take: 'Tómele una foto a sus papeles del hospital.',
-    together: 'Los repasamos juntos.',
-    what: 'Revise cada línea, escúchela en español o en inglés, dígala con sus palabras y lleve el próximo paso en su teléfono.',
-    camera: 'Tomar una foto de mis papeles',
-    phone: 'Usar la cámara de mi teléfono',
-    choose: 'Elegir una foto que ya tengo',
-    samples: '¿No tiene sus papeles? Pruebe con un ejemplo',
-    continue: 'Volver a mi último plan',
+    take: 'Photographiez vos papiers d’hôpital.',
+    together: 'Nous les revoyons ensemble.',
+    what: 'Vérifiez chaque ligne, écoutez-la en français ou en anglais, redites-la dans vos mots et gardez la prochaine étape sur votre téléphone.',
+    camera: 'Photographier mes papiers',
+    phone: 'Utiliser la caméra de mon téléphone',
+    choose: 'Choisir une photo que j’ai déjà',
+    samples: 'Pas de papiers\u00a0? Essayez un exemple',
+    continue: 'Revenir à mon dernier plan',
   },
 );
 

@@ -1,6 +1,6 @@
 # CarryCare
 
-Photograph the papers a hospital sends you home with. CarryCare reads them, has you check each line against the photo, talks them through in English or Spanish, asks you to say the important parts back, and puts the next step on your phone's wallet card.
+Photograph the papers a hospital sends you home with. CarryCare reads them, has you check each line against the photo, talks them through in English or French, asks you to say the important parts back, and puts the next step on your phone's wallet card.
 
 **Made for made-up patients.** It is a hackathon project, not a medical device. No clinician or qualified medical translator has reviewed it.
 

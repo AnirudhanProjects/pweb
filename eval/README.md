@@ -11,8 +11,9 @@ Do not change the grader to fit set B. Once that happens it is no longer a fair 
 
 ## How they were made
 
-- An AI model (Claude) wrote both sets on December 24, 2026, **without sight of the grader**. It read only `docs/CONTRACT.md` and `shared/types.ts`. It did not open the grading code, the tests, the script that runs this evaluation or any earlier answers, and it saw no scores.
-- Each answer was written on its own, not filled into a template. They imitate what speech-to-text gives for real, mostly older people: fillers, second thoughts, meals instead of clock times, regional Spanish, missing accents, misheard medicine names.
+- An AI model (Claude) wrote both sets, in English and Spanish, on December 24, 2026, **without sight of the grader**. It read only `docs/CONTRACT.md` and `shared/types.ts`. It did not open the grading code, the tests, the script that runs this evaluation or any earlier answers, and it saw no scores.
+- Each answer was written on its own, not filled into a template. They imitate what speech-to-text gives for real, mostly older people: fillers, second thoughts, meals instead of clock times, regional speech, missing accents, misheard medicine names.
+- **The French answers are translations and are not independent.** On December 25 the app moved from Spanish to French. The AI that wrote the French grader also translated the 130 Spanish answers, keeping each label. It tuned the grader on set A, and once on set B, after one of its own changes had let a wrong answer through. So only the English half of set B is still a held-back test.
 - They cover the two sample papers with every line confirmed. On the stained paper, prednisone is 2 tablets.
 - The sample papers were reworded slightly after the first draft. Rows that depended on the old wording were updated, still without sight of the grader.
 - A script checked the format, the spelling of every item against the papers, and that no sentence appears in both sets. Then every label was reread with one question: would I be comfortable if the program accepted this?
@@ -47,9 +48,9 @@ Some labels are judgement calls. These rules were used throughout:
 | | right | partly | wrong | unclear | help | total |
 |---|---|---|---|---|---|---|
 | Set A, English | 20 | 5 | 18 | 4 | 3 | 50 |
-| Set A, Spanish | 20 | 5 | 17 | 4 | 4 | 50 |
+| Set A, French | 20 | 5 | 17 | 4 | 4 | 50 |
 | Set B, English | 32 | 7 | 28 | 8 | 5 | 80 |
-| Set B, Spanish | 32 | 9 | 27 | 6 | 6 | 80 |
+| Set B, French | 32 | 9 | 27 | 6 | 6 | 80 |
 
 | | medicine_when | medicine_amount | stop_which | warning_action | followup_when |
 |---|---|---|---|---|---|
@@ -58,7 +59,7 @@ Some labels are judgement calls. These rules were used throughout:
 
 ## Limits
 
-- **One author.** No nurse has reviewed the labels, and no native speakers from each region have checked the Spanish.
+- **One author.** No nurse has reviewed the labels, and no native speakers from each region have checked the French.
 - **Not real patients, not real recordings.** The speech-to-text mistakes are imagined. These sets say nothing about how well the app hears people.
 - **The author knew the rules.** The contract says what the grader should do, though not how it does it or where it fails. If a similar AI model wrote the grader, the two may share blind spots.
 - **Two papers only.** Nothing here tests other medicines, schedules or warning signs.

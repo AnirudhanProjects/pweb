@@ -109,7 +109,7 @@ export function LangSwitch() {
       onChange={setLang}
       options={[
         { value: 'en', text: 'English', lang: 'en' },
-        { value: 'es', text: 'Español', lang: 'es' },
+        { value: 'fr', text: 'Français', lang: 'fr' },
       ]}
     />
   );

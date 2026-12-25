@@ -32,7 +32,7 @@ export interface FaceInput {
 export const cardLimits = { label: 64, value: 256, frontFields: 10, backFields: 10, barcode: 1024, notification: 256 } as const;
 
 /** Printed under the code on the front. One card, two readers: the patient and whoever scans it. */
-export const codeCaption = 'Family / Familia';
+export const codeCaption = 'Family / Famille';
 
 /**
  * What a phone shows without cutting it off, in characters, which is far less than the service accepts.
@@ -101,56 +101,56 @@ const words = {
     openPage: 'What to do: open your page',
     whatToDo: 'Your page says what to do at each time.',
   },
-  es: {
-    at: (time: string) => `${time.startsWith('1:') ? 'a la' : 'a las'} ${time}`,
-    onDay: (day: string, at: string) => `el ${day} ${at}`,
-    take: 'tome',
-    use: 'use',
-    food: { with: 'con comida', without: 'sin comida' },
-    medicines: (n: number) => (n === 1 ? '1 medicina' : `${n} medicinas`),
-    things: (n: number) => (n === 1 ? '1 cosa que hacer' : `${n} cosas que hacer`),
-    then: (when: string) => `Después, ${when}`,
-    howMuch: 'Cuánto',
-    onPaper: 'En su papel',
-    more: (n: number) => `Y ${n} más`,
-    seeDetails: 'Vea detalles',
-    inEnglish: '(en inglés)',
-    plan: 'Su plan',
-    planDone: 'Terminado',
-    noSetTimes: 'Sin horario',
-    fromPapers: 'De sus papeles del hospital',
-    dailyMedicines: 'Sus medicinas diarias',
-    allFinished: 'Todas terminadas',
-    finished: 'Terminadas',
-    when: 'Cuándo',
-    askTaking: 'Pregunte a su enfermera antes de tomar',
-    askAbout: 'Pregunte a su enfermera sobre',
-    ask: 'Pregunte a su enfermera',
-    beforeTaking: (name: string) => `Antes de tomar ${name}`,
-    about: (words: string) => `Sobre ${words}`,
-    unclear: 'Esta línea no estaba clara en su papel.',
-    yourMedicines: 'Sus medicinas',
-    asNeeded: 'Solo cuando lo necesite',
-    also: 'También en su papel',
-    noClock: 'Su papel no dice a qué hora.',
-    stop: 'Deje de tomar',
-    doNotTake: (name: string) => `No tome ${name}`,
-    clinic: 'la clínica',
-    callIf: (whom: string) => `Llame a ${whom} si`,
-    call911If: 'Llame al 911 si',
-    questions: (whom: string) => `¿Preguntas? Llame a ${whom}`,
-    noPhone: 'Su papel no trae un número de teléfono. Pídalo en el hospital.',
-    nextVisit: 'Próxima cita',
-    noDate: 'Su papel no dice la fecha.',
-    noTime: 'Su papel no dice la hora.',
-    phone: (number: string) => `Teléfono: ${number}.`,
-    page: 'Su página: marque pasos, revise un frasco',
-    moreOnPage: (n: number) => `Y ${n} más en su página. El enlace está abajo.`,
-    continued: (label: string) => `${label} (sigue)`,
-    nextStep: 'Próximo paso',
-    noStep: 'No hay pasos próximos',
-    openPage: 'Qué hacer: abra su página',
-    whatToDo: 'Su página dice qué hacer a cada hora.',
+  fr: {
+    at: (time: string) => `à ${time}`,
+    onDay: (day: string, at: string) => `${day} ${at}`,
+    take: 'prenez',
+    use: 'utilisez',
+    food: { with: 'avec nourriture', without: 'sans nourriture' },
+    medicines: (n: number) => (n === 1 ? '1 médicament' : `${n} médicaments`),
+    things: (n: number) => (n === 1 ? '1 chose à faire' : `${n} choses à faire`),
+    then: (when: string) => `Ensuite, ${when}`,
+    howMuch: 'Combien',
+    onPaper: 'Sur votre feuille',
+    more: (n: number) => `Et ${n} de plus`,
+    seeDetails: 'Voir les détails',
+    inEnglish: '(en anglais)',
+    plan: 'Votre plan',
+    planDone: 'Terminé',
+    noSetTimes: 'Sans heure fixe',
+    fromPapers: 'De vos papiers d’hôpital',
+    dailyMedicines: 'Vos médicaments du jour',
+    allFinished: 'Tous terminés',
+    finished: 'Terminés',
+    when: 'Quand',
+    askTaking: 'Demandez à l’infirmière avant de prendre',
+    askAbout: 'Demandez à votre infirmière au sujet de',
+    ask: 'Demandez à votre infirmière',
+    beforeTaking: (name: string) => `Avant de prendre ${name}`,
+    about: (words: string) => `Au sujet de ${words}`,
+    unclear: 'Cette ligne n’était pas claire sur votre feuille.',
+    yourMedicines: 'Vos médicaments',
+    asNeeded: 'Seulement au besoin',
+    also: 'Aussi sur votre feuille',
+    noClock: 'Votre feuille ne donne pas d’heure.',
+    stop: 'Arrêtez de prendre',
+    doNotTake: (name: string) => `Ne prenez pas ${name}`,
+    clinic: 'la clinique',
+    callIf: (whom: string) => `Appelez ${whom} si`,
+    call911If: 'Appelez le 911 si',
+    questions: (whom: string) => `Des questions ? Appelez ${whom}`,
+    noPhone: 'Votre feuille ne donne pas de numéro de téléphone. Demandez-le à l’hôpital.',
+    nextVisit: 'Prochain rendez-vous',
+    noDate: 'Votre feuille ne donne pas la date.',
+    noTime: 'Votre feuille ne donne pas l’heure.',
+    phone: (number: string) => `Téléphone\u00a0: ${number}.`,
+    page: 'Votre page\u00a0: cochez, vérifiez un flacon',
+    moreOnPage: (n: number) => `Et ${n} de plus sur votre page. Le lien est plus bas.`,
+    continued: (label: string) => `${label} (suite)`,
+    nextStep: 'Prochaine étape',
+    noStep: 'Aucune étape à venir',
+    openPage: 'À faire\u00a0: ouvrez votre page',
+    whatToDo: 'Votre page dit quoi faire à chaque heure.',
   },
 } satisfies Record<Lang, unknown>;
 
@@ -226,8 +226,7 @@ function privateFace(c: Context, input: FaceInput): CardFace {
 export function lockScreenText(step: Step, timezone: string, lang: Lang): string {
   const { date, time } = clockIn(step.dueAt, timezone);
   const day = weekday(date, lang);
-  // In Spanish "p. m." already ends the sentence with its own period.
-  return lang === 'en' ? `Time for your ${day} ${formatTime(time, lang)} step.` : `Es hora de su paso del ${day} ${words.es.at(formatTime(time, lang))}`;
+  return lang === 'en' ? `Time for your ${day} ${formatTime(time, lang)} step.` : `C’est l’heure de votre étape de ${day} ${words.fr.at(formatTime(time, lang))}.`;
 }
 
 /**
@@ -500,7 +499,7 @@ function pieces(text: string, max: number): string[] {
   const lastOf = (pattern: RegExp) => [...head.matchAll(pattern)].at(-1)?.index;
   // A sentence ends before a capital, which "a. m." never is. Failing that, at a word, but not right
   // after a number: "3" in one field and "pounds" in the next says nothing.
-  const sentenceEnd = lastOf(/(?<=[.!?])(?<!\bDra?\.) (?=[A-ZÁÉÍÓÚÑ¿¡“])/g);
+  const sentenceEnd = lastOf(/(?<=[.!?])(?<!\bDra?\.) (?=[A-ZÀÂÇÉÈÊÎÔÙÛ«“])/g);
   const end = sentenceEnd ?? lastOf(/(?<!\d) /g) ?? max;
   return [text.slice(0, end).trimEnd(), ...pieces(text.slice(end).trimStart(), max)];
 }
@@ -563,7 +562,7 @@ function clinicName(c: Context): string {
 
 /**
  * What the paper says it is for, such as "water pill". Null when the paper does not say, or says it only
- * in English to a Spanish reader: the printed name is the same in both languages and on the bottle.
+ * in English to a French reader: the printed name is the same in both languages and on the bottle.
  */
 function purposeOf(item: MedicineItem, lang: Lang): string | null {
   if (!item.purpose) return null;
@@ -605,11 +604,12 @@ function frontText(item: PlanItem): Localized {
   if (item.kind === 'care') return item.text;
   if (item.kind === 'warning') return item.sign;
   const name = item.kind === 'followup' ? item.who : item.name;
-  return { en: name, es: name };
+  return { en: name, fr: name };
 }
 
-const decisive = /\d|\b(?:not|no|never|only|unless|until|except|without|avoid|stop|less|more|most|least|nunca|jamás|solo|sólo|salvo|hasta|excepto|sin|evite|deje|menos|más|máximo|mínimo)\b|n['’]t\b/i;
-const dangling = /(?:\s+(?:a|an|and|as|at|before|by|each|every|for|from|in|of|on|or|the|to|with|your|al|antes|cada|con|de|del|después|el|en|la|las|los|o|para|por|que|su|sus|todas|todos|un|una|y))+$/i;
+// French "ne" and "n'" always come with "pas", "jamais" or "plus", which are listed. No \b beside an accent: it fails there.
+const decisive = /\d|(?<![\p{L}])(?:not|no|never|only|unless|until|except|without|avoid|stop|less|more|most|least|ne|pas|jamais|plus|seulement|sauf|jusqu|excepté|sans|évitez|arrêtez|cessez|moins|maximum|minimum)(?![\p{L}])|n['’]t\b|(?<![\p{L}])n['’]/iu;
+const dangling = /(?:\s+(?:a|an|and|as|at|before|by|each|every|for|from|in|of|on|or|the|to|with|your|à|au|aux|avant|avec|chaque|de|des|du|après|en|la|le|les|ou|pour|par|que|votre|vos|toutes|tous|un|une|et))+$/iu;
 
 /**
  * Cuts at a word and marks the cut with "…". Null when the text holds a number, a "not" or another word
@@ -667,12 +667,12 @@ function isOver(c: Context, item: PlanItem): boolean {
 }
 
 function weekday(date: string, lang: Lang): string {
-  return new Date(`${date}T12:00:00Z`).toLocaleDateString(lang === 'en' ? 'en-US' : 'es-US', { weekday: 'long', timeZone: 'UTC' });
+  return new Date(`${date}T12:00:00Z`).toLocaleDateString(lang === 'en' ? 'en-US' : 'fr-CA', { weekday: 'long', timeZone: 'UTC' });
 }
 
 /** "Jan 14", "14 ene" */
 function shortDate(date: string, lang: Lang): string {
-  return new Date(`${date}T12:00:00Z`).toLocaleDateString(lang === 'en' ? 'en-US' : 'es-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  return new Date(`${date}T12:00:00Z`).toLocaleDateString(lang === 'en' ? 'en-US' : 'fr-CA', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 }
 
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);

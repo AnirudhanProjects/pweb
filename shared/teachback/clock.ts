@@ -26,7 +26,6 @@ const windows: Record<Moment, { fits: Span[]; near: Span[] }> = {
   after_lunch: { fits: span(12.5, 16), near: span(12, 16.5) },
   afternoon: { fits: span(12, 18), near: span(12, 18.5) },
   late_afternoon: { fits: span(15, 19), near: span(14.5, 19.5) },
-  tarde: { fits: span(12, 20), near: span(12, 20.5) },
   dinner: { fits: span(17, 20.5), near: span(16, 21.5) },
   after_dinner: { fits: span(18.5, 23), near: span(18, 23.5) },
   evening: { fits: span(17, 22.5), near: span(16.5, 23) },

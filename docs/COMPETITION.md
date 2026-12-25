@@ -12,7 +12,7 @@ What we did not find anywhere else is the whole path in one place: a photo of an
 
 | Project | What it does | How CarryCare differs, or does not |
 |---|---|---|
-| [Say It Back](https://github.com/badma025/SayItBack), ForgeHacks 2026. Opened | The patient or carer explains the discharge letter back by voice. Code compares it with the letter and marks each gap beside the exact line. A nurse signs a receipt. | The closest one, and the core idea is the same. It reads a PDF, works in English and stops at the ward door. We read a photo, add Spanish and carry on at home, but have no nurse sign-off. |
+| [Say It Back](https://github.com/badma025/SayItBack), ForgeHacks 2026. Opened | The patient or carer explains the discharge letter back by voice. Code compares it with the letter and marks each gap beside the exact line. A nurse signs a receipt. | The closest one, and the core idea is the same. It reads a PDF, works in English and stops at the ward door. We read a photo, add French and carry on at home, but have no nurse sign-off. |
 | [Discharge Saathi](https://github.com/alzz-26/Discharge-Saathi), Scaler × Wispr Flow. Opened | Photo, PDF or reading aloud, in Hindi or English. Reads the plan back to confirm it, locks unclear medicines, then does voice teach-back. | The same first two steps as ours. Its family alerts are simulated and reminder calls are planned. We add the lines marked on the photo, and working reminders. |
 | [SamjhaKya](https://github.com/AdityaPillai28/samjhakya), Scaler × Wispr Flow. Opened | Voice teach-back for families of heart patients in Hindi, Kannada and English. Alerts the nurse, makes dose-time calls and a day-3 check. | It does more than we do after discharge. It needs the hospital to set up the plan; we start from the paper in the patient's hand. |
 | [Discharge Decoded](https://github.com/rtmalikian/discharge-decoded). Opened | Photo, PDF or text to a plain plan, checked against the source, with Spanish in one click and automated teach-back. | Very close on paper and language. Medicine reminders are still on its roadmap, and its README describes no caregiver page. |
@@ -44,8 +44,8 @@ ElevenLabs also published a round-up of health hackathon projects in June 2026 (
 **1. "Teach-back tools already exist. What is new?"**
 Not the teach-back, and not letting code do the marking. What we add is the path around it: any hospital's paper from a photo, every line shown on that photo and confirmed, and reminders that need no app. We have not proved it works better than the others.
 
-**2. "Who checked the Spanish?"**
-No qualified translator yet. The English on the paper stays on screen, and anything we have not translated is shown in English and labelled. A US hospital using this would need a qualified human translator to review it, under 45 CFR 92.201(c)(3). Recent studies find AI Spanish close to professional, but close is not checked.
+**2. "Who checked the French?"**
+No qualified translator yet. The English on the paper stays on screen, and anything we have not translated is shown in English and labelled. A US hospital using this would need a qualified human translator to review it, under 45 CFR 92.201(c)(3).
 
 **3. "Does it work, and will a 72-year-old use it?"**
 We don't know. We have not tested it with patients. Trials show teach-back improves understanding; the results on readmission are mixed. We found no study of wallet cards for medicine reminders, and about 1 in 5 Americans over 65 have no smartphone, so a caregiver can carry the card. We would measure understanding first.

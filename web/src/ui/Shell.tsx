@@ -13,22 +13,22 @@ const strings = defineStrings(
     talk: 'Talk it through',
     carry: 'Carry it',
     progress: 'Your progress',
-    now: (n: number) => `Step ${n} of 3`,
+    now: (n: number) => `Step ${n} of 3:`,
     done: 'Done',
     how: 'How it works',
     sample: 'Demonstration only. Not medical advice.',
   },
   {
-    skip: 'Ir a la parte principal',
-    home: 'CarryCare, página de inicio',
-    check: 'Revisar',
-    talk: 'Repasar',
-    carry: 'Llevar',
-    progress: 'Su avance',
-    now: (n: number) => `Paso ${n} de 3`,
-    done: 'Listo',
-    how: 'Cómo funciona',
-    sample: 'Solo una demostración. No es consejo médico.',
+    skip: 'Aller au contenu principal',
+    home: 'CarryCare, page d’accueil',
+    check: 'Vérifier',
+    talk: 'Revoir',
+    carry: 'Emporter',
+    progress: 'Votre progression',
+    now: (n: number) => `Étape ${n} sur 3\u00a0:`,
+    done: 'Fait',
+    how: 'Comment ça marche',
+    sample: 'Démonstration seulement. Pas un avis médical.',
   },
 );
 
@@ -76,7 +76,7 @@ export function Shell({ step, desk = false, footer, children }: ShellProps) {
               ))}
             </ol>
             <p>
-              {t.now(index + 1)}: <strong>{t[step]}</strong>
+              {t.now(index + 1)} <strong>{t[step]}</strong>
             </p>
           </nav>
         )}

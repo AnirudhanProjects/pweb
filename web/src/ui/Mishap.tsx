@@ -13,7 +13,7 @@ export class Mishap extends Component<{ children: ReactNode }, { broken: boolean
     return (
       <main className="desk-work" role="alert">
         <h1>This page stopped working. Your plan is saved.</h1>
-        <p lang="es">Esta página dejó de funcionar. Su plan está guardado.</p>
+        <p lang="fr">Cette page a cessé de fonctionner. Votre plan est enregistré.</p>
         <p>
           <a href={location.href}>Open it again / Abrir otra vez</a>
         </p>

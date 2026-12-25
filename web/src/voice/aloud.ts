@@ -44,7 +44,7 @@ export function createAloud() {
     return new Promise((resolve) => {
       const utterance = new SpeechSynthesisUtterance(piece);
       if (voice) utterance.voice = voice;
-      utterance.lang = voice ? voiceLang(voice) : lang === 'en' ? 'en-US' : 'es-US';
+      utterance.lang = voice ? voiceLang(voice) : lang === 'en' ? 'en-US' : 'fr-CA';
       utterance.rate = RATE;
       held = utterance;
 
@@ -124,7 +124,7 @@ export function createAloud() {
       if (!('speechSynthesis' in window)) return false;
       const voices = await voicesReady();
       let voice = pickVoice(voices, lang, localOnly);
-      // An English voice reading Spanish helps nobody. The words stay on the screen instead.
+      // An English voice reading French helps nobody. The words stay on the screen instead.
       if (!voice && voices.length > 0) return false;
       if (speechSynthesis.speaking || speechSynthesis.pending) {
         speechSynthesis.cancel();

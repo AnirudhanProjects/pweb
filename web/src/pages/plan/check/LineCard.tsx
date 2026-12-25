@@ -9,13 +9,13 @@ import './check.css';
 const strings = defineStrings(
   {
     unclear: 'Not clear on your paper',
-    says: 'Your paper says',
+    says: 'Your paper says:',
     typed: 'You typed this line yourself.',
   },
   {
-    unclear: 'No está claro en su papel',
-    says: 'Su papel dice',
-    typed: 'Usted escribió esta línea.',
+    unclear: 'Pas clair sur votre feuille',
+    says: 'Votre feuille dit\u00a0:',
+    typed: 'Vous avez écrit cette ligne.',
   },
 );
 
@@ -76,7 +76,7 @@ export function LineCard({ item, clinic, evidence = false, compact = false }: Li
       {evidence &&
         (item.sourceText ? (
           <p className="line-source">
-            <span>{t.says}:</span> <Highlighted>{item.sourceText}</Highlighted>
+            <span>{t.says}</span> <Highlighted>{item.sourceText}</Highlighted>
           </p>
         ) : (
           <p className="line-source">{t.typed}</p>

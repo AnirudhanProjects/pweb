@@ -17,7 +17,6 @@ export const moments = [
   'after_lunch',
   'afternoon',
   'late_afternoon',
-  'tarde', // Spanish "la tarde" runs from noon until dark, later than an English afternoon
   'dinner',
   'after_dinner',
   'evening',

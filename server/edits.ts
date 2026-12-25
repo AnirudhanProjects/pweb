@@ -22,7 +22,7 @@ const optional = (max: number) =>
     .nullable()
     .transform((text) => text || null);
 /** The words in the plan's language, or both languages. */
-const words = z.union([required(600), z.strictObject({ en: required(600), es: required(600).nullable() })]);
+const words = z.union([required(600), z.strictObject({ en: required(600), fr: required(600).nullable() })]);
 
 /** One form per kind of line. Anything not listed, such as `sourceText`, is refused. */
 const FORMS = {
@@ -67,15 +67,15 @@ const gist = (text: string): string =>
 /**
  * A sentence after a person corrected it. The other language is dropped when the meaning may have
  * changed, because a translation of the old words would now say something the paper does not.
- * `en` cannot be empty, so after a Spanish correction it holds the Spanish words: still what the
+ * `en` cannot be empty, so after a French correction it holds the French words: still what the
  * person checked, unlike the old English.
  */
 export function reword(before: Localized | null, edit: z.output<typeof words>, lang: Lang): Localized {
-  const next = typeof edit === 'string' ? { en: before?.en ?? edit, es: before?.es ?? null, [lang]: edit } : edit;
+  const next = typeof edit === 'string' ? { en: before?.en ?? edit, fr: before?.fr ?? null, [lang]: edit } : edit;
   const changed = (language: Lang) => gist(next[language] ?? '') !== gist(before?.[language] ?? '');
-  if (changed('en') && !changed('es')) return { en: next.en, es: null };
-  if (changed('es') && next.es !== null && !changed('en')) return { en: next.es, es: next.es };
-  return { en: next.en, es: next.es };
+  if (changed('en') && !changed('fr')) return { en: next.en, fr: null };
+  if (changed('fr') && next.fr !== null && !changed('en')) return { en: next.fr, fr: next.fr };
+  return { en: next.en, fr: next.fr };
 }
 
 const texts = (item: PlanItem): Localized[] => {
@@ -85,7 +85,7 @@ const texts = (item: PlanItem): Localized[] => {
   return item.kind === 'medicine' ? [...(item.purpose ? [item.purpose] : []), ...item.notes] : [];
 };
 
-const untranslated = (item: PlanItem): FlagReason | null => (texts(item).some((text) => text.es === null) ? 'not_translated' : null);
+const untranslated = (item: PlanItem): FlagReason | null => (texts(item).some((text) => text.fr === null) ? 'not_translated' : null);
 
 /** What the paper still has to tell us before this line can be used. */
 function gap(item: PlanItem): FlagReason | null {
@@ -149,7 +149,7 @@ export const blocked = (item: PlanItem): boolean => item.flag !== null && item.f
 /** A line the person adds: one the reader did not use, or their own words. They have just looked at it, so it is confirmed. */
 export function addedByHand(id: string, lang: Lang, from: { text: string; sourceText: string; box: CareItem['box'] }): CareItem {
   // The paper is in English, but someone typing writes in their own language.
-  const text: Localized = lang === 'es' && !from.sourceText ? { en: from.text, es: from.text } : { en: from.text, es: null };
+  const text: Localized = lang === 'fr' && !from.sourceText ? { en: from.text, fr: from.text } : { en: from.text, fr: null };
   return {
     id,
     kind: 'care',
@@ -158,7 +158,7 @@ export function addedByHand(id: string, lang: Lang, from: { text: string; source
     sourceText: from.sourceText,
     box: from.box,
     status: 'confirmed',
-    flag: text.es === null ? 'not_translated' : null,
+    flag: text.fr === null ? 'not_translated' : null,
     edited: !from.sourceText,
   };
 }

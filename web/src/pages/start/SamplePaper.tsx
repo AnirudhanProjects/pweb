@@ -11,8 +11,8 @@ const strings = defineStrings(
     turns: 'CarryCare marks a line on the paper and writes it in plain words:',
   },
   {
-    sample: 'Este papel es un ejemplo, no es de un paciente real.',
-    turns: 'CarryCare marca una línea del papel y la escribe en palabras sencillas:',
+    sample: 'Cette feuille est un exemple, pas celle d’un vrai patient.',
+    turns: 'CarryCare marque une ligne de la feuille et l’écrit en mots simples\u00a0:',
   },
 );
 

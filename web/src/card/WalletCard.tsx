@@ -11,8 +11,8 @@ const strings = defineStrings(
     code: 'The code on the card. It opens the page for someone who helps you.',
   },
   {
-    card: 'La tarjeta en el teléfono',
-    code: 'El código de la tarjeta. Abre la página para la persona que le ayuda.',
+    card: 'La carte dans le téléphone',
+    code: 'Le code de la carte. Il ouvre la page de la personne qui vous aide.',
   },
 );
 

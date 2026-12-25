@@ -167,7 +167,7 @@ export function createElevenLabs(settings: Settings, overrides: Overrides = {}):
   /** The best voice this account may still use: the chosen one, then its own, then the public library's. */
   async function voiceFor(lang: Lang): Promise<string | null> {
     const usable = (id: string | null) => id !== null && !unusableVoices.has(id);
-    const chosen = lang === 'en' ? settings.voiceEn : settings.voiceEs;
+    const chosen = lang === 'en' ? settings.voiceEn : settings.voiceFr;
     if (usable(chosen)) return chosen;
 
     ownVoices ??= offered('/v2/voices?page_size=100&include_total_count=false').then((voices) => {
@@ -178,10 +178,10 @@ export function createElevenLabs(settings: Settings, overrides: Overrides = {}):
     if (own) return own;
     if (refused || Date.now() < restingUntil) return null;
 
-    if (lang === 'es') {
-      // No lasting Spanish voice has a published id, so the library is asked for one: steady, widely used, normal price.
+    if (lang === 'fr') {
+      // No lasting French voice has a published id, so the library is asked for one: steady, widely used, normal price.
       const search = new URLSearchParams({
-        language: 'es',
+        language: 'fr',
         category: 'professional',
         sort: 'usage_character_count_1y',
         min_notice_period_days: '90',
@@ -189,11 +189,11 @@ export function createElevenLabs(settings: Settings, overrides: Overrides = {}):
         include_live_moderated: 'false',
         page_size: '50',
       });
-      libraryVoices.es ??= offered(`/v1/shared-voices?${search}`).then((voices) => {
-        if (voices === null) libraryVoices.es = undefined;
+      libraryVoices.fr ??= offered(`/v1/shared-voices?${search}`).then((voices) => {
+        if (voices === null) libraryVoices.fr = undefined;
         return voices ?? [];
       });
-      const found = rankVoices(await libraryVoices.es, lang).slice(0, 2).find(usable);
+      const found = rankVoices(await libraryVoices.fr, lang).slice(0, 2).find(usable);
       if (found) return found;
     }
     return usable(LIBRARY_VOICE) ? LIBRARY_VOICE : null;
@@ -224,7 +224,7 @@ export function createElevenLabs(settings: Settings, overrides: Overrides = {}):
       return true;
     }
     unusableVoices.add(used.voice);
-    const name = lang === 'en' ? 'English' : 'Spanish';
+    const name = lang === 'en' ? 'English' : 'French';
     tell(`ElevenLabs would not use one ${name} voice (${status} ${code}), so the next best is tried. ELEVENLABS_VOICE_${lang.toUpperCase()} sets one.`);
     return true;
   }

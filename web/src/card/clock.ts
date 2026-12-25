@@ -19,7 +19,7 @@ export function dayAfter(date: string): string {
   return next.toISOString().slice(0, 10);
 }
 
-/** "today at 2:00 PM", "mañana a las 8:00 a. m.", "on Thursday, January 14 at 10:30 AM". Fits inside a sentence. */
+/** "today at 2:00 PM", "demain à 8 h 00", "on Thursday, January 14 at 10:30 AM". Fits inside a sentence. */
 export function sayWhen(iso: string, now: Date, timezone: string, lang: Lang): string {
   const { date, time } = clockIn(iso, timezone);
   const today = clockIn(now.toISOString(), timezone).date;
@@ -28,6 +28,6 @@ export function sayWhen(iso: string, now: Date, timezone: string, lang: Lang): s
     const day = date === today ? 'today' : date === dayAfter(today) ? 'tomorrow' : `on ${formatDate(date, lang)}`;
     return `${day} at ${clock}`;
   }
-  const day = date === today ? 'hoy' : date === dayAfter(today) ? 'mañana' : `el ${formatDate(date, lang)}`;
-  return `${day} a ${clock.startsWith('1:') ? 'la' : 'las'} ${clock}`;
+  const day = date === today ? 'aujourd’hui' : date === dayAfter(today) ? 'demain' : `le ${formatDate(date, lang)}`;
+  return `${day} à ${clock}`;
 }

@@ -119,7 +119,7 @@ export function flagOf(item: PlanItem, unreadable: boolean, timesUnclear = false
     if (item.amount === null && !item.asNeeded) return 'missing_amount';
     if (!item.asNeeded && (item.times.length === 0 || timesUnclear)) return 'missing_time';
   }
-  return texts(item).some((t) => t.es === null) ? 'not_translated' : null;
+  return texts(item).some((t) => t.fr === null) ? 'not_translated' : null;
 }
 
 /* ---------------------------------------------------------------- items */

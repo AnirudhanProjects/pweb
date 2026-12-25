@@ -82,7 +82,7 @@ export function createRecognizer() {
         session = mine;
         const begunAt = performance.now();
         let refusal: 'mic_blocked' | 'mic_missing' | 'not_supported' | null = null;
-        mine.lang = lang === 'en' ? 'en-US' : 'es-US';
+        mine.lang = lang === 'en' ? 'en-US' : 'fr-CA';
         mine.continuous = true;
         mine.interimResults = true;
         mine.onstart = () => {

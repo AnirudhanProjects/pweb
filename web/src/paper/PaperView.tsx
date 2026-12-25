@@ -10,7 +10,7 @@ import './paper.css';
 
 const strings = defineStrings(
   { page: 'Your paper', whole: 'Whole page', line: 'This line' },
-  { page: 'Su papel', whole: 'Hoja completa', line: 'Esta línea' },
+  { page: 'Votre feuille', whole: 'Feuille entière', line: 'Cette ligne' },
 );
 
 interface PaperViewProps {

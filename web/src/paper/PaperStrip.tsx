@@ -9,7 +9,7 @@ import './paper.css';
 
 const strings = defineStrings(
   { says: (words: string) => `Your paper says: ${words}` },
-  { says: (words: string) => `Su papel dice: ${words}` },
+  { says: (words: string) => `Votre feuille dit\u00a0: ${words}` },
 );
 
 interface PaperStripProps {

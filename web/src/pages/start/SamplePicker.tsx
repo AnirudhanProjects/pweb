@@ -11,8 +11,8 @@ const pictures = import.meta.glob<string>('../../../../demo/photos/*.jpg', { eag
 
 /** Shown until the server has said which samples it has, so nobody without papers waits for a slow answer. */
 const EXPECTED: AppStatus['samples'] = [
-  { id: 'heart', title: { en: 'Heart failure papers', es: 'Papeles de insuficiencia cardíaca' } },
-  { id: 'stained', title: { en: 'Lung papers with a coffee stain', es: 'Papeles de los pulmones, con una mancha de café' } },
+  { id: 'heart', title: { en: 'Heart failure papers', fr: 'Feuilles pour l’insuffisance cardiaque' } },
+  { id: 'stained', title: { en: 'Lung papers with a coffee stain', fr: 'Feuilles pour les poumons, avec une tache de café' } },
 ];
 
 /** Papers for someone who has none with them. One tap starts reading. */

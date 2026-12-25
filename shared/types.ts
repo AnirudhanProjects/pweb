@@ -5,12 +5,12 @@
  * Nothing a model produced is spoken, scheduled or put on a card until a person confirmed it.
  */
 
-export type Lang = 'en' | 'es';
+export type Lang = 'en' | 'fr';
 
-/** Text in both languages. `es: null` means it has not been translated: show the English and say so. */
+/** Text in both languages. `fr: null` means it has not been translated: show the English and say so. */
 export interface Localized {
   en: string;
-  es: string | null;
+  fr: string | null;
 }
 
 /** A region of the cleaned photo, as fractions (0 to 1) of its width and height, origin top left. */

@@ -8,7 +8,7 @@ import './lock.css';
 
 const strings = defineStrings(
   { screen: 'A locked phone' },
-  { screen: 'Un teléfono bloqueado' },
+  { screen: 'Un téléphone verrouillé' },
 );
 
 interface LockScreenProps {

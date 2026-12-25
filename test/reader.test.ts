@@ -24,7 +24,7 @@ const fields = (item: PlanItem): Record<string, unknown> =>
   Object.fromEntries(Object.entries(item).filter(([key]) => !['id', 'box', 'marks'].includes(key)));
 
 const unconfirmed = { status: 'unconfirmed', edited: false } as const;
-const both = (en: string, es: string | null) => ({ en, es });
+const both = (en: string, fr: string | null) => ({ en, fr });
 
 const HEART: Record<string, unknown>[] = [
   {
@@ -34,7 +34,7 @@ const HEART: Record<string, unknown>[] = [
     flag: null,
     name: 'Furosemide',
     strength: '40 mg',
-    purpose: both('water pill', 'pastilla para el agua'),
+    purpose: both('water pill', 'pilule pour l’eau'),
     amount: 1,
     unit: 'tablet',
     times: ['08:00', '14:00'],
@@ -43,7 +43,7 @@ const HEART: Record<string, unknown>[] = [
     days: null,
     lastDay: null,
     food: null,
-    notes: [both('Do not take it at bedtime.', 'No la tome a la hora de dormir.')],
+    notes: [both('Do not take it at bedtime.', 'Ne le prenez pas au coucher.')],
     change: 'changed',
   },
   {
@@ -53,7 +53,7 @@ const HEART: Record<string, unknown>[] = [
     flag: null,
     name: 'Metoprolol succinate',
     strength: '25 mg',
-    purpose: both('heart pill', 'pastilla para el corazón'),
+    purpose: both('heart pill', 'pilule pour le cœur'),
     amount: 1,
     unit: 'tablet',
     times: ['08:00'],
@@ -72,7 +72,7 @@ const HEART: Record<string, unknown>[] = [
     flag: null,
     name: 'Atorvastatin',
     strength: '20 mg',
-    purpose: both('cholesterol pill', 'pastilla para el colesterol'),
+    purpose: both('cholesterol pill', 'pilule pour le cholestérol'),
     amount: 1,
     unit: 'tablet',
     times: ['21:00'],
@@ -91,14 +91,14 @@ const HEART: Record<string, unknown>[] = [
     flag: null,
     name: 'Ibuprofen',
     aliases: ['Advil', 'Motrin'],
-    reason: both('It can make your body hold fluid.', 'Puede hacer que su cuerpo retenga líquido.'),
+    reason: both('It can make your body hold fluid.', 'Il peut faire que votre corps retienne du liquide.'),
   },
   {
     ...unconfirmed,
     kind: 'care',
     sourceText: 'Weigh yourself every morning before breakfast. Write it down.',
     flag: null,
-    text: both('Weigh yourself every morning before breakfast. Write it down.', 'Pésese cada mañana antes del desayuno. Anótelo.'),
+    text: both('Weigh yourself every morning before breakfast. Write it down.', 'Pesez-vous chaque matin avant le déjeuner. Notez-le.'),
     times: [],
   },
   {
@@ -106,7 +106,7 @@ const HEART: Record<string, unknown>[] = [
     kind: 'warning',
     sourceText: 'You gain 3 pounds or more in 1 day, or 5 pounds in 1 week.',
     flag: null,
-    sign: both('You gain 3 pounds or more in 1 day, or 5 pounds in 1 week.', 'Sube 3 libras o más en 1 día, o 5 libras en 1 semana.'),
+    sign: both('You gain 3 pounds or more in 1 day, or 5 pounds in 1 week.', 'Vous prenez 3 livres ou plus en 1 jour, ou 5 livres en 1 semaine.'),
     action: 'call_clinic',
   },
   {
@@ -114,7 +114,7 @@ const HEART: Record<string, unknown>[] = [
     kind: 'warning',
     sourceText: 'Your feet or legs swell more than usual.',
     flag: null,
-    sign: both('Your feet or legs swell more than usual.', 'Se le hinchan los pies o las piernas más de lo normal.'),
+    sign: both('Your feet or legs swell more than usual.', 'Vos pieds ou vos jambes enflent plus que d’habitude.'),
     action: 'call_clinic',
   },
   {
@@ -122,7 +122,7 @@ const HEART: Record<string, unknown>[] = [
     kind: 'warning',
     sourceText: 'You have chest pain.',
     flag: null,
-    sign: both('You have chest pain.', 'Tiene dolor en el pecho.'),
+    sign: both('You have chest pain.', 'Vous avez une douleur à la poitrine.'),
     action: 'call_911',
   },
   {
@@ -130,7 +130,7 @@ const HEART: Record<string, unknown>[] = [
     kind: 'warning',
     sourceText: 'You cannot catch your breath while resting.',
     flag: null,
-    sign: both('You cannot catch your breath while resting.', 'Le falta el aire aunque esté en reposo.'),
+    sign: both('You cannot catch your breath while resting.', 'Vous manquez de souffle même au repos.'),
     action: 'call_911',
   },
   {
@@ -155,7 +155,7 @@ const STAINED: Record<string, unknown>[] = [
     flag: null,
     name: 'Doxycycline',
     strength: '100 mg',
-    purpose: both('antibiotic', 'antibiótico'),
+    purpose: both('antibiotic', 'antibiotique'),
     amount: 1,
     unit: 'capsule',
     times: ['09:00', '21:00'],
@@ -165,8 +165,8 @@ const STAINED: Record<string, unknown>[] = [
     lastDay: null,
     food: 'with',
     notes: [
-      both('Drink a full glass of water with it.', 'Tómela con un vaso lleno de agua.'),
-      both('Do not lie down for 30 minutes after.', 'No se acueste durante 30 minutos después de tomarla.'),
+      both('Drink a full glass of water with it.', 'Prenez-le avec un grand verre d’eau.'),
+      both('Do not lie down for 30 minutes after.', 'Ne vous allongez pas pendant 30 minutes après l’avoir pris.'),
     ],
     change: 'new',
   },
@@ -177,7 +177,7 @@ const STAINED: Record<string, unknown>[] = [
     flag: null,
     name: 'Lisinopril',
     strength: '10 mg',
-    purpose: both('blood pressure pill', 'pastilla para la presión'),
+    purpose: both('blood pressure pill', 'pilule pour la pression'),
     amount: 1,
     unit: 'tablet',
     times: ['08:00'],
@@ -197,7 +197,7 @@ const STAINED: Record<string, unknown>[] = [
     flag: 'unreadable',
     name: 'Prednisone',
     strength: '20 mg',
-    purpose: both('steroid for your lungs', 'esteroide para los pulmones'),
+    purpose: both('steroid for your lungs', 'stéroïde pour les poumons'),
     amount: null,
     unit: 'dose',
     times: ['08:00'],
@@ -216,14 +216,14 @@ const STAINED: Record<string, unknown>[] = [
     flag: null,
     name: 'Naproxen',
     aliases: ['Aleve'],
-    reason: both('It can hurt your stomach with prednisone.', 'Puede dañarle el estómago si la toma con prednisona.'),
+    reason: both('It can hurt your stomach with prednisone.', 'Il peut abîmer votre estomac si vous le prenez avec ce médicament : prednisone.'),
   },
   {
     ...unconfirmed,
     kind: 'care',
     sourceText: 'Drink 6 glasses of water.',
     flag: null,
-    text: both('Drink 6 glasses of water.', 'Tome 6 vasos de agua.'),
+    text: both('Drink 6 glasses of water.', 'Buvez 6 verres d’eau.'),
     times: [],
   },
   {
@@ -231,7 +231,7 @@ const STAINED: Record<string, unknown>[] = [
     kind: 'warning',
     sourceText: 'You have a fever above 101 F.',
     flag: null,
-    sign: both('You have a fever above 101 F.', 'Tiene fiebre de más de 101 °F.'),
+    sign: both('You have a fever above 101 F.', 'Vous avez une fièvre de plus de 101 °F.'),
     action: 'call_clinic',
   },
   {
@@ -239,7 +239,7 @@ const STAINED: Record<string, unknown>[] = [
     kind: 'warning',
     sourceText: 'You cough up more mucus than before.',
     flag: null,
-    sign: both('You cough up more mucus than before.', 'Tose y saca más flema que antes.'),
+    sign: both('You cough up more mucus than before.', 'Vous crachez plus de glaires qu’avant.'),
     action: 'call_clinic',
   },
   {
@@ -247,7 +247,7 @@ const STAINED: Record<string, unknown>[] = [
     kind: 'warning',
     sourceText: 'Your lips turn blue.',
     flag: null,
-    sign: both('Your lips turn blue.', 'Se le ponen los labios azules.'),
+    sign: both('Your lips turn blue.', 'Vos lèvres deviennent bleues.'),
     action: 'call_911',
   },
   {
@@ -255,7 +255,7 @@ const STAINED: Record<string, unknown>[] = [
     kind: 'warning',
     sourceText: 'You cannot catch your breath while resting.',
     flag: null,
-    sign: both('You cannot catch your breath while resting.', 'Le falta el aire aunque esté en reposo.'),
+    sign: both('You cannot catch your breath while resting.', 'Vous manquez de souffle même au repos.'),
     action: 'call_911',
   },
   {

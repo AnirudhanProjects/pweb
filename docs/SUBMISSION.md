@@ -25,7 +25,7 @@ Nurses have a good answer to this. It is called teach-back: ask the person to sa
 ## What it does
 
 1. **Check.** You photograph the paper. Each instruction it finds is highlighted on your own photo, and you confirm it, one line at a time. If a line is smudged, it says it cannot read it and will not guess.
-2. **Talk it through.** A voice explains the plan in English or Spanish, then asks you to say three things back. Tell it you take your water pill "morning and night" and it shows you your own paper: 8 in the morning and 2 in the afternoon.
+2. **Talk it through.** A voice explains the plan in English or French, then asks you to say three things back. Tell it you take your water pill "morning and night" and it shows you your own paper: 8 in the morning and 2 in the afternoon.
 3. **Carry it.** Your next step goes on a card in Apple Wallet or Google Wallet. There is no app to install. When a step is due the phone buzzes, without naming a medicine on the lock screen. A daughter in another city scans the code on the card and sees what was understood and what still needs a nurse.
 
 ## How I built it
@@ -42,7 +42,7 @@ The front end is React, the server is Node with Hono, and one set of types is sh
 
 ## Challenges
 
-**Never accepting a dangerous answer.** "Morning and night" sounds right for "twice a day" and is wrong for this pill. The grader has to understand meals, fillers, second thoughts and regional Spanish, and when it cannot tell, it has to ask again. A separate AI, which never saw the grading code, wrote the answers it is tested on. On the 160 answers held back for the final test, it accepted none of the wrong ones as right. It is cautious on purpose, and that has a cost: with no AI helper switched on, 41 of the 64 right answers in that test were asked again instead of accepted.
+**Never accepting a dangerous answer.** "Morning and night" sounds right for "twice a day" and is wrong for this pill. The grader has to understand meals, fillers, second thoughts and everyday Canadian French, and when it cannot tell, it has to ask again. A separate AI, which never saw the grading code, wrote the English answers it is tested on; the French ones are translations, so they are a check rather than an independent test. On the 160 answers held back for the final test, it accepted none of the wrong ones as right. It is cautious on purpose, and that has a cost: with no AI helper switched on, 40 of the 64 right answers in that test were asked again instead of accepted.
 
 **Pointing at the paper.** People photograph paper at an angle, folded, under a kitchen light. The highlighter has to land on the right words anyway.
 
@@ -58,7 +58,7 @@ The hard part of using AI in health is deciding what it is not allowed to do.
 
 ## What's next
 
-Sitting with nurses and patients to watch where it goes wrong. A qualified medical translator checking every Spanish phrase, which US rules require for text like this. Papers from more hospitals.
+Sitting with nurses and patients to watch where it goes wrong. A qualified medical translator checking every French phrase. Papers from more hospitals.
 
 ## Built with
 

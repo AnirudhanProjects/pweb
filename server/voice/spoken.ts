@@ -10,7 +10,7 @@ import type { Lang } from '../../shared/types.ts';
 
 const digitNames: Record<Lang, string[]> = {
   en: ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'],
-  es: ['cero', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve'],
+  fr: ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf'],
 };
 
 type Unit = 'mcg' | 'mg' | 'g' | 'ml';
@@ -22,11 +22,11 @@ const unitNames: Record<Lang, Record<Unit, [one: string, many: string]>> = {
     g: ['gram', 'grams'],
     ml: ['milliliter', 'milliliters'],
   },
-  es: {
-    mcg: ['microgramo', 'microgramos'],
-    mg: ['miligramo', 'miligramos'],
-    g: ['gramo', 'gramos'],
-    ml: ['mililitro', 'mililitros'],
+  fr: {
+    mcg: ['microgramme', 'microgrammes'],
+    mg: ['milligramme', 'milligrammes'],
+    g: ['gramme', 'grammes'],
+    ml: ['millilitre', 'millilitres'],
   },
 };
 
@@ -40,13 +40,8 @@ const ROUND_RANGE = /^\d\d0[.-][1-9]\d\d0$/;
 const EMERGENCY = /(^|[^\d.,-])911(?![.,-]?\d)/g;
 
 const MONTHS_EN = 'January|February|March|April|May|June|July|August|September|October|November|December';
-const MONTHS_ES = 'enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre';
-
-/** In Spanish "one" takes the gender of what it counts: "un día", "una tableta", "veintiún días". */
-const ones = { un: { 1: 'un', 21: 'veintiún', 31: 'treinta y un' }, una: { 1: 'una', 21: 'veintiuna', 31: 'treinta y una' } };
-const COUNTED_UN = /(^|[^\d.,:/-])(1|21|31) (?=(?:día|parche|mes|año|vaso|litro|kilo|paso|miligramo|microgramo|gramo|mililitro)(?:e?s)?(?![\p{L}]))/giu;
-const COUNTED_UNA =
-  /(^|[^\d.,:/-])(1|21|31) (?=(?:tableta|cápsula|pastilla|inhalación|inhalacione|gota|unidad|dosis|vez|vece|hora|semana|libra|cucharada|cucharadita)(?:e?s)?(?![\p{L}]))/giu;
+/** "one" agrees with what it counts: "une capsule", "une fois". */
+const COUNTED_UNE = /(^|[^\d.,:/-])1 (?=(?:capsule|pilule|inhalation|goutte|unité|dose|fois|heure|semaine|livre|cuillère)s?(?![\p{L}]))/giu;
 
 function unitName(count: string, printed: string, lang: Lang): string {
   const unit = printed.toLowerCase();
@@ -70,20 +65,19 @@ function english(text: string): string {
     .replace(new RegExp(String.raw`\b(${MONTHS_EN}) (\d{1,2})(?!\d|:)`, 'g'), (_, month: string, day: string) => `${month} ${ordinal(Number(day))}`);
 }
 
-function spanish(text: string): string {
-  const agree = (names: Record<1 | 21 | 31, string>) => (_: string, before: string, count: string) => `${before}${names[Number(count) as 1 | 21 | 31]} `;
-  return text
-    .replace(/\bDra\.(?=\s)/g, 'doctora')
-    .replace(/\bDr\.(?=\s)/g, 'doctor')
-    .replace(new RegExp(String.raw`(^|\D)1 de (?=(?:${MONTHS_ES})\b)`, 'gi'), '$1primero de ')
-    .replace(/\bla 1(?= de la\b)/gi, 'la una')
-    .replace(/\bla 1:(\d\d)(?!\d)/gi, 'la una y $1')
-    .replace(COUNTED_UN, agree(ones.un))
-    .replace(COUNTED_UNA, agree(ones.una));
+function french(text: string): string {
+  return (
+    text
+      .replace(/\bDre\.?(?=\s)/g, 'docteure')
+      .replace(/\bDr\.?(?=\s)/g, 'docteur')
+      // "14 h 30" as printed on the screen.
+      .replace(/(\d{1,2}) h (?:00(?!\d)|(\d\d))/g, (_, hour: string, minute: string | undefined) => `${hour} heures${minute ? ` ${minute}` : ''}`)
+      .replace(COUNTED_UNE, '$1une ')
+  );
 }
 
 export function spoken(text: string, lang: Lang): string {
-  const per = lang === 'en' ? 'per' : 'por';
+  const per = lang === 'en' ? 'per' : 'par';
   const plain = text
     .replace(PHONE, (all, before: string, number: string) => (ROUND_RANGE.test(number) ? all : before + digitByDigit(number, lang)))
     .replace(EMERGENCY, (_, before: string) => before + digitByDigit('911', lang))
@@ -92,5 +86,5 @@ export function spoken(text: string, lang: Lang): string {
       if (!perUnit) return strength;
       return `${strength} ${per} ${perCount ? `${perCount} ` : ''}${unitName(perCount ?? '1', perUnit, lang)}`;
     });
-  return (lang === 'en' ? english(plain) : spanish(plain)).replace(/\s+/g, ' ').trim();
+  return (lang === 'en' ? english(plain) : french(plain)).replace(/\s+/g, ' ').trim();
 }

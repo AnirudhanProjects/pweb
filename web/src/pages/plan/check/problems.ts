@@ -16,36 +16,36 @@ const strings = defineStrings(
     unknown: 'That did not work. Try again in a moment.',
   },
   {
-    offline: 'No hay conexión en este momento. No se perdió nada. Pruebe otra vez en un momento.',
-    slow_down: 'Fue mucho en poco tiempo. Espere unos minutos y pruebe otra vez.',
-    needs_edit: 'Falta una parte de esta línea o no está clara. Corrija esa parte primero.',
-    not_checked: 'Todavía hay líneas por revisar.',
-    nothing_confirmed: 'Al menos una línea tiene que coincidir con su papel para seguir.',
-    not_current: 'Hay otra pregunta antes. Esta página se pondrá al día en un momento.',
-    checkThe: (part: string) => `Revise ${part}.`,
-    onlyPrinted: 'Solo se puede corregir lo que está impreso en el papel.',
-    unknown: 'Eso no funcionó. Pruebe otra vez en un momento.',
+    offline: 'Pas de connexion en ce moment. Rien n’est perdu. Réessayez dans un moment.',
+    slow_down: 'C’était beaucoup en peu de temps. Attendez quelques minutes et réessayez.',
+    needs_edit: 'Une partie de cette ligne manque ou n’est pas claire. Corrigez-la d’abord.',
+    not_checked: 'Il reste des lignes à vérifier.',
+    nothing_confirmed: 'Au moins une ligne doit concorder avec votre feuille pour continuer.',
+    not_current: 'Il y a une autre question avant. La page se mettra à jour dans un moment.',
+    checkThe: (part: string) => `Vérifiez\u00a0: ${part}.`,
+    onlyPrinted: 'On ne peut corriger que ce qui est imprimé sur la feuille.',
+    unknown: 'Cela n’a pas fonctionné. Réessayez dans un moment.',
   },
 );
 
 /** The server names the part it refused in English, for example "Please check the last day." */
 const PARTS: Record<string, string> = {
-  name: 'el nombre',
-  strength: 'la dosis',
-  amount: 'la cantidad',
-  unit: 'la unidad',
-  times: 'las horas',
-  days: 'los días',
-  'last day': 'el último día',
-  food: 'la comida',
-  '"only when needed"': '“solo cuando la necesite”',
-  words: 'las palabras',
-  reason: 'el motivo',
-  action: 'qué hacer',
-  date: 'la fecha',
-  time: 'la hora',
-  place: 'el lugar',
-  phone: 'el teléfono',
+  name: 'le nom',
+  strength: 'la force',
+  amount: 'la quantité',
+  unit: 'l’unité',
+  times: 'les heures',
+  days: 'le nombre de jours',
+  'last day': 'le dernier jour',
+  food: 'la nourriture',
+  '"only when needed"': '« seulement au besoin »',
+  words: 'les mots',
+  reason: 'la raison',
+  action: 'quoi faire',
+  date: 'la date',
+  time: 'l’heure',
+  place: 'le lieu',
+  phone: 'le téléphone',
 };
 
 export function problemText(failure: ApiFailure, lang: Lang): string {
@@ -53,7 +53,7 @@ export function problemText(failure: ApiFailure, lang: Lang): string {
   if (failure.code === 'bad_edit') {
     const part = /^Please check the (.+)\.$/.exec(failure.message)?.[1];
     if (!part) return t.onlyPrinted;
-    return lang === 'en' ? failure.message : t.checkThe(PARTS[part] ?? 'lo que escribió');
+    return lang === 'en' ? failure.message : t.checkThe(PARTS[part] ?? 'ce que vous avez écrit');
   }
   if (failure.status === 429) return t.slow_down;
   const known = ['offline', 'needs_edit', 'not_checked', 'nothing_confirmed', 'not_current'] as const;

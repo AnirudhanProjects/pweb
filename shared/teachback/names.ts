@@ -2,6 +2,7 @@
  * Which medicine a person means. People say brand names, half a name, a name the microphone
  * mangled, or what the pill is for. This only recognises; nothing in here is ever spoken.
  */
+import { elisions } from './plain.ts';
 import type { MedicineItem, PlanItem, StopItem } from '../types.ts';
 
 export type NamedItem = MedicineItem | StopItem;
@@ -53,21 +54,21 @@ const sameMedicine = [
 ];
 
 const conceptWords = {
-  water: 'water|fluids?|diuretic|pee|urine|agua|liquidos?|diuretico|orinar',
-  heart: 'heart|cardiac|corazon',
-  pressure: '(?:high )?blood pressure|pressure|bp|presion(?: alta)?|hipertension',
-  cholesterol: 'cholesterol|statin|colesterol|estatina',
-  pain: 'pain|knees?|back|headaches?|arthritis|anti inflammatory|dolor(?:es)?|artritis|reumas?|antiinflamatorio|desinflamatorio',
-  antibiotic: 'antibiotic|infection|antibiotico|infeccion',
-  steroid: 'steroid|cortisone|esteroide|cortisona',
-  lungs: 'lungs?|breathing|pulmon(?:es)?|respirar',
-  swelling: 'swelling|inflammation|hinchazon|inflamacion',
-  sugar: 'sugar|diabetes|azucar',
-  thinner: 'blood thinner|thinner|clots?|anticoagulante|coagulos',
-  stomach: 'stomach|heartburn|acid|estomago|acidez',
-  sleep: 'sleep(?:ing)?|dormir|sueno',
-  nerves: 'anxiety|nerves|nervios|ansiedad',
-  thyroid: 'thyroid|tiroides',
+  water: 'water|fluids?|diuretic|pee|urine|eau|liquides?|diuretique|uriner',
+  heart: 'heart|cardiac|coeur|cardiaque',
+  pressure: '(?:high )?blood pressure|pressure|bp|(?:haute )?pression|tension(?: arterielle)?|hypertension',
+  cholesterol: 'cholesterol|statin|statine',
+  pain: 'pain|knees?|back|headaches?|arthritis|anti inflammatory|douleurs?|genoux?|dos|maux de tete|arthrite|anti inflammatoire',
+  antibiotic: 'antibiotic|infection|antibiotique',
+  steroid: 'steroid|cortisone|steroide',
+  lungs: 'lungs?|breathing|poumons?|respiration|respirer',
+  swelling: 'swelling|inflammation|enflure|gonflement',
+  sugar: 'sugar|diabetes|sucre|diabete',
+  thinner: 'blood thinner|thinner|clots?|anticoagulant|caillots',
+  stomach: 'stomach|heartburn|acid|estomac|acidite|brulures d estomac',
+  sleep: 'sleep(?:ing)?|dormir|sommeil',
+  nerves: 'anxiety|nerves|nerfs|anxiete',
+  thyroid: 'thyroid|thyroide',
 };
 type Concept = keyof typeof conceptWords;
 
@@ -96,21 +97,21 @@ const commonlyFor: Record<string, Concept[]> = {
 
 /** Nouns that name a medicine by themselves, without "pill" next to them. */
 const standalone =
-  'diuretic|diuretico|statin|estatina|antibiotic|antibiotico|steroid|esteroide|cortisone|cortisona|blood thinner|anticoagulante|anti inflammatory|antiinflamatorio|desinflamatorio';
+  'diuretic|diuretique|statin|statine|antibiotic|antibiotique|steroid|steroide|cortisone|blood thinner|anticoagulant|anti inflammatory|anti inflammatoire';
 const anyConcept = Object.values(conceptWords).join('|');
 const pill = 'pills?|ones?|tablets?|capsules?|medicines?|medications?|meds?|drugs?|stuff';
-const pastilla = 'pastill\\w+|pildoras?|tabletas?|capsulas?|medicinas?|medicamentos?|remedios?|la|el|las|los|una|esa|ese';
+const pilule = 'pilules?|comprimes?|cachets?|gelules?|medicaments?|remedes?|celui|celle';
 
 const describedRules = [
   `(?:the |my |that |those |your )?(${anyConcept}) (?:${pill})`,
   `(?:the |my |that |those )?(?:${pill}) (?:i take )?(?:that is )?for (?:the |my |your )?(${anyConcept})`,
-  `(?:${pastilla}) (?:que (?:es|son|tomo|me tomo|tomaba|uso|me dan|me daban) )?(?:de la|de los|de las|del|de|para la|para el|para los|para las|para mi|para|pa la|pa el|contra el|contra la) (${anyConcept})`,
-  `(?:the |my |el |la |mi |los |las )?(${standalone})`,
-  `(?:the |my |los |mis )?(pain ?killers?|calmantes?|analgesicos?)`,
-].map((source) => new RegExp(`(?:${source})(?= |$)`, 'y'));
+  `(?:la |le |les |mon |ma |mes |une |un )?(?:${pilule}) (?:que je prends )?(?:de la|de l|d|de|du|des|pour la|pour le|pour les|pour l|pour mon|pour ma|pour|contre la|contre le|contre les) (${anyConcept})`,
+  `(?:the |my |le |la |l |mon |ma |les )?(${standalone})`,
+  `(?:the |my |les |mes )?(pain ?killers?|anti douleurs?|analgesiques?)`,
+].map((source) => new RegExp(`(?:${elisions(source)})(?= |$)`, 'y'));
 
 function conceptOf(words: string): Concept | null {
-  if (/killer|calmante|analgesico/.test(words)) return 'pain';
+  if (/killer|anti douleur|analgesique/.test(words)) return 'pain';
   for (const [concept, pattern] of Object.entries(conceptWords)) if (new RegExp(`^(?:${pattern})$`).test(words)) return concept as Concept;
   return null;
 }
@@ -118,7 +119,7 @@ function conceptOf(words: string): Concept | null {
 const unaccented = (s: string) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
 const lettersOf = (s: string) => unaccented(s).replace(/[^a-z]/g, '');
 
-/** Spelled the way it sounds in either language, so "ibuprophen", "ibuprofeno" and "ibuprofen" meet. */
+/** Spelled the way it sounds in either language, so "ibuprophen", "ibuprofène" and "ibuprofen" meet. */
 function sound(word: string): string {
   return word
     .replace(/^eye/, 'i')
@@ -205,7 +206,7 @@ export interface NameFinder {
   in(phrase: string): Meaning | null;
 }
 
-const smallWords = /^(and|or|the|y|o|el|la|con|with|no|not|de|to|my|mi|is|it|es|que)$/;
+const smallWords = /^(and|or|the|et|ou|le|la|les|avec|with|no|not|non|pas|de|to|my|mon|ma|is|it|est|que)$/;
 
 export function nameFinder(items: PlanItem[]): NameFinder {
   const known = knownNames(items);
@@ -235,7 +236,7 @@ export function nameFinder(items: PlanItem[]): NameFinder {
   function byDescription(concept: Concept): Meaning {
     const pattern = new RegExp(`\\b(?:${conceptWords[concept]})\\b`);
     const printed = items.filter(
-      (item): item is MedicineItem => item.kind === 'medicine' && pattern.test(unaccented(`${item.purpose?.en ?? ''} ${item.purpose?.es ?? ''}`)),
+      (item): item is MedicineItem => item.kind === 'medicine' && pattern.test(unaccented(`${item.purpose?.en ?? ''} ${item.purpose?.fr ?? ''}`)),
     );
     if (printed.length > 0) return { is: 'on_paper', items: printed, printed: true };
     const usual = usedFor('medicine', concept);

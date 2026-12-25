@@ -1,7 +1,7 @@
 /**
  * Turns what a person said into HeardFacts with ordinary code. The steps:
  *
- * 1. plain.ts makes the words alike ("eight", "8:00" and "ocho" all become 8).
+ * 1. plain.ts makes the words alike ("eight", "8:00" and "huit" all become 8).
  * 2. lexicon.ts reads them into events: a clock time, a moment, a medicine, a "no", a "no wait",
  *    and a mark for any word it cannot explain.
  * 3. The answer is cut at each self-correction, and each part is read on its own.
@@ -79,7 +79,7 @@ function withMoments(events: Event[]): Event[] {
     }
   }
   // Moments side by side are one. So are two that overlap across a comma:
-  // "por la mañana, nada más levantarme" says one moment twice, the second time more closely.
+  // "le matin, dès que je me lève" says one moment twice, the second time more closely.
   for (let i = out.length - 1; i > 0; i--) {
     const second = out[i];
     if (!isMoment(second)) continue;
@@ -159,7 +159,7 @@ function readPart(events: Event[], kind: QuestionKind, finder: NameFinder): Hear
         endClause(event.strength);
         break;
       case 'not':
-        // "En la mañana no en la noche" reads both ways: not in the morning, or not at night.
+        // "Le matin pas le soir" reads both ways: not in the morning, or not at night.
         if (isTimeEvent(events[i - 1]) && isTimeEvent(events[i + 1])) facts.unsure = true;
         not = true;
         break;
@@ -351,7 +351,7 @@ function stanceAt(events: Event[], at: number): HeardMedicine['stance'] {
     if (e.is === 'cue') return fromCue(e.cue, negated(events, j));
     if (e.is === 'not') return 'not';
   }
-  // "El naproxeno, todavía me lo tomo": the verb can come after the name.
+  // "Le naproxène, je le prends encore": the verb can come after the name.
   for (let j = at + 1; j < events.length; j++) {
     const e = events[j]!;
     if (endsClause(e)) break;
@@ -360,7 +360,7 @@ function stanceAt(events: Event[], at: number): HeardMedicine['stance'] {
   return 'answer';
 }
 
-/** "Don't take", "ya no tomo", "don't stop". */
+/** "Don't take", "je ne prends plus", "don't stop". */
 function negated(events: Event[], cueAt: number): boolean {
   const before = events[cueAt - 1];
   const cue = events[cueAt];

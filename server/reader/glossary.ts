@@ -1,6 +1,6 @@
 /**
- * Spanish for the plain phrases going-home papers use. A model never translates: what the voice says in
- * Spanish has to come from words a person wrote and checked. A sentence that is not here keeps `es: null`,
+ * French for the plain phrases going-home papers use. A model never translates: what the voice says in
+ * French has to come from words a person wrote and checked. A sentence that is not here keeps `fr: null`,
  * and the screen shows the English and says so.
  */
 import type { Localized } from '../../shared/types.ts';
@@ -10,45 +10,45 @@ type Rule = [RegExp, (m: RegExpExecArray) => string];
 
 const plural = (n: string, one: string, many: string) => (n === '1' ? one : many);
 
-/** What a pill is for. Objects take their article, as in "pastilla para el corazón". */
+/** What a pill is for, with its article, as in "pilule pour le cœur". */
 const FOR: Record<string, string> = {
-  water: 'el agua',
-  heart: 'el corazón',
-  cholesterol: 'el colesterol',
-  'blood pressure': 'la presión',
-  pressure: 'la presión',
-  pain: 'el dolor',
-  sugar: 'el azúcar',
-  diabetes: 'la diabetes',
-  stomach: 'el estómago',
-  thyroid: 'la tiroides',
+  water: 'l’eau',
+  heart: 'le cœur',
+  cholesterol: 'le cholestérol',
+  'blood pressure': 'la pression',
+  pressure: 'la pression',
+  pain: 'la douleur',
+  sugar: 'le sucre',
+  diabetes: 'le diabète',
+  stomach: 'l’estomac',
+  thyroid: 'la thyroïde',
   sleep: 'dormir',
-  nerves: 'los nervios',
-  anxiety: 'la ansiedad',
-  lungs: 'los pulmones',
-  breathing: 'respirar',
-  infection: 'la infección',
-  swelling: 'la hinchazón',
-  gout: 'la gota',
-  nausea: 'las náuseas',
-  allergies: 'las alergias',
+  nerves: 'les nerfs',
+  anxiety: 'l’anxiété',
+  lungs: 'les poumons',
+  breathing: 'respirer',
+  infection: 'l’infection',
+  swelling: 'l’enflure',
+  gout: 'la goutte',
+  nausea: 'les nausées',
+  allergies: 'les allergies',
 };
 
 const THING: Record<string, string> = {
-  pill: 'pastilla',
-  pills: 'pastillas',
-  tablet: 'pastilla',
-  medicine: 'medicina',
-  shot: 'inyección',
-  inhaler: 'inhalador',
-  'eye drops': 'gotas para los ojos',
-  antibiotic: 'antibiótico',
-  steroid: 'esteroide',
-  'blood thinner': 'anticoagulante',
-  'water pill': 'pastilla para el agua',
-  diuretic: 'diurético',
-  'pain reliever': 'analgésico',
-  vitamin: 'vitamina',
+  pill: 'pilule',
+  pills: 'pilules',
+  tablet: 'comprimé',
+  medicine: 'médicament',
+  shot: 'injection',
+  inhaler: 'inhalateur',
+  'eye drops': 'gouttes pour les yeux',
+  antibiotic: 'antibiotique',
+  steroid: 'stéroïde',
+  'blood thinner': 'anticoagulant',
+  'water pill': 'pilule pour l’eau',
+  diuretic: 'diurétique',
+  'pain reliever': 'analgésique',
+  vitamin: 'vitamine',
 };
 
 const forWhat = Object.keys(FOR).join('|');
@@ -57,81 +57,80 @@ const things = Object.keys(THING)
   .join('|');
 
 const PURPOSES: Rule[] = [
-  [new RegExp(`^(${forWhat}) (pills?|tablet|medicine|shot|inhaler)$`, 'i'), (m) => `${THING[m[2]!.toLowerCase()]} para ${FOR[m[1]!.toLowerCase()]}`],
-  [new RegExp(`^(${things}) for (?:your |the )?(${forWhat})$`, 'i'), (m) => `${THING[m[1]!.toLowerCase()]} para ${FOR[m[2]!.toLowerCase()]}`],
+  [new RegExp(`^(${forWhat}) (pills?|tablet|medicine|shot|inhaler)$`, 'i'), (m) => `${THING[m[2]!.toLowerCase()]} pour ${FOR[m[1]!.toLowerCase()]}`],
+  [new RegExp(`^(${things}) for (?:your |the )?(${forWhat})$`, 'i'), (m) => `${THING[m[1]!.toLowerCase()]} pour ${FOR[m[2]!.toLowerCase()]}`],
   [new RegExp(`^(${things})$`, 'i'), (m) => THING[m[1]!.toLowerCase()]!],
 ];
 
-/** Medicine names that are spelled differently in Spanish. Anything else stays as printed. */
-const SPANISH_NAMES: Record<string, string> = {
-  prednisone: 'prednisona',
-  aspirin: 'aspirina',
-  ibuprofen: 'ibuprofeno',
-  naproxen: 'naproxeno',
-  acetaminophen: 'acetaminofén',
-  warfarin: 'warfarina',
-  furosemide: 'furosemida',
-  metformin: 'metformina',
-  insulin: 'insulina',
-  digoxin: 'digoxina',
+/** Medicine names that are spelled differently in French. Anything else stays as printed. */
+const FRENCH_NAMES: Record<string, string> = {
+  ibuprofen: 'ibuprofène',
+  naproxen: 'naproxène',
+  acetaminophen: 'acétaminophène',
+  aspirin: 'aspirine',
+  warfarin: 'warfarine',
+  furosemide: 'furosémide',
+  metformin: 'metformine',
+  insulin: 'insuline',
+  digoxin: 'digoxine',
 };
 
-const medicine = (name: string) => SPANISH_NAMES[name.toLowerCase()] ?? name;
+const medicine = (name: string) => FRENCH_NAMES[name.toLowerCase()] ?? name;
 
 const SENTENCES: Rule[] = [
   // With one medicine
-  [/^Do not take it at bedtime\.?$/i, () => 'No la tome a la hora de dormir.'],
-  [/^Do not take it (?:at night|in the evening)\.?$/i, () => 'No la tome de noche.'],
-  [/^Drink a full glass of water with it\.?$/i, () => 'Tómela con un vaso lleno de agua.'],
-  [/^Do not lie down for (\d+) minutes after(?: taking it)?\.?$/i, (m) => `No se acueste durante ${m[1]} minutos después de tomarla.`],
-  [/^Do not drink alcohol(?: with it)?\.?$/i, () => 'No tome alcohol.'],
-  [/^Do not crush or chew it\.?$/i, () => 'No la triture ni la mastique.'],
-  [/^Swallow it whole\.?$/i, () => 'Tráguela entera.'],
-  [/^It (?:may|can) make you dizzy\.?$/i, () => 'Puede causarle mareos.'],
-  [/^It (?:may|can) make you sleepy\.?$/i, () => 'Puede darle sueño.'],
-  [/^Stand up slowly\.?$/i, () => 'Levántese despacio.'],
-  [/^Finish all of it,? even if you feel better\.?$/i, () => 'Tómela toda, aunque se sienta mejor.'],
-  [/^Do not stop taking it on your own\.?$/i, () => 'No deje de tomarla por su cuenta.'],
-  [/^Stay out of the sun\.?$/i, () => 'Evite el sol.'],
+  [/^Do not take it at bedtime\.?$/i, () => 'Ne le prenez pas au coucher.'],
+  [/^Do not take it (?:at night|in the evening)\.?$/i, () => 'Ne le prenez pas le soir.'],
+  [/^Drink a full glass of water with it\.?$/i, () => 'Prenez-le avec un grand verre d’eau.'],
+  [/^Do not lie down for (\d+) minutes after(?: taking it)?\.?$/i, (m) => `Ne vous allongez pas pendant ${m[1]} minutes après l’avoir pris.`],
+  [/^Do not drink alcohol(?: with it)?\.?$/i, () => 'Ne buvez pas d’alcool.'],
+  [/^Do not crush or chew it\.?$/i, () => 'Ne l’écrasez pas et ne le croquez pas.'],
+  [/^Swallow it whole\.?$/i, () => 'Avalez-le entier.'],
+  [/^It (?:may|can) make you dizzy\.?$/i, () => 'Il peut vous donner des étourdissements.'],
+  [/^It (?:may|can) make you sleepy\.?$/i, () => 'Il peut vous donner sommeil.'],
+  [/^Stand up slowly\.?$/i, () => 'Levez-vous lentement.'],
+  [/^Finish all of it,? even if you feel better\.?$/i, () => 'Prenez-le jusqu’à la fin, même si vous vous sentez mieux.'],
+  [/^Do not stop taking it on your own\.?$/i, () => 'N’arrêtez pas de le prendre de vous-même.'],
+  [/^Stay out of the sun\.?$/i, () => 'Évitez le soleil.'],
   // Why to stop one
-  [/^It can make your body hold (?:fluid|water)\.?$/i, () => 'Puede hacer que su cuerpo retenga líquido.'],
-  [/^It can hurt your stomach with (\w+)\.?$/i, (m) => `Puede dañarle el estómago si la toma con ${medicine(m[1]!)}.`],
-  [/^It can hurt your stomach\.?$/i, () => 'Puede dañarle el estómago.'],
-  [/^It can hurt your kidneys\.?$/i, () => 'Puede dañarle los riñones.'],
-  [/^It can raise your blood pressure\.?$/i, () => 'Puede subirle la presión.'],
-  [/^It can cause bleeding\.?$/i, () => 'Puede causar sangrado.'],
-  [/^You do not need it any ?more\.?$/i, () => 'Ya no la necesita.'],
-  [/^It does the same thing as (\w+)\.?$/i, (m) => `Hace lo mismo que ${medicine(m[1]!)}.`],
+  [/^It can make your body hold (?:fluid|water)\.?$/i, () => 'Il peut faire que votre corps retienne du liquide.'],
+  [/^It can hurt your stomach with (\w+)\.?$/i, (m) => `Il peut abîmer votre estomac si vous le prenez avec ce médicament : ${medicine(m[1]!)}.`],
+  [/^It can hurt your stomach\.?$/i, () => 'Il peut abîmer votre estomac.'],
+  [/^It can hurt your kidneys\.?$/i, () => 'Il peut abîmer vos reins.'],
+  [/^It can raise your blood pressure\.?$/i, () => 'Il peut faire monter votre pression.'],
+  [/^It can cause bleeding\.?$/i, () => 'Il peut causer des saignements.'],
+  [/^You do not need it any ?more\.?$/i, () => 'Vous n’en avez plus besoin.'],
+  [/^It does the same thing as (\w+)\.?$/i, (m) => `Il fait la même chose que ce médicament : ${medicine(m[1]!)}.`],
   // Every day
-  [/^Weigh yourself every morning before breakfast\.?$/i, () => 'Pésese cada mañana antes del desayuno.'],
-  [/^Weigh yourself every morning\.?$/i, () => 'Pésese cada mañana.'],
-  [/^Write it down\.?$/i, () => 'Anótelo.'],
-  [/^Drink (\d+) glass(?:es)? of water(?: a day)?\.?$/i, (m) => `Tome ${m[1]} ${plural(m[1]!, 'vaso', 'vasos')} de agua.`],
-  [/^Drink no more than (\d+) cups of fluid a day\.?$/i, (m) => `No tome más de ${m[1]} tazas de líquido al día.`],
-  [/^Eat less salt\.?$/i, () => 'Coma menos sal.'],
-  [/^Walk for (\d+) minutes\.?$/i, (m) => `Camine durante ${m[1]} minutos.`],
-  [/^Check your blood pressure\.?$/i, () => 'Tómese la presión.'],
-  [/^Use your inhaler as you were shown\.?$/i, () => 'Use su inhalador como le enseñaron.'],
+  [/^Weigh yourself every morning before breakfast\.?$/i, () => 'Pesez-vous chaque matin avant le déjeuner.'],
+  [/^Weigh yourself every morning\.?$/i, () => 'Pesez-vous chaque matin.'],
+  [/^Write it down\.?$/i, () => 'Notez-le.'],
+  [/^Drink (\d+) glass(?:es)? of water(?: a day)?\.?$/i, (m) => `Buvez ${m[1]} ${plural(m[1]!, 'verre', 'verres')} d’eau.`],
+  [/^Drink no more than (\d+) cups of fluid a day\.?$/i, (m) => `Ne buvez pas plus de ${m[1]} tasses de liquide par jour.`],
+  [/^Eat less salt\.?$/i, () => 'Mangez moins de sel.'],
+  [/^Walk for (\d+) minutes\.?$/i, (m) => `Marchez pendant ${m[1]} minutes.`],
+  [/^Check your blood pressure\.?$/i, () => 'Prenez votre pression.'],
+  [/^Use your inhaler as you were shown\.?$/i, () => 'Utilisez votre inhalateur comme on vous l’a montré.'],
   // Warning signs, written to follow "Call if"
   [
     /^You gain (\d+) pounds? or more in (\d+) days?,? or (\d+) pounds? in (\d+) weeks?\.?$/i,
     (m) =>
-      `Sube ${m[1]} ${plural(m[1]!, 'libra', 'libras')} o más en ${m[2]} ${plural(m[2]!, 'día', 'días')}, o ${m[3]} ${plural(m[3]!, 'libra', 'libras')} en ${m[4]} ${plural(m[4]!, 'semana', 'semanas')}.`,
+      `Vous prenez ${m[1]} ${plural(m[1]!, 'livre', 'livres')} ou plus en ${m[2]} ${plural(m[2]!, 'jour', 'jours')}, ou ${m[3]} ${plural(m[3]!, 'livre', 'livres')} en ${m[4]} ${plural(m[4]!, 'semaine', 'semaines')}.`,
   ],
-  [/^Your feet or legs swell more than usual\.?$/i, () => 'Se le hinchan los pies o las piernas más de lo normal.'],
-  [/^You have chest pain\.?$/i, () => 'Tiene dolor en el pecho.'],
-  [/^You cannot catch your breath while resting\.?$/i, () => 'Le falta el aire aunque esté en reposo.'],
-  [/^You cannot catch your breath\.?$/i, () => 'Le falta el aire.'],
-  [/^You have a fever (?:above|over|of more than) (\d+(?:\.\d+)?) ?(?:°\s?)?F\.?$/i, (m) => `Tiene fiebre de más de ${m[1]} °F.`],
-  [/^You cough up more mucus than before\.?$/i, () => 'Tose y saca más flema que antes.'],
-  [/^Your lips turn blue\.?$/i, () => 'Se le ponen los labios azules.'],
-  [/^Your lips or fingers turn blue\.?$/i, () => 'Se le ponen los labios o los dedos azules.'],
-  [/^You faint\.?$/i, () => 'Se desmaya.'],
-  [/^You feel dizzy\.?$/i, () => 'Tiene mareos.'],
-  [/^You cough up blood\.?$/i, () => 'Tose sangre.'],
-  [/^You have a rash\.?$/i, () => 'Le sale un sarpullido.'],
-  [/^Your heart beats very fast\.?$/i, () => 'El corazón le late muy rápido.'],
-  [/^You are confused\.?$/i, () => 'Se siente confundido o confundida.'],
+  [/^Your feet or legs swell more than usual\.?$/i, () => 'Vos pieds ou vos jambes enflent plus que d’habitude.'],
+  [/^You have chest pain\.?$/i, () => 'Vous avez une douleur à la poitrine.'],
+  [/^You cannot catch your breath while resting\.?$/i, () => 'Vous manquez de souffle même au repos.'],
+  [/^You cannot catch your breath\.?$/i, () => 'Vous manquez de souffle.'],
+  [/^You have a fever (?:above|over|of more than) (\d+(?:\.\d+)?) ?(?:°\s?)?F\.?$/i, (m) => `Vous avez une fièvre de plus de ${m[1]} °F.`],
+  [/^You cough up more mucus than before\.?$/i, () => 'Vous crachez plus de glaires qu’avant.'],
+  [/^Your lips turn blue\.?$/i, () => 'Vos lèvres deviennent bleues.'],
+  [/^Your lips or fingers turn blue\.?$/i, () => 'Vos lèvres ou vos doigts deviennent bleus.'],
+  [/^You faint\.?$/i, () => 'Vous perdez connaissance.'],
+  [/^You feel dizzy\.?$/i, () => 'Vous avez des étourdissements.'],
+  [/^You cough up blood\.?$/i, () => 'Vous crachez du sang.'],
+  [/^You have a rash\.?$/i, () => 'Une éruption apparaît sur votre peau.'],
+  [/^Your heart beats very fast\.?$/i, () => 'Votre cœur bat très vite.'],
+  [/^You are confused\.?$/i, () => 'Vous vous sentez confus ou confuse.'],
 ];
 
 function translate(rules: Rule[], text: string): string | null {
@@ -143,10 +142,10 @@ function translate(rules: Rule[], text: string): string | null {
 }
 
 /** "water pill" in both languages. */
-export const purpose = (en: string): Localized => ({ en, es: translate(PURPOSES, en) });
+export const purpose = (en: string): Localized => ({ en, fr: translate(PURPOSES, en) });
 
-/** A sentence or a few, in both languages. Spanish only when every sentence is known. */
+/** A sentence or a few, in both languages. French only when every sentence is known. */
 export function localize(en: string): Localized {
   const parts = sentences(en).map((s) => translate(SENTENCES, s));
-  return { en, es: parts.length > 0 && parts.every((p) => p !== null) ? parts.join(' ') : null };
+  return { en, fr: parts.length > 0 && parts.every((p) => p !== null) ? parts.join(' ') : null };
 }

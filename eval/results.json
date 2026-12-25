@@ -1,11 +1,11 @@
 {
-  "ranAt": "2026-12-25T16:28:51.413Z",
+  "ranAt": "2026-12-25T23:25:22.403Z",
   "answers": {
     "total": 160,
-    "correct": 97,
+    "correct": 100,
     "falseAccepts": 0,
-    "falseRejects": 41,
-    "askedAgain": 73
+    "falseRejects": 40,
+    "askedAgain": 69
   },
   "misreads": {
     "planted": 18,

@@ -76,7 +76,7 @@ async function call<T>(method: string, path: string, { token, body }: { token?: 
   return { status: response.status, data: (text ? JSON.parse(text) : null) as T };
 }
 
-async function readPlan(lang: 'en' | 'es'): Promise<{ id: string; token: string; plan: PlanView }> {
+async function readPlan(lang: 'en' | 'fr'): Promise<{ id: string; token: string; plan: PlanView }> {
   const { data } = await call<CreatedPlan>('POST', '/api/plans', { body: { lang, timezone: 'America/Toronto' } });
   const { id } = data.plan;
   const token = data.ownerToken;
@@ -184,7 +184,7 @@ test('a wrong or missing token looks exactly like a plan that does not exist', a
 test("a real person's card names no medicine, clinic or person, on the front or the back", async () => {
   sample = false;
   try {
-    const { id, token, plan } = await readPlan('es');
+    const { id, token, plan } = await readPlan('fr');
     assert.equal(plan.sample, false);
     await checkEverything(id, token, plan);
     let current = (await call<PlanView>('POST', `/api/plans/${id}/check-done`, { token })).data;
@@ -193,7 +193,7 @@ test("a real person's card names no medicine, clinic or person, on the front or 
     assert.ok(current.teachback!.questions.every((q) => q.outcome === 'needs_help'));
     const { data: carried } = await call<PlanView>('POST', `/api/plans/${id}/card`, { token });
     const face = JSON.stringify(carried.card!.face);
-    assert.doesNotMatch(face, /furosemid|metoprolol|atorvastatin|ibuprofen|advil|pastilla|tableta|clinic|clínica|911|rosa|okafor|pecho|corazón/i);
+    assert.doesNotMatch(face, /furosemid|metoprolol|atorvastatin|ibuprofen|advil|pilule|comprimé|clinic|clinique|911|rosa|okafor|poitrine|cœur/i);
     assert.match(face, /card\//, 'the back links to the patient page');
   } finally {
     sample = true;

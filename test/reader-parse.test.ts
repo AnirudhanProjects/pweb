@@ -144,10 +144,10 @@ test('"2 times a day" with one clock time is not a clear time', () => {
 
 test('a purpose or sentence the glossary does not know keeps the English and says so', () => {
   const [item] = medicines(parsePaper(page('MEDICINES TO TAKE\nZembrinol 5 mg (for your zorbs) NEW\nTake 1 tablet by mouth once a day at 8:00 AM.')).items);
-  assert.deepEqual(item!.purpose, { en: 'for your zorbs', es: null });
+  assert.deepEqual(item!.purpose, { en: 'for your zorbs', fr: null });
   assert.equal(item!.flag, 'not_translated');
-  assert.deepEqual(purpose('blood pressure pill'), { en: 'blood pressure pill', es: 'pastilla para la presión' });
-  assert.deepEqual(localize('You have chest pain. Dance a jig.'), { en: 'You have chest pain. Dance a jig.', es: null });
+  assert.deepEqual(purpose('blood pressure pill'), { en: 'blood pressure pill', fr: 'pilule pour la pression' });
+  assert.deepEqual(localize('You have chest pain. Dance a jig.'), { en: 'You have chest pain. Dance a jig.', fr: null });
 });
 
 test('a sign spread over two printed lines is one item', () => {
@@ -360,7 +360,7 @@ test("Claude's copy becomes items placed on the photo by Tesseract's words, chec
   const offline = parsePaper(lines).items;
   assert.deepEqual(reading.items[0]!.box, offline[0]!.box);
   const [furosemide] = medicines(reading.items);
-  assert.deepEqual([furosemide!.times, furosemide!.purpose, furosemide!.notes], [['08:00', '14:00'], { en: 'water pill', es: 'pastilla para el agua' }, [{ en: 'Do not take it at bedtime.', es: 'No la tome a la hora de dormir.' }]]);
+  assert.deepEqual([furosemide!.times, furosemide!.purpose, furosemide!.notes], [['08:00', '14:00'], { en: 'water pill', fr: 'pilule pour l’eau' }, [{ en: 'Do not take it at bedtime.', fr: 'Ne le prenez pas au coucher.' }]]);
 });
 
 test('lines Claude left out still reach the person', () => {

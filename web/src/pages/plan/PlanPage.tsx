@@ -24,11 +24,11 @@ const strings = defineStrings(
     offline: 'No connection right now. Your plan is safe, and this page keeps trying.',
   },
   {
-    missing: 'Este plan no está en este aparato',
-    missingWhy: 'Quizás se borró, o se hizo en otro teléfono o computadora. Tome una foto nueva para empezar otra vez.',
-    start: 'Empezar otra vez',
-    loading: 'Abriendo su plan',
-    offline: 'No hay conexión en este momento. Su plan está a salvo y esta página sigue intentando.',
+    missing: 'Ce plan n’est pas sur cet appareil',
+    missingWhy: 'Il a peut-être été supprimé, ou créé sur un autre téléphone ou ordinateur. Prenez une nouvelle photo pour recommencer.',
+    start: 'Recommencer',
+    loading: 'Ouverture de votre plan',
+    offline: 'Pas de connexion en ce moment. Votre plan est en sécurité et la page continue d’essayer.',
   },
 );
 

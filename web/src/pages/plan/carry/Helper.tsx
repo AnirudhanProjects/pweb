@@ -14,14 +14,14 @@ const strings = defineStrings(
     message: 'My plan from the hospital',
   },
   {
-    title: 'Alguien que le ayuda',
-    what: 'Ve el plan, lo que usted entendió y lo que ya hizo. Nunca ve la foto de su papel.',
-    how: 'Puede escanear el código de la tarjeta, o usted le puede enviar el enlace.',
-    share: 'Enviarle el enlace',
-    copy: 'Copiar el enlace',
-    copied: 'Enlace copiado',
-    byHand: 'No se pudo copiar el enlace. Aquí está:',
-    message: 'Mi plan del hospital',
+    title: 'Quelqu’un qui vous aide',
+    what: 'Cette personne voit le plan, ce que vous avez compris et ce que vous avez fait. Elle ne voit jamais la photo de votre feuille.',
+    how: 'Elle peut balayer le code de la carte, ou vous pouvez lui envoyer le lien.',
+    share: 'Lui envoyer le lien',
+    copy: 'Copier le lien',
+    copied: 'Lien copié',
+    byHand: 'Le lien n’a pas pu être copié. Le voici\u00a0:',
+    message: 'Mon plan d’hôpital',
   },
 );
 
