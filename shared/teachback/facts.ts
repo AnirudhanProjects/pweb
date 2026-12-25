@@ -167,7 +167,12 @@ export type Clash =
 
 export interface Graded {
   verdict: Verdict;
-  /** Parts of the paper's answer they gave: clock times, item ids, "amount", "help", "date", "time". */
+  /**
+   * Parts of the paper's answer they gave: clock times ("14:00"), item ids, "amount", "help" (the
+   * action the paper gives), "date", "time". Also part credit that is not the whole answer: "count"
+   * (how often, without the hours), "purpose" ("the pain pills" for the medicine to stop),
+   * "hospital" (for a 911 sign), "clinic_visit" (going instead of calling), "as_needed".
+   */
   got: string[];
   /** Parts they left out, in the same words. */
   missing: string[];

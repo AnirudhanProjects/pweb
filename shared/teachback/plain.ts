@@ -133,7 +133,7 @@ function mendSoundAlikes(s: string, kind: QuestionKind): string {
       .replace(/ at for(?= (?:in the|pm|am|oclock))/g, ' at 4');
   }
   if (kind === 'medicine_amount') {
-    return s.replace(/(^| )(?:to|too)(?= (?:pills?|tablets?|capsules?|each|at a time)\b)/g, '$12').replace(/^(?:to|too)$/, '2');
+    return s.replace(/(^| )(?:to|too)(?= (?:pills?|tablets?|capsules?|each|at a time|of them|together)\b)/g, '$12').replace(/^(?:to|too)$/, '2');
   }
   return s;
 }
